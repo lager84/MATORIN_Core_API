@@ -1,0 +1,188 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>MATORIN_Core_API</name>
+    </assembly>
+    <members>
+        <member name="M:MATORIN_Core_API.Controllers.Auth_profController.Post_Auth_prof(MATORIN_Core_API.Models.Params_auth_prof)">
+            <summary>
+            Авторизация.
+            </summary>
+             <remarks>
+             Тестовый запрос:
+            
+                 POST /Auth_prof
+                 
+             {
+             
+             "login":"Login_779",
+             
+             "pass":"123456Aa",
+             
+             "device_id":"96ac803e-90ca-4cc5-8e49-658a6f8b3ba9", //Не обязательный
+             
+             }
+             
+             </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.Get_all_services_profController.Post_Get_all_services_prof(MATORIN_Core_API.Models.Params_get_mp_services_prof)">
+             <summary>
+             Получить список услуг.
+             </summary>
+             <remarks>
+             Тестовый запрос:
+            
+                 POST /Get_all_services_prof
+                 
+             {
+             
+             "tokenID":"76A093B4-30B6-4C22-8193-637BA406C73C",
+             
+             
+             "LOTUS_GUID":"708FE989-71B1-FAB7-4325-7F18004498EB", 
+             
+             "SERVICE_GUID":"3FAF4C11-0A4B-4104-AC61-D0B7620DD159" //Не обязательный 
+             
+             }
+             
+             </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.Get_profrequest_listController.Post_Get_profrequest_list(MATORIN_Core_API.Models.Params_get_requests_prof)">
+             <summary>
+             Получить список заявок.
+             </summary>
+             <remarks>
+             Тестовый запрос:
+            
+                 POST /Get_profrequest_list
+                 
+             {
+             
+             "tokenID":"76A093B4-30B6-4C22-8193-637BA406C73C",
+             
+             
+             "STATUS_ID":"3", //Не обязательный
+             
+             }
+             
+             </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.Get_room_typesController.Post">
+            <summary>
+            Получить список помещений.
+            </summary>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.New_prof_request_addController.Post_add_request_prof(MATORIN_Core_API.Models.Params_Rootobject_add_request_prof)">
+             <summary>
+             Добавление заявки.
+             </summary>
+             <remarks>
+             Тестовый запрос:
+            
+                 POST /New_prof_request_add
+                 
+             {
+             
+             "profRequest"
+             
+             :{
+             
+             "ENTRANCE":"1",
+             
+             "FILES":"http://31.3.22.233/Files/76A093B4-30B6-4C22-8193-637BA406C73C/b121e294-53e6-4f23-9e33-6bf20d2b1de0.jpeg; http://31.3.22.233/Files/76A093B4-30B6-4C22-8193-637BA406C73C/8588c393-8c55-44e1-9794-9a4f312ce518.jpeg; http://31.3.22.233/Files/76A093B4-30B6-4C22-8193-637BA406C73C/a23c483b-acbc-449e-9a5d-94a1784fb985.pdf",
+             
+             "FLOOR":"3",
+             
+             "OBJECT_GUID":"16980732-62F3-AB62-4325-7F1F0047146D",
+             
+             "REQUEST_TEXT":"trust tests",
+             
+             "ROOM_NUMBER":"",
+             
+             "ROOM_TYPE":"4",
+             
+             "PLAN_END_DATE":"20200406",
+             
+             "PLAN_END_TIME":"09:49:40"
+             
+             "SERVICES"
+             
+             :[{"COST":"1140.0",
+             
+             "P_SERVICE_ID":"723",
+             
+             "QUANTITY":"19.0",
+             
+             "SERVICE_GUID":"B1B7B727-AA33-41FD-9556-2074372E70F1"},
+             
+             {"COST":"180.0","P_SERVICE_ID":"721",
+             
+             "QUANTITY":"1.0",
+             
+             "SERVICE_GUID":"4A6B51A7-7622-4142-9D3B-7A8DD5AF745B"
+             
+             }],
+             
+             "TOKEN_ID":"76A093B4-30B6-4C22-8193-637BA406C73C"
+             
+             }}
+             
+             </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.Prof_request_editController.Post_edit_request_prof(MATORIN_Core_API.Models.ProfRequest)">
+             <summary>
+             Редактирование заявки.
+             </summary>
+             <remarks>
+             Тестовый запрос:
+            
+                 POST /Prof_request_edit
+                 
+             {"profRequest":
+             
+             {"DATE":"2020-03-23",
+             
+             "ENTRANCE":"0",
+             
+             "FILES":"",
+             
+             "FLOOR":"0",
+             
+             "ID":"10324",
+             
+             "MOBILE_NUMBER":"10324",
+             
+             "OBJECT_GUID":"708FE989-71B1-FAB7-4325-7F18004498EB",
+             
+             "PHONE":"2",
+             
+             "REQUEST_TEXT":"тестик",
+             
+             "ROOM_NUMBER":"",
+             
+             "ROOM_TYPE":"1",
+             
+             "SERVICES":[],
+             
+             "STATUS_ID":"1",
+             
+             "TIME":"22:14:06",
+             
+             "TOKEN_ID":"76A093B4-30B6-4C22-8193-637BA406C73C",
+             
+             "TOTAL_COST":"0.0",
+              
+             "PROF_DATE_TOWORK":"2020-03-23" , //Не обязательные
+             
+             "PROF_TIME_TOWORK":"22:14:06", //Не обязательные
+             
+             "PROF_END_DATE":"2020-03-23" , //Не обязательные
+             
+             "PROF_END_TIME" :"22:14:06", //Не обязательные
+             
+             }}
+             
+             </remarks>
+        </member>
+    </members>
+</doc>

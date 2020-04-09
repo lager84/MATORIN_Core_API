@@ -1,0 +1,204 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using MATORIN_Core_API.Models;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
+// For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+
+namespace MATORIN_Core_API.Controllers
+{
+    [Authorize]
+    [Route("api/[controller]")]
+    public class Get_profrequest_listController : Controller
+    {
+        private readonly TestDBContext _context;
+
+        public Get_profrequest_listController(TestDBContext context)
+        {
+            _context = context;
+        }
+
+        /// <summary>
+        /// Получить список заявок.
+        /// </summary>
+        /// <remarks>
+        /// Тестовый запрос:
+        ///
+        ///     POST /Get_profrequest_list
+        ///     
+        /// {
+        /// 
+        /// "tokenID":"76A093B4-30B6-4C22-8193-637BA406C73C",
+        /// 
+        /// 
+        /// "STATUS_ID":"3", //Не обязательный
+        /// 
+        /// }
+        /// 
+        /// </remarks>
+        // POST api/<controller>
+        [HttpPost]
+        public async Task<ActionResult<Rootobject_get_requests_prof>>Post_Get_profrequest_list([FromBody]Params_get_requests_prof param)
+        {
+
+            Rootobject_get_requests_prof grp = new Rootobject_get_requests_prof();
+            List<REQUEST__get_requests_prof> lgrp = new List<REQUEST__get_requests_prof>();
+            List<REQUEST_SERVICES_get_requests_prof> lgrps = new List<REQUEST_SERVICES_get_requests_prof>();
+            try
+            {
+
+              
+                
+
+                var db = await _context.usp_QUICK_API_get_requests_prof_Result.FromSqlRaw("usp_QUICK_API_get_requests_prof {0},{1}", param.tokenID, param.STATUS_ID).AsNoTracking().ToListAsync();
+                 
+
+                if (db.Count == 0)
+                {
+                    grp = new Rootobject_get_requests_prof
+                    { ResultData = new Resultdata_get_requests_prof
+                    {
+                        Result = "Fail",
+                        ErrNo = "500.1",
+                        ErrMsg = "Нет заявок для отображения",
+                    }
+                    };
+                    return grp;
+                }
+
+                foreach (var i in db)
+                {
+                    var rs = await _context.sp_QUICK_API_get_prof_services_by_request_Result.FromSqlRaw("sp_QUICK_API_get_prof_services_by_request {0}", i.REQUEST_ID).AsNoTracking().ToListAsync();
+
+                    foreach(var s in rs){ 
+                    lgrps.Add(
+                    new REQUEST_SERVICES_get_requests_prof
+                    {
+                        COST = s.COST,
+                        P_SERVICE_ID = s.P_SERVICE_ID.ToString(),
+                        QUANTITY = s.QUANTITY.ToString(),
+                        SERVICE_COST = s.SERVICE_COST,
+                        SERVICE_GROUP = s.SERVICE_GROUP,
+                        SERVICE_GUID = s.SERVICE_GUID,
+                        SERVICE_ICON = s.SERVICE_ICON,
+                        SERVICE_NAME = s.SERVICE_NAME,
+                        SERVICE_NOTES = s.SERVICE_NOTES,
+                        SERVICE_PROJECT = s.SERVICE_PROJECT,
+                        SERVICE_SUPPLIER = s.SERVICE_SUPPLIER,
+                        SERVICE_UNIT = s.SERVICE_UNIT,
+                        SUPPLIER_GUID =s.SUPPLIER_GUID
+                       
+                    }
+                    
+                      );
+                    }
+
+                    lgrp.Add(new REQUEST__get_requests_prof
+                    {
+                        ADRESS = i.ADRESS,
+                        ACCEPTABLE_DATETIME = i.ACCEPTABLE_DATETIME.ToString(),
+                        ATRIBUTE = i.ATRIBUTE,
+                        CLIENT_ID = i.CLIENT_ID.ToString(),
+                        COMFORDATE = i.COMFORDATE.ToString(),
+                        COM_TIME_FROM = i.COM_TIME_FROM.ToString(),
+                        COM_TIME_TO = i.COM_TIME_TO.ToString(),
+                        CR_DATE =i.CR_DATE.ToString(),
+                        DATESTAMP = i.DATESTAMP.ToString(),
+                        DATETIME_TOWORK = i.DATETIME_TOWORK.ToString(),
+                        DELIVERY_TYPE_ID = i.DELIVERY_TYPE_ID.ToString(),
+                        DESC_FILES_STATUS = i.DESC_FILES_STATUS,
+                        DESC_TEXT_STATUS = i.DESC_TEXT_STATUS,
+                        DOC_ID = i.DOC_ID.ToString(),
+                        DONE_DATE = i.DONE_DATE.ToString(),
+                        EMERGENCY_TREATMENT = i.EMERGENCY_TREATMENT.ToString(),
+                        ENTRANCE = i.ENTRANCE,
+                        FILES = i.FILES,
+                        FLOOR = i.FLOOR,
+                        INDIVIDUAL_ID = i.INDIVIDUAL_ID.ToString(),
+                        INDIVIDUAL_NAME = i.INDIVIDUAL_NAME,
+                        LOG_IN_ID = i.LOG_IN_ID.ToString(),
+                        MOBILE_NUMBER = i.MOBILE_NUMBER,
+                        NUMBER = i.NUMBER,
+                        OBJECT_ADRESS = i.OBJECT_ADRESS,
+                        OBJECT_ID = i.OBJECT_ID.ToString(),
+                        OK_DATE =i.OK_DATE.ToString(),
+                        OK_TIME_E =i.OK_TIME_E.ToString(),
+                        OK_TIME_S = i.OK_TIME_S.ToString(),
+                        PAYMENT = i.PAYMENT,
+                        PAY_GUID = i.pay_guid,
+                        PHONE_NUMBER = i.PHONE_NUMBER,
+                        PLAN_END_DATE =i.PLAN_END_DATE.ToString(),
+                        PLAN_END_TIME = i.PLAN_END_TIME.ToString(),
+                        PROF_PLAN_END_DATE =i.PROF_PLAN_END_DATE.ToString(),
+                        PROF_PLAN_END_TIME = i.PROF_PLAN_END_TIME.ToString(),
+                        PROF_DATE_TOWORK = i.PROF_DATE_TOWORK.ToString(),
+                        PROF_TIME_TOWORK =i.PROF_TIME_TOWORK.ToString(),
+                        PROF_END_DATE = i.PROF_END_DATE.ToString(),
+                        PROF_END_TIME = i.PROF_END_TIME.ToString(),
+                        RATING_COMMENT = i.RATING_COMMENT,
+                        REQUEST_DONE_TIME = i.REQUEST_DONE_TIME.ToString(),
+                        REQUEST_ID = i.REQUEST_ID.ToString(),
+                        REQUEST_ROLE = i.REQUEST_ROLE,
+                        REQUEST_SERVICES = lgrps.ToArray(),
+                        REQUEST_TEXT = i.REQUEST_TEXT,
+                        RESPONSIBLE_ID = i.RESPONSIBLE_ID.ToString(),
+                        ROOM_COUNT = i.ROOM_COUNT.ToString(),
+                        ROOM_GUID =i.ROOM_GUID,
+                        ROOM_ID = i.ROOM_ID.ToString(),
+                        ROOM_NUMBER = i.ROOM_NUMBER,
+                        ROOM_T = i.ROOM_T.ToString(),
+                        ROOM_TYPE = i.ROOM_TYPE,
+                        ROOM_TYPE_ID = i.ROOM_TYPE_ID.ToString(),
+                        R_CANCEL_COMMENT = i.R_CANCEL_COMMENT,
+                        R_NUMBER = i.R_NUMBER.ToString(),
+                        SERVICE_GROUP_ID = i.SERVICE_GROUP_ID.ToString(),
+                        SERVICE_QUANTITY = i.SERVICE_QUANTITY.ToString(),
+                        SLA = i.SLA,
+                        SPECIALIS_ID = i.SPECIALIS_ID.ToString(),
+                        STATUS =i.STATUS,
+                        STATUS_ID = i.STATUS_ID.ToString(),
+                        TOTAL_COST =i.TOTAL_COST,
+                        VALUATION_ID =i.VALUATION_ID.ToString(),
+                        WORKING_TIME = i.WORKING_TIME.ToString()
+
+
+                    }
+
+                        );
+                    grp = new Rootobject_get_requests_prof 
+                    { ResultData = new Resultdata_get_requests_prof
+                    {
+                        Result = "Success",
+                        ErrNo = "0",
+                        ErrMsg = "OK",
+                        REQUESTS = lgrp.ToArray()
+                     }
+                    };
+                    lgrps.Clear();
+                }
+                return grp;
+                
+            }
+            catch (Exception e)
+            {
+                grp = new Rootobject_get_requests_prof
+                { ResultData = new Resultdata_get_requests_prof
+                {
+                    Result = "Fail",
+                    ErrNo = "666",
+                    ErrMsg = e.Message
+                }
+                };
+                return grp;
+            }
+                
+                
+
+            }
+        }
+
+    }
+

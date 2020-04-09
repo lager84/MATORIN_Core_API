@@ -1,0 +1,186 @@
+﻿using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace MATORIN_Core_API.Models
+{
+    public class usp_QUICK_API_get_requests_prof_Result
+    {
+        [Key]
+        public int REQUEST_ID { get; set; }
+        [ForeignKey("REQUEST_ID")]
+        public string MOBILE_NUMBER { get; set; }
+        public Nullable<int> STATUS_ID { get; set; }
+        public string STATUS { get; set; }
+        public Nullable<System.DateTime> CR_DATE { get; set; }
+        public string REQUEST_TEXT { get; set; }
+        public string ATRIBUTE { get; set; }
+        public Nullable<int> SERVICE_QUANTITY { get; set; }
+        public Nullable<System.DateTime> DATETIME_TOWORK { get; set; }
+        public Nullable<System.DateTime> WORKING_TIME { get; set; }
+        public Nullable<bool> EMERGENCY_TREATMENT { get; set; }
+        public Nullable<System.DateTime> ACCEPTABLE_DATETIME { get; set; }
+        public Nullable<System.DateTime> REQUEST_DONE_TIME { get; set; }
+        public string PAYMENT { get; set; }
+        public Nullable<int> LOG_IN_ID { get; set; }
+        public Nullable<int> DELIVERY_TYPE_ID { get; set; }
+        public Nullable<int> VALUATION_ID { get; set; }
+        public Nullable<System.DateTime> PLAN_END_DATE { get; set; }
+        public Nullable<System.TimeSpan> PLAN_END_TIME { get; set; }
+        public Nullable<System.DateTime> PROF_PLAN_END_DATE { get; set; }
+        public Nullable<System.TimeSpan> PROF_PLAN_END_TIME { get; set; }
+        public Nullable<System.DateTime> PROF_DATE_TOWORK { get; set; }
+        public Nullable<System.TimeSpan> PROF_TIME_TOWORK { get; set; }
+        public Nullable<System.DateTime> PROF_END_DATE { get; set; }
+        public Nullable<System.TimeSpan> PROF_END_TIME { get; set; }
+        public Nullable<int> INDIVIDUAL_ID { get; set; }
+        public string INDIVIDUAL_NAME { get; set; }
+        public string RATING_COMMENT { get; set; }
+        public string R_CANCEL_COMMENT { get; set; }
+        public string TOTAL_COST { get; set; }
+        public Nullable<int> R_NUMBER { get; set; }
+        public string ADRESS { get; set; }
+        public Nullable<int> CLIENT_ID { get; set; }
+        public Nullable<int> DOC_ID { get; set; }
+        public Nullable<int> SPECIALIS_ID { get; set; }
+        public Nullable<int> ROOM_COUNT { get; set; }
+        public Nullable<System.DateTime> DATESTAMP { get; set; }
+        public Nullable<int> ROOM_T { get; set; }
+        public string PHONE_NUMBER { get; set; }
+        public string NUMBER { get; set; }
+        public Nullable<int> OBJECT_ID { get; set; }
+        public Nullable<System.DateTime> COMFORDATE { get; set; }
+        public Nullable<System.TimeSpan> COM_TIME_FROM { get; set; }
+        public Nullable<System.TimeSpan> COM_TIME_TO { get; set; }
+        public Nullable<System.DateTime> OK_DATE { get; set; }
+        public Nullable<System.TimeSpan> OK_TIME_S { get; set; }
+        public Nullable<System.TimeSpan> OK_TIME_E { get; set; }
+        public Nullable<System.DateTime> DONE_DATE { get; set; }
+        public Nullable<int> SERVICE_GROUP_ID { get; set; }
+        public string pay_guid { get; set; }
+        public string SLA { get; set; }
+        public Nullable<int> RESPONSIBLE_ID { get; set; }
+        public string OBJECT_ADRESS { get; set; }
+        public Nullable<int> ROOM_ID { get; set; }
+        public string ROOM_NUMBER { get; set; }
+        public string ENTRANCE { get; set; }
+        public string FLOOR { get; set; }
+        public Nullable<int> ROOM_TYPE_ID { get; set; }
+        public string ROOM_TYPE { get; set; }
+        public string DESC_FILES_STATUS { get; set; }
+        public string DESC_TEXT_STATUS { get; set; }
+        public string ROOM_GUID { get; set; }
+        public string FILES { get; set; }
+        public string REQUEST_ROLE { get; set; }
+    }
+
+    public class Params_get_requests_prof
+    {
+        [Required]
+        public string tokenID { get; set; }
+        public string STATUS_ID { get; set; }
+    }
+
+    public class Rootobject_get_requests_prof
+    {
+        public Resultdata_get_requests_prof ResultData { get; set; }
+    }
+
+    public class Resultdata_get_requests_prof
+    {
+        public string ErrMsg { get; set; }
+        public string ErrNo { get; set; }
+        public REQUEST__get_requests_prof[] REQUESTS { get; set; }
+        public string Result { get; set; }
+    }
+
+    public class REQUEST__get_requests_prof
+    {
+        public string ACCEPTABLE_DATETIME { get; set; }
+        public string ADRESS { get; set; }
+        public string ATRIBUTE { get; set; }
+        public string CLIENT_ID { get; set; }
+        public string COMFORDATE { get; set; }
+        public string COM_TIME_FROM { get; set; }
+        public string COM_TIME_TO { get; set; }
+        public string CR_DATE { get; set; }
+        public string DATESTAMP { get; set; }
+        public string DATETIME_TOWORK { get; set; }
+        public string DELIVERY_TYPE_ID { get; set; }
+        public string DESC_FILES_STATUS { get; set; }
+        public string DESC_TEXT_STATUS { get; set; }
+        public string DOC_ID { get; set; }
+        public string DONE_DATE { get; set; }
+        public string EMERGENCY_TREATMENT { get; set; }
+        public string ENTRANCE { get; set; }
+        public string FILES { get; set; }
+        public string FLOOR { get; set; }
+        public string INDIVIDUAL_ID { get; set; }
+        public string INDIVIDUAL_NAME { get; set; }
+        public string LOG_IN_ID { get; set; }
+        [ForeignKey("REQUEST_ID")]
+        public string MOBILE_NUMBER { get; set; }
+        public string NUMBER { get; set; }
+        public string OBJECT_ADRESS { get; set; }
+        public string OBJECT_ID { get; set; }
+        public string OK_DATE { get; set; }
+        public string OK_TIME_E { get; set; }
+        public string OK_TIME_S { get; set; }
+        public string PAYMENT { get; set; }
+        public string PAY_GUID { get; set; }
+        public string PHONE_NUMBER { get; set; }
+        public string PLAN_END_DATE { get; set; }
+        public string PLAN_END_TIME { get; set; }
+        public string RATING_COMMENT { get; set; }
+        public string REQUEST_DONE_TIME { get; set; }
+        [Key]
+        public string REQUEST_ID { get; set; }
+        public string REQUEST_ROLE { get; set; }
+        public REQUEST_SERVICES_get_requests_prof[] REQUEST_SERVICES { get; set; }
+        public string REQUEST_TEXT { get; set; }
+        public string RESPONSIBLE_ID { get; set; }
+        public string ROOM_COUNT { get; set; }
+        public string ROOM_GUID { get; set; }
+        public string ROOM_ID { get; set; }
+        public string ROOM_NUMBER { get; set; }
+        public string ROOM_T { get; set; }
+        public string ROOM_TYPE { get; set; }
+        public string ROOM_TYPE_ID { get; set; }
+        public string R_CANCEL_COMMENT { get; set; }
+        public string R_NUMBER { get; set; }
+        public string SERVICE_GROUP_ID { get; set; }
+        public string SERVICE_QUANTITY { get; set; }
+        public string SLA { get; set; }
+        public string SPECIALIS_ID { get; set; }
+        public string STATUS { get; set; }
+        public string STATUS_ID { get; set; }
+        public string TOTAL_COST { get; set; }
+        public string VALUATION_ID { get; set; }
+        public string WORKING_TIME { get; set; }
+        public string PROF_PLAN_END_DATE { get; set; }
+        public string PROF_PLAN_END_TIME { get; set; }
+        public string PROF_DATE_TOWORK { get; set; }
+        public string PROF_TIME_TOWORK { get; set; }
+        public string PROF_END_DATE { get; set; }
+        public string PROF_END_TIME { get; set; }
+    }
+
+    public class REQUEST_SERVICES_get_requests_prof
+    {
+        public string COST { get; set; }
+        public string P_SERVICE_ID { get; set; }
+        public string QUANTITY { get; set; }
+        public string SERVICE_GUID { get; set; }
+        public string SERVICE_COST { get; set; }
+        public string SERVICE_GROUP { get; set; }
+        public string SERVICE_ICON { get; set; }
+        public string SERVICE_NAME { get; set; }
+        public string SERVICE_NOTES { get; set; }
+        public string SERVICE_PROJECT { get; set; }
+        public string SERVICE_SUPPLIER { get; set; }
+        public string SERVICE_UNIT { get; set; }
+        public string SUPPLIER_GUID { get; set; }
+    }
+
+
+}
