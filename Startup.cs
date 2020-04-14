@@ -3,6 +3,8 @@ using MATORIN_Core_API.Models;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Versioning;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -26,9 +28,7 @@ namespace MATORIN_Core_API
         {
             services.AddControllers();
 
-           
-
-            services.AddDbContext<TestDBContext>(options =>
+                services.AddDbContext<TestDBContext>(options =>
                 options.UseSqlServer(
                     Configuration.GetConnectionString("TestDBDatabase")));
 
@@ -42,6 +42,7 @@ namespace MATORIN_Core_API
             services.AddSwaggerGen(c =>
             {
                 c.SwaggerDoc("v1", new OpenApiInfo { Title = "MATORIN_Core_API", Version = "v1" });
+                c.SwaggerDoc("v2", new OpenApiInfo { Title = "MATORIN_Core_API", Version = "v2" });
                 c.IncludeXmlComments(GetXmlCommentsPath());
 
                 //Авторизация swaggerUI
@@ -75,8 +76,13 @@ namespace MATORIN_Core_API
 
             services.AddAuthentication("BasicAuthentication")
                 .AddScheme<AuthenticationSchemeOptions, BasicAuthenticationHandler>("BasicAuthentication", null);
-                
 
+          
+
+            services.AddApiVersioning(o => {
+                o.ReportApiVersions = true;
+                o.AssumeDefaultVersionWhenUnspecified = true;
+                o.DefaultApiVersion = new ApiVersion(1, 0); });
         }
 
 
@@ -104,7 +110,8 @@ namespace MATORIN_Core_API
             {
                 //string swaggerJsonBasePath = string.IsNullOrWhiteSpace(c.RoutePrefix) ? "." : "..";
                 c.SwaggerEndpoint("/CoreAPI/swagger/v1/swagger.json", "My API V1");
-               // c.SwaggerEndpoint("/swagger/v1/swagger.json", "My API V1");
+                c.SwaggerEndpoint("/CoreAPI/swagger/v2/swagger.json", "My API V2");
+                // c.SwaggerEndpoint("/swagger/v1/swagger.json", "My API V1");
                 c.RoutePrefix = string.Empty;               
 
             });

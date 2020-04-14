@@ -11,6 +11,8 @@ using System.Threading.Tasks;
 
 namespace MATORIN_Core_API.Controllers
 {
+    [ApiVersion("1")]
+    [ApiExplorerSettings(GroupName = "v1")]
     [Authorize]
     [Route("api/[controller]")]
     public class Prof_request_editController : Controller

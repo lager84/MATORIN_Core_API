@@ -72,6 +72,8 @@ namespace MATORIN_Core_API.Models
         public string ROOM_GUID { get; set; }
         public string FILES { get; set; }
         public string REQUEST_ROLE { get; set; }
+ 
+
     }
 
     public class Params_get_requests_prof
@@ -163,6 +165,8 @@ namespace MATORIN_Core_API.Models
         public string PROF_TIME_TOWORK { get; set; }
         public string PROF_END_DATE { get; set; }
         public string PROF_END_TIME { get; set; }
+    
+
     }
 
     public class REQUEST_SERVICES_get_requests_prof
