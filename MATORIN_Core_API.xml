@@ -252,6 +252,25 @@
             Получить список помещений.
             </summary>
         </member>
+        <member name="M:MATORIN_Core_API.Controllers.v2.LoginSecondController.Post_LoginSecond(MATORIN_Core_API.Models.V2.Params_LoginSecond)">
+            <summary>
+            Авторизация Жители.
+            </summary>
+             <remarks>
+             Тестовый запрос:
+            
+                 POST /LoginSecond
+                 
+             {
+             
+             "sc":"Login_779",
+             
+             "pass":"123456Aa",
+             
+             }
+             
+             </remarks>
+        </member>
         <member name="M:MATORIN_Core_API.Controllers.New_prof_request_add.V2.New_prof_request_addController.Post_add_request_prof(MATORIN_Core_API.Models.Params_Rootobject_add_request_prof)">
              <summary>
              Добавление заявки.

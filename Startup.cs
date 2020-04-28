@@ -32,6 +32,10 @@ namespace MATORIN_Core_API
                 options.UseSqlServer(
                     Configuration.GetConnectionString("TestDBDatabase")));
 
+            services.AddDbContext<KvorumContext>(options =>
+                options.UseSqlServer(
+                    Configuration.GetConnectionString("KvorumDatabase")));
+
             services.AddControllers().AddJsonOptions(options =>
             {
                 // „то бы имена полей не мен€лись на маленькие буквы.
