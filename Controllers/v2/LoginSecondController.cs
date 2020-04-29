@@ -41,6 +41,8 @@ namespace MATORIN_Core_API.Controllers.v2
         /// 
         /// "pass":"123456Aa",
         /// 
+        /// "device_id":"2613000F-3BB9-4026-A892-9716F51E6D08",
+        /// 
         /// }
         /// 
         /// </remarks>
@@ -51,7 +53,7 @@ namespace MATORIN_Core_API.Controllers.v2
 
             try
             {
-                var db = await _context.LoginSecond_Result.FromSqlRaw("LoginSecond {0},{1}", param.sc, param.pass).ToListAsync();
+                var db = await _context.LoginSecond_Result.FromSqlRaw("LoginSecond {0},{1},{2}", param.sc, param.pass, param.device_id ).ToListAsync();
 
 
                 if (db[0].tokenId == "0")
@@ -92,7 +94,8 @@ namespace MATORIN_Core_API.Controllers.v2
                             ProjectId = i.ProjectId.ToString(),
                             Result = i.result,
                             STATE_OPROSID = i.STATE_OPROSID,
-                            tokenId = i.tokenId
+                            tokenId = i.tokenId,
+                            device_id = i.DEVICE_ID
 
                         }
                     };

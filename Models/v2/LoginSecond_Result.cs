@@ -22,6 +22,7 @@ namespace MATORIN_Core_API.Models.V2
         public string ErrNo { get; set; }
         public string name { get; set; }
         public string photo { get; set; }
+        public string DEVICE_ID { get; set; }
     }
 
 
@@ -48,6 +49,7 @@ namespace MATORIN_Core_API.Models.V2
         public string tokenId { get; set; }
         public string ProjectId { get; set; }
         public string STATE_OPROSID { get; set; }
+        public string device_id { get; set; }
 
     }
 
@@ -57,7 +59,9 @@ namespace MATORIN_Core_API.Models.V2
         public string sc { get; set; }
         [Required]
         public string pass { get; set; }
-       
+        public string device_id { get; set; }
+
+
 
     }
 }
