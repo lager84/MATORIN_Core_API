@@ -267,6 +267,8 @@
              
              "pass":"123456Aa",
              
+             "device_id":"2613000F-3BB9-4026-A892-9716F51E6D08",
+             
              }
              
              </remarks>
@@ -325,6 +327,71 @@
              "TOKEN_ID":"76A093B4-30B6-4C22-8193-637BA406C73C"
              
              }}
+             
+             </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.V2.New_suppreqController.Post_New_suppreq(MATORIN_Core_API.Models.V2.Params_Rootobject_New_suppreq)">
+            <summary>
+            Заявка для жителя с корзиной.
+            </summary>
+             <remarks>
+             Тестовый запрос:
+            
+                 POST /New_suppreq
+                 
+             {
+             "suppRequest": {
+             "AUTHOR": "Тестовый житель",
+             "CLIENT": "Тестовый житель",
+             "OBJECT": "г.Москва, ул.Верхняя, д.20, корп.1 (квартиры), кв.900",
+             "PAYMENT_SUMM": "20000",
+             "PHONE_NUMBER": "(988) 888-88-88",
+             "ROOM": "",
+             "STATUS": "",
+             "SUPPLIER": "Домофония «Солярис»",
+             "SUPPLIER_GUID": "372971AC-6D2D-4645-BB23-9091BB6770DA",
+             "SUPPSERVICES": [
+             {
+             "COMMENT": "test test",
+             "COMMENTS": "",
+             "CUSTOM": "",
+             "FILES": "http://31.3.22.233/Files/E7299074-8D0D-6E9F-4325-83940021C70A/d97b34ad-e71e-4128-bb84-5952f499abfe.jpeg,http://31.3.22.233/Files/E7299074-8D0D-6E9F-4325-83940021C70A/43277e67-ecd6-4961-839a-84a6f25223ff.jpeg",
+             "SERVICE_COMMENT": "",
+             "SERVICE_COST": "5000",
+             "SERVICE_COUNT": "2",
+             "SERVICE_CUSTOM": "",
+             "SERVICE_END_COST": "10000",
+             "SERVICE_GUID": "95540706-856D-42F8-8662-DEDAF0E95017",
+             "SERVICE_NAME": "Лицензия для мобильных приложений «XIP Mobile» или «Video Entry» на 1 пользователя LIC/APP001 Установка и настройка лицензии LIC/APP001",
+             "SERVICE_PERCENT": "",
+             "SERVICE_SHOP_ID": "",
+             "WORKBEGIN": "12 : 48",
+             "WORKDATE": "18.08.2020",
+             "WORKEND": ""
+             },
+             {
+            "COMMENT": "test test",
+            "COMMENTS": "",
+             "CUSTOM": "",
+             "FILES": "http://31.3.22.233/Files/E7299074-8D0D-6E9F-4325-83940021C70A/d97b34ad-e71e-4128-bb84-5952f499abfe.jpeg,http://31.3.22.233/Files/E7299074-8D0D-6E9F-4325-83940021C70A/43277e67-ecd6-4961-839a-84a6f25223ff.jpeg",
+             "SERVICE_COMMENT": "",
+             "SERVICE_COST": "5000",
+             "SERVICE_COUNT": "2",
+             "SERVICE_CUSTOM": "",
+             "SERVICE_END_COST": "10000",
+             "SERVICE_GUID": "95540706-856D-42F8-8662-DEDAF0E95017",
+             "SERVICE_NAME": "Лицензия для мобильных приложений «XIP Mobile» или «Video Entry» на 1 пользователя LIC/APP001 Установка и настройка лицензии LIC/APP001",
+             "SERVICE_PERCENT": "",
+             "SERVICE_SHOP_ID": "",
+             "WORKBEGIN": "12 : 48",
+             "WORKDATE": "18.08.2020",
+             "WORKEND": ""
+              }
+             ],
+              "login": "221900",
+              "tokenID": "E7299074-8D0D-6E9F-4325-83940021C70A"
+             }
+              }
              
              </remarks>
         </member>

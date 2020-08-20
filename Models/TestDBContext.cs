@@ -31,7 +31,9 @@ namespace MATORIN_Core_API.Models
         public DbSet<V2.usp_QUICK_API_edit_request_prof_Result> usp_QUICK_API_edit_request_prof_Result_v2 { get; set; }
         public DbSet<V2.usp_QUICK_API_add_service_prof_Result> usp_QUICK_API_add_service_prof_Result_v2 { get; set; }
         public DbSet<V2.usp_QUICK_API_add_request_prof_Result> usp_QUICK_API_add_request_prof_Result_v2 { get; set; }
-        
+        public DbSet<V2.sp_QUICK_API_new_master_suppreq_add_NEW> sp_QUICK_API_new_master_suppreq_add_NEW { get; set; }
+        public DbSet<V2.sp_QUICK_API_new_slave_suppreq_add_NEW> sp_QUICK_API_new_slave_suppreq_add_NEW { get; set; }
+
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -45,12 +47,19 @@ namespace MATORIN_Core_API.Models
 
             //Версия 2
 
+            modelBuilder.Entity<V2.sp_QUICK_API_new_slave_suppreq_add_NEW>(entity =>
+            {
+                entity.HasNoKey();
+
+            }
+           );
+
             modelBuilder.Entity<V2.usp_QUICK_API_add_service_prof_Result>(entity =>
             {
                 entity.HasNoKey();
 
             }
-            );
+           );
 
 
             //modelBuilder.Entity<sp_QUICK_API_get_prof_services_by_request_Result>(entity =>
