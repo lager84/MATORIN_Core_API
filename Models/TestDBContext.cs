@@ -33,6 +33,7 @@ namespace MATORIN_Core_API.Models
         public DbSet<V2.usp_QUICK_API_add_request_prof_Result> usp_QUICK_API_add_request_prof_Result_v2 { get; set; }
         public DbSet<V2.sp_QUICK_API_new_master_suppreq_add_NEW> sp_QUICK_API_new_master_suppreq_add_NEW { get; set; }
         public DbSet<V2.sp_QUICK_API_new_slave_suppreq_add_NEW> sp_QUICK_API_new_slave_suppreq_add_NEW { get; set; }
+        public DbSet<V2.sp_QUICK_API_get_room_by_token_Result> sp_QUICK_API_get_room_by_token_Result { get; set; }
 
 
 

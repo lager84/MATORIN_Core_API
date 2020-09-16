@@ -75,7 +75,37 @@ namespace MATORIN_Core_API.Controllers.Get_profrequest_list.V2
                 {
                     var rs = await _context.sp_QUICK_API_get_prof_services_by_request_Result.FromSqlRaw("sp_QUICK_API_get_prof_services_by_request {0}", i.REQUEST_ID).AsNoTracking().ToListAsync();
 
-                    foreach(var s in rs){ 
+                    //Добавляем массив файлов
+
+                    List<Files_url> fu = new List<Files_url>();
+                    string f = "";
+                    string p = "";
+                    
+
+                    
+                    if (i.FILES.Length > 0)
+                    {
+                       string[] farr1 =  i.FILES.Split("|");
+                        
+                        foreach(var it in  farr1)
+                        {
+                            string[] farr2 = it.Split(";");
+                            
+                            
+                                fu.Add(new Files_url
+                                {
+                                    URL_FILES = farr2[0] ,
+                                    PREVIEW = farr2[1]
+
+                                });
+                            
+                        }
+
+                          
+
+                    }
+
+                    foreach (var s in rs){ 
                     lgrps.Add(
                     new REQUEST_SERVICES_get_requests_prof
                     {
@@ -119,6 +149,7 @@ namespace MATORIN_Core_API.Controllers.Get_profrequest_list.V2
                         EMERGENCY_TREATMENT = i.EMERGENCY_TREATMENT.ToString(),
                         ENTRANCE = i.ENTRANCE,
                         FILES = i.FILES,
+                        FILES_ARR = fu.ToArray(),//i.FILES.Split(';'),
                         FLOOR = i.FLOOR,
                         INDIVIDUAL_ID = i.INDIVIDUAL_ID.ToString(),
                         INDIVIDUAL_NAME = i.INDIVIDUAL_NAME,

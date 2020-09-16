@@ -49,6 +49,7 @@ namespace MATORIN_Core_API.Controllers
             Rootobject_get_requests_prof grp = new Rootobject_get_requests_prof();
             List<REQUEST__get_requests_prof> lgrp = new List<REQUEST__get_requests_prof>();
             List<REQUEST_SERVICES_get_requests_prof> lgrps = new List<REQUEST_SERVICES_get_requests_prof>();
+           
             try
             {
 
@@ -107,7 +108,7 @@ namespace MATORIN_Core_API.Controllers
                         COMFORDATE = i.COMFORDATE.ToString(),
                         COM_TIME_FROM = i.COM_TIME_FROM.ToString(),
                         COM_TIME_TO = i.COM_TIME_TO.ToString(),
-                        CR_DATE =i.CR_DATE.ToString(),
+                        CR_DATE = i.CR_DATE.ToString(),
                         DATESTAMP = i.DATESTAMP.ToString(),
                         DATETIME_TOWORK = i.DATETIME_TOWORK.ToString(),
                         DELIVERY_TYPE_ID = i.DELIVERY_TYPE_ID.ToString(),
@@ -126,18 +127,18 @@ namespace MATORIN_Core_API.Controllers
                         NUMBER = i.NUMBER,
                         OBJECT_ADRESS = i.OBJECT_ADRESS,
                         OBJECT_ID = i.OBJECT_ID.ToString(),
-                        OK_DATE =i.OK_DATE.ToString(),
-                        OK_TIME_E =i.OK_TIME_E.ToString(),
+                        OK_DATE = i.OK_DATE.ToString(),
+                        OK_TIME_E = i.OK_TIME_E.ToString(),
                         OK_TIME_S = i.OK_TIME_S.ToString(),
                         PAYMENT = i.PAYMENT,
                         PAY_GUID = i.pay_guid,
                         PHONE_NUMBER = i.PHONE_NUMBER,
-                        PLAN_END_DATE =i.PLAN_END_DATE.ToString(),
+                        PLAN_END_DATE = i.PLAN_END_DATE.ToString(),
                         PLAN_END_TIME = i.PLAN_END_TIME.ToString(),
-                        PROF_PLAN_END_DATE =i.PROF_PLAN_END_DATE.ToString(),
+                        PROF_PLAN_END_DATE = i.PROF_PLAN_END_DATE.ToString(),
                         PROF_PLAN_END_TIME = i.PROF_PLAN_END_TIME.ToString(),
                         PROF_DATE_TOWORK = i.PROF_DATE_TOWORK.ToString(),
-                        PROF_TIME_TOWORK =i.PROF_TIME_TOWORK.ToString(),
+                        PROF_TIME_TOWORK = i.PROF_TIME_TOWORK.ToString(),
                         PROF_END_DATE = i.PROF_END_DATE.ToString(),
                         PROF_END_TIME = i.PROF_END_TIME.ToString(),
                         RATING_COMMENT = i.RATING_COMMENT,
@@ -148,7 +149,7 @@ namespace MATORIN_Core_API.Controllers
                         REQUEST_TEXT = i.REQUEST_TEXT,
                         RESPONSIBLE_ID = i.RESPONSIBLE_ID.ToString(),
                         ROOM_COUNT = i.ROOM_COUNT.ToString(),
-                        ROOM_GUID =i.ROOM_GUID,
+                        ROOM_GUID = i.ROOM_GUID,
                         ROOM_ID = i.ROOM_ID.ToString(),
                         ROOM_NUMBER = i.ROOM_NUMBER,
                         ROOM_T = i.ROOM_T.ToString(),
@@ -160,16 +161,16 @@ namespace MATORIN_Core_API.Controllers
                         SERVICE_QUANTITY = i.SERVICE_QUANTITY.ToString(),
                         SLA = i.SLA,
                         SPECIALIS_ID = i.SPECIALIS_ID.ToString(),
-                        STATUS =i.STATUS,
+                        STATUS = i.STATUS,
                         STATUS_ID = i.STATUS_ID.ToString(),
-                        TOTAL_COST =i.TOTAL_COST,
-                        VALUATION_ID =i.VALUATION_ID.ToString(),
+                        TOTAL_COST = i.TOTAL_COST,
+                        VALUATION_ID = i.VALUATION_ID.ToString(),
                         WORKING_TIME = i.WORKING_TIME.ToString()
 
 
                     }
 
-                        );
+                        ) ;
                     grp = new Rootobject_get_requests_prof 
                     { ResultData = new Resultdata_get_requests_prof
                     {

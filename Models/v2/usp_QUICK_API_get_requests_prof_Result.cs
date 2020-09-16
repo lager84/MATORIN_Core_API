@@ -117,6 +117,7 @@ namespace MATORIN_Core_API.Models.V2
         public string EMERGENCY_TREATMENT { get; set; }
         public string ENTRANCE { get; set; }
         public string FILES { get; set; }
+        public Files_url[] FILES_ARR { get; set; }
         public string FLOOR { get; set; }
         public string INDIVIDUAL_ID { get; set; }
         public string INDIVIDUAL_NAME { get; set; }
@@ -169,6 +170,12 @@ namespace MATORIN_Core_API.Models.V2
         public string REQUEST_COMMENT { get; set; }
         public string COMMENT_DATETIME { get; set; }
 
+    }
+
+    public class Files_url
+    {
+        public string URL_FILES { get; set; }
+        public string PREVIEW {get; set;}
     }
 
     public class REQUEST_SERVICES_get_requests_prof

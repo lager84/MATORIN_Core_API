@@ -247,9 +247,15 @@
              
              </remarks>
         </member>
-        <member name="M:MATORIN_Core_API.Controllers.Get_room_types.V2.Get_room_typesController.Post">
+        <member name="M:MATORIN_Core_API.Controllers.v2.Get_room_by_tokenController.Post(MATORIN_Core_API.Models.V2.Params_get_room_by_token)">
             <summary>
-            Получить список помещений.
+            Получить список помещений c QR кодами.
+            
+            
+            Тестовый запрос.
+            
+            {"tokenId":"87F0C268-5FCA-44BA-8873-13FD9276C871"}
+            
             </summary>
         </member>
         <member name="M:MATORIN_Core_API.Controllers.v2.LoginSecondController.Post_LoginSecond(MATORIN_Core_API.Models.V2.Params_LoginSecond)">
@@ -272,6 +278,11 @@
              }
              
              </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.Get_room_types.V2.Get_room_typesController.Post">
+            <summary>
+            Получить список помещений.
+            </summary>
         </member>
         <member name="M:MATORIN_Core_API.Controllers.New_prof_request_add.V2.New_prof_request_addController.Post_add_request_prof(MATORIN_Core_API.Models.Params_Rootobject_add_request_prof)">
              <summary>

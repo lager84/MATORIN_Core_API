@@ -88,8 +88,9 @@ namespace MATORIN_Core_API.Controllers.New_prof_request_add.V2
             Rootobject_add_request_prof arp = new Rootobject_add_request_prof();
             List<usp_QUICK_API_add_request_prof_Result> larp = new List<usp_QUICK_API_add_request_prof_Result>();
             int scount = 0;
-
+            //string files = param.profRequest.FILES + ";" + param.profRequest.FILES.Replace(".jpeg", "_prev.jpeg");
             
+
 
             try
             {
