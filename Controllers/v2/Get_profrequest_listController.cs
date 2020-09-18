@@ -40,6 +40,8 @@ namespace MATORIN_Core_API.Controllers.Get_profrequest_list.V2
         /// 
         /// }
         /// 
+        /// В поле FILES обязательно массив такого типа http://31.3.22.233/Files/87F0C268-5FCA-44BA-8873-13FD9276C871/5265b5f4-e831-4652-a3cf-f3fbfc466b72.jpeg;http://31.3.22.233/Files/87F0C268-5FCA-44BA-8873-13FD9276C871/5265b5f4-e831-4652-a3cf-f3fbfc466b72_prev.jpeg|http://31.3.22.233/Files/76F0C268-5FCA-44BA-8873-13FD9276C871/5265b5f4-e831-4652-a3cf-f3fbfc466b72.jpeg;http://31.3.22.233/Files/76F0C268-5FCA-44BA-8873-13FD9276C871/5265b5f4-e831-4652-a3cf-f3fbfc466b72_prev.jpeg 
+        /// 
         /// </remarks>
         // POST api/<controller>
         [HttpPost]
@@ -83,7 +85,7 @@ namespace MATORIN_Core_API.Controllers.Get_profrequest_list.V2
                     
 
                     
-                    if (i.FILES.Length > 0)
+                    if (i.FILES.Length > 0 && i.FILES.Contains("prev") && i.FILES.Contains(";"))
                     {
                        string[] farr1 =  i.FILES.Split("|");
                         
