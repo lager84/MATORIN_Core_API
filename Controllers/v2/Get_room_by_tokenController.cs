@@ -63,11 +63,15 @@ namespace MATORIN_Core_API.Controllers.v2
                 {
                     lrt.Add(new SPR_ROOM_QR
                     {
+                        OBJECT_ID = i.OBJECT_ID.ToString(),
+                        OBJECT_GUID = i.LOTUS_GUID,
                         ADRESS = i.ADRESS,
                         ROOM_NUMBER = i.ROOM_NUMBER,
                         ROOM_TYPE = i.ROOM_TYPE,
                         ROOM_GUID = i.ROOM_GUID,
                         QR_CODES = i.QR_CODES,
+                        ENTRANCE = i.ENTRANCE,
+                        FLOOR = i.FLOOR
                     });
                     rt = new Rootobject__get_room_by_token
                     {
