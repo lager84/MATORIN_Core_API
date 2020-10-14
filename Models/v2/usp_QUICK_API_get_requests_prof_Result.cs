@@ -4,6 +4,66 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MATORIN_Core_API.Models.V2
 {
+    public class usp_QUICK_API_get_requests_master_suppreq_prof_Result
+    {
+        public string OBJECT_NAME { get; set; }
+        public Nullable<int> OBJECT_ID { get; set; }
+        [Key]
+        public long ID { get; set; }
+        public string MOBILE_NUMBER { get; set; }
+        public string TOKENID { get; set; }
+        public string LOGIN { get; set; }
+        public string GUID { get; set; }
+        public string STATUS_ID { get; set; }
+        public string STATUS { get; set; }
+        public string AUTHOR { get; set; }
+        public string OBJECT { get; set; }
+        public string ROOM { get; set; }
+        public string CLIENT { get; set; }
+        public string PHONE_NUMBER { get; set; }
+        public string COMMENT { get; set; }
+        public string FILES { get; set; }
+        public Nullable<System.DateTime> CRDATE { get; set; }
+        public string PAYMENT_SUMM { get; set; }
+        public string PAYED { get; set; }
+        public string SUPPLIER { get; set; }
+        public string COMMENTS { get; set; }
+        public string CUSTOM { get; set; }
+        public Nullable<System.DateTime> WORKDATE { get; set; }
+        public Nullable<System.TimeSpan> WORKBEGIN { get; set; }
+        public Nullable<System.TimeSpan> WORKEND { get; set; }
+        public string SUPPLIER_GUID { get; set; }
+        public Nullable<int> RESPONSIBLE_ID { get; set; }
+        public Nullable<int> SPECIALIST_ID { get; set; }
+        public Nullable<bool> REQUEST_TYPE { get; set; }
+        public Nullable<bool> CLICK_SUPERDISP { get; set; }
+        public Nullable<bool> CLICK_DISP { get; set; }
+        public Nullable<bool> CLICK_RESP { get; set; }
+        public Nullable<bool> CLICK_SUPPDISP { get; set; }
+        public Nullable<bool> CLICK_MANAGER { get; set; }
+        public string ICON { get; set; }
+    }
+
+    public partial class sp_QUICK_API_get_prof_services_by_master_suppreq_request_Result
+    {
+        [Key]
+        public long ID { get; set; }
+        public string SERVICE_GUID { get; set; }
+        public string SERVICE_NAME { get; set; }
+        public string SERVICE_COST { get; set; }
+        public string SERVICE_COUNT { get; set; }
+        public string SERVICE_END_COST { get; set; }
+        public string SERVICE_PERCENT { get; set; }
+        public string SERVICE_SHOP_ID { get; set; }
+        public string SERVICE_COMMENT { get; set; }
+        public string SERVICE_CUSTOM { get; set; }
+        public Nullable<System.DateTime> DATESTAMP { get; set; }
+        public string MASTER_GUID { get; set; }
+        public Nullable<long> MASTER_ID { get; set; }
+        
+    }
+
+
     public class usp_QUICK_API_get_requests_prof_Result
     {
         [Key]
@@ -94,7 +154,69 @@ namespace MATORIN_Core_API.Models.V2
         public string ErrMsg { get; set; }
         public string ErrNo { get; set; }
         public REQUEST__get_requests_prof[] REQUESTS { get; set; }
+        public REQUEST__get_suppreq_prof[] SUPPREQUESTS { get; set; }
         public string Result { get; set; }
+    }
+
+    public class REQUEST__get_suppreq_prof
+    {
+        public string OBJECT_NAME { get; set; }
+        public Nullable<int> OBJECT_ID { get; set; }
+        public long ID { get; set; }
+        public string MOBILE_NUMBER { get; set; }
+        public string TOKENID { get; set; }
+        public string LOGIN { get; set; }
+        public string GUID { get; set; }
+        public string STATUS_ID { get; set; }
+        public string STATUS { get; set; }
+        public string AUTHOR { get; set; }
+        public string OBJECT { get; set; }
+        public string ROOM { get; set; }
+        public string CLIENT { get; set; }
+        public string PHONE_NUMBER { get; set; }
+        public string COMMENT { get; set; }
+        public string FILES { get; set; }
+        public Nullable<System.DateTime> CRDATE { get; set; }
+        public string PAYMENT_SUMM { get; set; }
+        public string PAYED { get; set; }
+        public string SUPPLIER { get; set; }
+        public SUPPREQ_SERVICES_get_requests_prof[] SUPPREQUEST_SERVICES { get; set; }
+        public string COMMENTS { get; set; }
+        public string CUSTOM { get; set; }
+        public string WORKDATE { get; set; }
+        public string WORKBEGIN { get; set; }
+        public string WORKEND { get; set; }
+        public string SUPPLIER_GUID { get; set; }
+        public string OBJECT_ID1 { get; set; }
+        public Nullable<int> RESPONSIBLE_ID { get; set; }
+        public Nullable<int> SPECIALIST_ID { get; set; }
+        public Nullable<bool> REQUEST_TYPE { get; set; }
+        public Nullable<bool> CLICK_SUPERDISP { get; set; }
+        public Nullable<bool> CLICK_DISP { get; set; }
+        public Nullable<bool> CLICK_RESP { get; set; }
+        public Nullable<bool> CLICK_SUPPDISP { get; set; }
+        public Nullable<bool> CLICK_MANAGER { get; set; }
+        public string ICON { get; set; }
+        public string TYPE_ID { get; set; }
+        public string TYPE { get; set; }
+    }
+
+    public class SUPPREQ_SERVICES_get_requests_prof
+    {
+        public long ID { get; set; }
+        public string SERVICE_GUID { get; set; }
+        public string SERVICE_NAME { get; set; }
+        public string SERVICE_COST { get; set; }
+        public string SERVICE_COUNT { get; set; }
+        public string SERVICE_END_COST { get; set; }
+        public string SERVICE_PERCENT { get; set; }
+        public string SERVICE_SHOP_ID { get; set; }
+        public string SERVICE_COMMENT { get; set; }
+        public string SERVICE_CUSTOM { get; set; }
+        public string DATESTAMP { get; set; }
+        public string MASTER_GUID { get; set; }
+        public Nullable<long> MASTER_ID { get; set; }
+        public string SERVICE_GUID1 { get; set; }
     }
 
     public class REQUEST__get_requests_prof
@@ -169,6 +291,8 @@ namespace MATORIN_Core_API.Models.V2
         public string PROF_END_TIME { get; set; }
         public string REQUEST_COMMENT { get; set; }
         public string COMMENT_DATETIME { get; set; }
+        public string TYPE_ID { get; set; }
+        public string TYPE { get; set; }
 
     }
 

@@ -51,6 +51,8 @@ namespace MATORIN_Core_API.Controllers.Get_profrequest_list.V2
             Rootobject_get_requests_prof grp = new Rootobject_get_requests_prof();
             List<REQUEST__get_requests_prof> lgrp = new List<REQUEST__get_requests_prof>();
             List<REQUEST_SERVICES_get_requests_prof> lgrps = new List<REQUEST_SERVICES_get_requests_prof>();
+            List<REQUEST__get_suppreq_prof> lgrp2 = new List<REQUEST__get_suppreq_prof>();
+            List<SUPPREQ_SERVICES_get_requests_prof> lgrps2 = new List<SUPPREQ_SERVICES_get_requests_prof>();
             try
             {
 
@@ -58,9 +60,10 @@ namespace MATORIN_Core_API.Controllers.Get_profrequest_list.V2
                 
 
                 var db = await _context.usp_QUICK_API_get_requests_prof_Result_v2.FromSqlRaw("usp_QUICK_API_get_requests_prof_v2 {0},{1}", param.tokenID, param.STATUS_ID).AsNoTracking().ToListAsync();
-                 
+                var db2 = await _context.usp_QUICK_API_get_requests_master_suppreq_prof_Result.FromSqlRaw("usp_QUICK_API_get_requests_master_suppreq_prof {0},{1}", param.tokenID, param.STATUS_ID).AsNoTracking().ToListAsync();
 
-                if (db.Count == 0)
+
+                if (db.Count == 0 && db2.Count == 0)
                 {
                     grp = new Rootobject_get_requests_prof
                     { ResultData = new Resultdata_get_requests_prof
@@ -73,6 +76,120 @@ namespace MATORIN_Core_API.Controllers.Get_profrequest_list.V2
                     return grp;
                 }
 
+                //Заявки из магазина
+                foreach (var i in db2)
+                {
+                    var rs2 = await _context.sp_QUICK_API_get_prof_services_by_master_suppreq_request_Result.FromSqlRaw("sp_QUICK_API_get_prof_services_by_master_suppreq_request {0}", i.ID).AsNoTracking().ToListAsync();
+
+                   /* //Добавляем массив файлов
+
+                    List<Files_url> fu = new List<Files_url>();
+                    //string f = "";
+                    //string p = "";
+
+
+
+                    if (i.FILES.Length > 0 && i.FILES.Contains("prev") && i.FILES.Contains(";"))
+                    {
+                        string[] farr1 = i.FILES.Split("|");
+
+                        foreach (var it in farr1)
+                        {
+                            string[] farr2 = it.Split(";");
+
+
+                            fu.Add(new Files_url
+                            {
+                                URL_FILES = farr2[0],
+                                PREVIEW = farr2[1]
+
+                            });
+
+                        }
+
+
+
+                    }*/
+
+                    foreach (var s in rs2)
+                    {
+                        lgrps2.Add(
+                        new SUPPREQ_SERVICES_get_requests_prof
+                        {
+                            MASTER_GUID = s.MASTER_GUID,
+                            MASTER_ID = s.MASTER_ID,
+                            ID = s.ID,
+                            DATESTAMP = s.DATESTAMP.ToString(),
+                            SERVICE_COMMENT = s.SERVICE_COMMENT,
+                            SERVICE_COST = s.SERVICE_COST,
+                            SERVICE_COUNT =s.SERVICE_COUNT,
+                            SERVICE_CUSTOM =s.SERVICE_CUSTOM,
+                            SERVICE_END_COST = s.SERVICE_END_COST,
+                            SERVICE_GUID = s.SERVICE_GUID,
+                            SERVICE_NAME = s.SERVICE_NAME,
+                            SERVICE_PERCENT = s.SERVICE_PERCENT,
+                            SERVICE_SHOP_ID =s.SERVICE_SHOP_ID
+
+
+                        }
+
+                          );
+                    }
+
+                    lgrp2.Add(new REQUEST__get_suppreq_prof
+                    {
+                        ID = i.ID,
+                        AUTHOR = i.AUTHOR,
+                        CLICK_DISP = i.CLICK_DISP,
+                        CLICK_MANAGER = i.CLICK_MANAGER,
+                        CLICK_RESP = i.CLICK_RESP,
+                        CLICK_SUPERDISP = i.CLICK_SUPERDISP,
+                        CLICK_SUPPDISP = i.CLICK_SUPPDISP,
+                        CLIENT = i.CLIENT,
+                        COMMENT = i.COMMENT,
+                        COMMENTS = i.COMMENT,
+                        CRDATE = i.CRDATE,
+                        CUSTOM = i.CUSTOM,
+                        FILES = i.FILES,
+                        GUID  = i.GUID,
+                        ICON = i.ICON,
+                        LOGIN = i.LOGIN,
+                        MOBILE_NUMBER  = i.MOBILE_NUMBER,
+                        OBJECT = i.OBJECT,
+                        OBJECT_ID = i.OBJECT_ID,
+                        OBJECT_NAME = i.OBJECT_NAME,
+                        PAYED = i.PAYED,
+                        PAYMENT_SUMM = i.PAYMENT_SUMM,
+                        PHONE_NUMBER = i.PHONE_NUMBER,
+                        REQUEST_TYPE = i.REQUEST_TYPE,
+                        RESPONSIBLE_ID = i.RESPONSIBLE_ID,
+                        ROOM = i.ROOM,
+                        SPECIALIST_ID = i.SPECIALIST_ID,
+                        STATUS = i.STATUS,
+                        STATUS_ID = i.STATUS_ID,
+                        SUPPLIER = i.SUPPLIER,
+                        SUPPLIER_GUID = i.SUPPLIER_GUID,
+                        SUPPREQUEST_SERVICES = lgrps2.ToArray(),
+                        TOKENID = i.TOKENID,
+                        WORKBEGIN = i.WORKBEGIN.ToString(),
+                        WORKDATE = i.WORKDATE.ToString(),
+                        WORKEND = i.WORKEND.ToString(),
+                        TYPE = "Магазин",
+                        TYPE_ID = "2"
+
+
+
+
+                    }
+
+                        );
+
+                    lgrps2.Clear();
+                }
+                
+
+
+                //Бесплатные заявки
                 foreach (var i in db)
                 {
                     var rs = await _context.sp_QUICK_API_get_prof_services_by_request_Result.FromSqlRaw("sp_QUICK_API_get_prof_services_by_request {0}", i.REQUEST_ID).AsNoTracking().ToListAsync();
@@ -80,8 +197,8 @@ namespace MATORIN_Core_API.Controllers.Get_profrequest_list.V2
                     //Добавляем массив файлов
 
                     List<Files_url> fu = new List<Files_url>();
-                    string f = "";
-                    string p = "";
+                    //string f = "";
+                    //string p = "";
                     
 
                     
@@ -124,6 +241,7 @@ namespace MATORIN_Core_API.Controllers.Get_profrequest_list.V2
                         SERVICE_SUPPLIER = s.SERVICE_SUPPLIER,
                         SERVICE_UNIT = s.SERVICE_UNIT,
                         SUPPLIER_GUID =s.SUPPLIER_GUID
+                        
                         
                        
                     }
@@ -201,7 +319,8 @@ namespace MATORIN_Core_API.Controllers.Get_profrequest_list.V2
                         WORKING_TIME = i.WORKING_TIME.ToString(),
                         REQUEST_COMMENT = i.REQUEST_COMMENT,
                         COMMENT_DATETIME = i.COMMENT_DATETIME.ToString(),
-                        
+                        TYPE = "ТО",
+                        TYPE_ID = "1"
 
 
                     }
@@ -213,10 +332,12 @@ namespace MATORIN_Core_API.Controllers.Get_profrequest_list.V2
                         Result = "Success",
                         ErrNo = "0",
                         ErrMsg = "OK",
-                        REQUESTS = lgrp.ToArray()
-                     }
+                        REQUESTS = lgrp.ToArray(),
+                        SUPPREQUESTS = lgrp2.ToArray(),
+                    }
                     };
                     lgrps.Clear();
+                    
                 }
                 return grp;
                 

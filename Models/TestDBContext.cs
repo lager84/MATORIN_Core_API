@@ -34,6 +34,13 @@ namespace MATORIN_Core_API.Models
         public DbSet<V2.sp_QUICK_API_new_master_suppreq_add_NEW> sp_QUICK_API_new_master_suppreq_add_NEW { get; set; }
         public DbSet<V2.sp_QUICK_API_new_slave_suppreq_add_NEW> sp_QUICK_API_new_slave_suppreq_add_NEW { get; set; }
         public DbSet<V2.sp_QUICK_API_get_room_by_token_Result> sp_QUICK_API_get_room_by_token_Result { get; set; }
+        public DbSet<V2.usp_QUICK_API_get_requests_master_suppreq_prof_Result> usp_QUICK_API_get_requests_master_suppreq_prof_Result { get; set; }
+        public DbSet<V2.sp_QUICK_API_get_prof_services_by_master_suppreq_request_Result> sp_QUICK_API_get_prof_services_by_master_suppreq_request_Result { get; set; }
+        public DbSet<V2.sp_QUICK_API_new_slave_suppreq_edit_Result> sp_QUICK_API_new_slave_suppreq_edit_Result { get; set; }
+        public DbSet<V2.sp_QUICK_API_Delete_Services_For_SupRequest> sp_QUICK_API_Delete_Services_For_SupRequest { get; set; }
+        public DbSet<V2.usp_QUICK_API_change_suppreq_status_prof> usp_QUICK_API_change_suppreq_status_prof { get; set; }
+
+        
 
 
 

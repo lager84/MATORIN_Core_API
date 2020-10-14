@@ -205,6 +205,85 @@
              
              </remarks>
         </member>
+        <member name="M:MATORIN_Core_API.Controllers.v2.Edit_suppreq_slaveController.Post_edit_slave_suppreq(MATORIN_Core_API.Models.V2.Params_Rootobject_Edit_slave_suppreq)">
+             <summary>
+             Редактирование заявки магазина.
+             </summary>
+             <remarks>
+             Тестовый запрос:
+            
+                 POST /Edit_suppreq_slave
+                 
+             {
+             "supp_slave_edit_Request": [
+             {
+             "ID": "567",
+             "GUID": "c4354771-3b85-4b67-ac45-9a7fe7ea7ae1",
+             "SERVICE_GUID": "72120948-F5FE-4E28-8B5B-5DF88D0E2B63",
+              "SERVICE_NAME": " Cанитарно-технические работы ",
+              "SERVICE_COST": "",
+             "SERVICE_COUNT": "1",
+             "SERVICE_END_COST": "0.00",
+             "SERVICE_PERCENT": "",
+             "SERVICE_SHOP_ID": "",
+             "SERVICE_COMMENT": null,
+             "SERVICE_CUSTOM": null,
+             "MASTER_GUID": "c4354771-3b85-4b67-ac45-9a7fe7ea7ae1",
+             "MASTER_ID": "567"
+             },
+             {
+             "ID": "567",
+             "GUID": "c4354771-3b85-4b67-ac45-9a7fe7ea7ae1",
+             "SERVICE_GUID": "A78334DA-853C-4960-B810-D1EA6D5CDE13",
+             "SERVICE_NAME": " Акриловое выравнивание ",
+             "SERVICE_COST": "",
+             "SERVICE_COUNT": "0",
+             "SERVICE_END_COST": "0.00",
+             "SERVICE_PERCENT": "",
+             "SERVICE_SHOP_ID": "",
+             "SERVICE_COMMENT": null,
+             "SERVICE_CUSTOM": null,
+             "MASTER_GUID": "c4354771-3b85-4b67-ac45-9a7fe7ea7ae1",
+             "MASTER_ID": "567"
+             }
+             ]
+             }
+             
+             
+             </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.v2.Get_room_by_tokenController.Post(MATORIN_Core_API.Models.V2.Params_get_room_by_token)">
+            <summary>
+            Получить список помещений c QR кодами.
+            
+            
+            Тестовый запрос.
+            
+            {"tokenId":"87F0C268-5FCA-44BA-8873-13FD9276C871"}
+            
+            </summary>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.v2.LoginSecondController.Post_LoginSecond(MATORIN_Core_API.Models.V2.Params_LoginSecond)">
+            <summary>
+            Авторизация Жители.
+            </summary>
+             <remarks>
+             Тестовый запрос:
+            
+                 POST /LoginSecond
+                 
+             {
+             
+             "sc":"Login_779",
+             
+             "pass":"123456Aa",
+             
+             "device_id":"2613000F-3BB9-4026-A892-9716F51E6D08",
+             
+             }
+             
+             </remarks>
+        </member>
         <member name="M:MATORIN_Core_API.Controllers.Get_all_services_prof.V2.Get_all_services_profController.Post_Get_all_services_prof(MATORIN_Core_API.Models.Params_get_mp_services_prof)">
              <summary>
              Получить список услуг.
@@ -246,38 +325,6 @@
              }
              
              В поле FILES обязательно массив такого типа http://31.3.22.233/Files/87F0C268-5FCA-44BA-8873-13FD9276C871/5265b5f4-e831-4652-a3cf-f3fbfc466b72.jpeg;http://31.3.22.233/Files/87F0C268-5FCA-44BA-8873-13FD9276C871/5265b5f4-e831-4652-a3cf-f3fbfc466b72_prev.jpeg|http://31.3.22.233/Files/76F0C268-5FCA-44BA-8873-13FD9276C871/5265b5f4-e831-4652-a3cf-f3fbfc466b72.jpeg;http://31.3.22.233/Files/76F0C268-5FCA-44BA-8873-13FD9276C871/5265b5f4-e831-4652-a3cf-f3fbfc466b72_prev.jpeg 
-             
-             </remarks>
-        </member>
-        <member name="M:MATORIN_Core_API.Controllers.v2.Get_room_by_tokenController.Post(MATORIN_Core_API.Models.V2.Params_get_room_by_token)">
-            <summary>
-            Получить список помещений c QR кодами.
-            
-            
-            Тестовый запрос.
-            
-            {"tokenId":"87F0C268-5FCA-44BA-8873-13FD9276C871"}
-            
-            </summary>
-        </member>
-        <member name="M:MATORIN_Core_API.Controllers.v2.LoginSecondController.Post_LoginSecond(MATORIN_Core_API.Models.V2.Params_LoginSecond)">
-            <summary>
-            Авторизация Жители.
-            </summary>
-             <remarks>
-             Тестовый запрос:
-            
-                 POST /LoginSecond
-                 
-             {
-             
-             "sc":"Login_779",
-             
-             "pass":"123456Aa",
-             
-             "device_id":"2613000F-3BB9-4026-A892-9716F51E6D08",
-             
-             }
              
              </remarks>
         </member>
@@ -460,6 +507,29 @@
              "PROF_END_TIME" :"22:14:06", //Не обязательные
              
              }}
+             
+             </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Models.v2.Change_suppreq_statusController.Post_change_suppreq_status_prof(MATORIN_Core_API.Models.V2.Param__change_suppreq_status_prof)">
+             <summary>
+             Редактирование статус заявки магазин.
+             </summary>
+             <remarks>
+             Тестовый запрос:
+            
+                 POST /Change_suppreq_status
+                 
+             {
+             
+              "DESCRIPTION":"",
+              
+              "REQ_GUID":"c4354771-3b85-4b67-ac45-9a7fe7ea7ae1",
+              
+              "STATUS_ID":"2",
+              
+              "tokenID":"FB726D76-8BFF-4566-AF9B-103D3159787F"
+            
+             }
              
              </remarks>
         </member>
