@@ -94,23 +94,24 @@ namespace MATORIN_Core_API.Controllers.V2
         /// 
         /// </remarks>
         [HttpPost]
-        public async Task<ActionResult<Rootobject_New_suppreq>> Post_New_suppreq([FromBody]Params_Rootobject_New_suppreq param)
+        public async Task<ActionResult<Rootobject_new_master_suppreq_add>> Post_New_suppreq([FromBody] sp_QUICK_API_new_master_suppreq_add_param param)
         {
             string IDs = "0";
             string guid = Guid.NewGuid().ToString();
-            Rootobject_New_suppreq lrq = new Rootobject_New_suppreq();
+            Rootobject_new_master_suppreq_add lrq = new Rootobject_new_master_suppreq_add();
+            
             List<Params_New_slave_suppreq> olist = new List<Params_New_slave_suppreq>();
 
             try
             {
-                var db = await _context.sp_QUICK_API_new_master_suppreq_add_NEW.FromSqlRaw("sp_QUICK_API_new_master_suppreq_add_NEW {0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13}", param.suppRequest.tokenID, param.suppRequest.login, guid , param.suppRequest.STATUS, param.suppRequest.AUTHOR , param.suppRequest.OBJECT, param.suppRequest.ROOM , param.suppRequest.CLIENT , param.suppRequest.PHONE_NUMBER, param.suppRequest.PAYMENT_SUMM , param.suppRequest.PAYED , param.suppRequest.SUPPLIER, param.suppRequest.SUPPLIER_GUID, param.suppRequest.OBJECT_ID).ToListAsync();
+                var db = await _context.sp_QUICK_API_new_master_suppreq_add.FromSqlRaw("sp_QUICK_API_new_master_suppreq_add {0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13},{14},{15},{16},{17},{18},{19},{20},{21}", param.suppRequest.TOKENID, param.suppRequest.LOGIN, guid , param.suppRequest.STATUS, param.suppRequest.AUTHOR , param.suppRequest.OBJECT, param.suppRequest.ROOM , param.suppRequest.CLIENT , param.suppRequest.PHONE_NUMBER, param.suppRequest.COMMENT, param.suppRequest.FILES, param.suppRequest.PAYMENT_SUMM , param.suppRequest.PAYED , param.suppRequest.SUPPLIER, param.suppRequest.COMMENTS ,param.suppRequest.CUSTOM, param.suppRequest.WORKDATE, param.suppRequest.WORKBEGIN , param.suppRequest.WORKEND,  param.suppRequest.SUPPLIER_GUID, param.suppRequest.OBJECT_ID, param.suppRequest.request_type ).ToListAsync();
 
                 if (db.Count == 0)
                 {
 
-                    lrq = new Rootobject_New_suppreq
+                    lrq = new Rootobject_new_master_suppreq_add
                     {
-                        ResultData = new Resultdata_New_suppreq
+                        ResultData = new ResultData_new_master_suppreq_add
                         {
                             Result = "Fail",
                             ErrNo = "200.2",
@@ -134,7 +135,7 @@ namespace MATORIN_Core_API.Controllers.V2
                 foreach (var i in param.suppRequest.SUPPSERVICES)
                 {
 
-                    var dbs = await _context.sp_QUICK_API_new_slave_suppreq_add_NEW.FromSqlRaw("sp_QUICK_API_new_slave_suppreq_add_NEW {0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13},{14},{15},{16},{17}", i.SERVICE_GUID, i.SERVICE_NAME, i.SERVICE_COST,i.SERVICE_COUNT, i.SERVICE_END_COST, i.SERVICE_PERCENT , i.SERVICE_SHOP_ID, i.SERVICE_COMMENT, i.SERVICE_CUSTOM, guid , IDs , i.COMMENT, i.FILES , i.COMMENTS, i.CUSTOM, i.WORKDATE, i.WORKBEGIN, i.WORKEND ).ToListAsync();
+                    var dbs = await _context.sp_QUICK_API_new_slave_suppreq_add_NEW.FromSqlRaw("sp_QUICK_API_new_slave_suppreq_add {0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10}", i.SERVICE_GUID, i.SERVICE_NAME, i.SERVICE_COST,i.SERVICE_COUNT, i.SERVICE_END_COST, i.SERVICE_PERCENT , i.SERVICE_SHOP_ID, i.SERVICE_COMMENT, i.SERVICE_CUSTOM, guid , IDs ).ToListAsync();
 
                    
 
@@ -155,9 +156,9 @@ namespace MATORIN_Core_API.Controllers.V2
                 }
 
 
-                lrq = new Rootobject_New_suppreq
+                lrq = new Rootobject_new_master_suppreq_add
                 {
-                    ResultData = new Resultdata_New_suppreq
+                    ResultData = new ResultData_new_master_suppreq_add
                     {
                         Result = "Success",
                         ErrNo = "0",
@@ -175,9 +176,9 @@ namespace MATORIN_Core_API.Controllers.V2
             }
             catch (Exception e)
             {
-                lrq = new Rootobject_New_suppreq
+                lrq = new Rootobject_new_master_suppreq_add
                 {
-                    ResultData = new Resultdata_New_suppreq
+                    ResultData = new ResultData_new_master_suppreq_add
                     {
                         Result = "Fail",
                         ErrNo = "666",
