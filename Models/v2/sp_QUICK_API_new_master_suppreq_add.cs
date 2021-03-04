@@ -1,7 +1,10 @@
-﻿namespace MATORIN_Core_API.Models.V2
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace MATORIN_Core_API.Models.V2
 {
     public class sp_QUICK_API_new_master_suppreq_add
     {
+        [Key]
         public string ID { get; set;}
     }
 
@@ -89,7 +92,7 @@
         
     }
 
-    public class Resultdata_get_accounts_by_device
+    public class Resultdata_new_master_suppreq_add
     {
 
         public string ID { get; set; }

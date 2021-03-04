@@ -605,7 +605,7 @@
              
              </remarks>
         </member>
-        <member name="M:MATORIN_Core_API.Controllers.V2.New_suppreqController.Post_New_suppreq(MATORIN_Core_API.Models.V2.Params_Rootobject_New_suppreq)">
+        <member name="M:MATORIN_Core_API.Controllers.V2.New_suppreqController.Post_New_suppreq(MATORIN_Core_API.Models.V2.sp_QUICK_API_new_master_suppreq_add_param)">
             <summary>
             Заявка для жителя с корзиной.
             </summary>
