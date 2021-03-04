@@ -5,6 +5,7 @@ using MATORIN_Core_API.Models.V2;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -17,10 +18,16 @@ namespace MATORIN_Core_API.Controllers.Get_profrequest_list.V2
     public class Get_profrequest_listController : Controller
     {
         private readonly Models.TestDBContext _context;
+        private readonly ILogger<Get_profrequest_listController> _logger;
+
 
         public Get_profrequest_listController(Models.TestDBContext context)
         {
+          // _logger = logger;
+           // _logger.LogDebug(1, "NLog добавлен Get_profrequest_listController");
+
             _context = context;
+           
         }
 
         /// <summary>
@@ -47,6 +54,7 @@ namespace MATORIN_Core_API.Controllers.Get_profrequest_list.V2
         [HttpPost]
         public async Task<ActionResult<Rootobject_get_requests_prof>>Post_Get_profrequest_list([FromBody]Params_get_requests_prof param)
         {
+           
 
             Rootobject_get_requests_prof grp = new Rootobject_get_requests_prof();
             List<REQUEST__get_requests_prof> lgrp = new List<REQUEST__get_requests_prof>();
@@ -56,11 +64,15 @@ namespace MATORIN_Core_API.Controllers.Get_profrequest_list.V2
             try
             {
 
-              
+
+
                 
+
 
                 var db = await _context.usp_QUICK_API_get_requests_prof_Result_v2.FromSqlRaw("usp_QUICK_API_get_requests_prof_v2 {0},{1}", param.tokenID, param.STATUS_ID).AsNoTracking().ToListAsync();
                 var db2 = await _context.usp_QUICK_API_get_requests_master_suppreq_prof_Result.FromSqlRaw("usp_QUICK_API_get_requests_master_suppreq_prof {0},{1}", param.tokenID, param.STATUS_ID).AsNoTracking().ToListAsync();
+
+                //_logger.LogInformation("Запрос");
 
 
                 if (db.Count == 0 && db2.Count == 0)
@@ -157,6 +169,8 @@ namespace MATORIN_Core_API.Controllers.Get_profrequest_list.V2
                         MOBILE_NUMBER  = i.MOBILE_NUMBER,
                         OBJECT = i.OBJECT,
                         OBJECT_ID = i.OBJECT_ID,
+                        Entrance_Tex = i.Entrance_Tex,
+                        Floor_Tex = i.Floor_Tex,
                         OBJECT_NAME = i.OBJECT_NAME,
                         PAYED = i.PAYED,
                         PAYMENT_SUMM = i.PAYMENT_SUMM,
@@ -175,7 +189,8 @@ namespace MATORIN_Core_API.Controllers.Get_profrequest_list.V2
                         WORKDATE = i.WORKDATE.ToString(),
                         WORKEND = i.WORKEND.ToString(),
                         TYPE = "Магазин",
-                        TYPE_ID = "2"
+                        TYPE_ID = "2",
+                        DESCRIPTION = i.DESCRIPTION
 
 
 
@@ -325,9 +340,15 @@ namespace MATORIN_Core_API.Controllers.Get_profrequest_list.V2
 
                     }
 
-                        );
-                    grp = new Rootobject_get_requests_prof 
-                    { ResultData = new Resultdata_get_requests_prof
+                       );
+                    
+                    lgrps.Clear();
+                    
+                }
+
+                grp = new Rootobject_get_requests_prof
+                {
+                    ResultData = new Resultdata_get_requests_prof
                     {
                         Result = "Success",
                         ErrNo = "0",
@@ -335,10 +356,8 @@ namespace MATORIN_Core_API.Controllers.Get_profrequest_list.V2
                         REQUESTS = lgrp.ToArray(),
                         SUPPREQUESTS = lgrp2.ToArray(),
                     }
-                    };
-                    lgrps.Clear();
-                    
-                }
+                };
+
                 return grp;
                 
             }

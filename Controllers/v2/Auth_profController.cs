@@ -117,6 +117,8 @@ namespace MATORIN_Core_API.Controllers.Auth_prof.V2
                             PHOTO = i.PHOTO,
                             FIO = i.ACCOUNT_NAME,
                             EMAIL = i.E_MAIL,
+                            IS_SUPPLIER = i.IS_SUPPLIER,
+                            SUPP_GUID = i.SUPP_GUID,
                             OBJECTS = olist.ToArray(),
                             Result = "Success",
                             ErrNo = "0",

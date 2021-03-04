@@ -8,6 +8,9 @@ namespace MATORIN_Core_API.Models
         [Key]
         public long id { get; set; }
         public Nullable<long> parent_id { get; set; }
+        //public string PARENT_ID { get; set; }
+        public string DIRECTION_GUID { get; set; }
+        public string NAME { get; set; }
         public string SERVICE_SUPPLIER { get; set; }
         public string SUPPLIER_ICON { get; set; }
         public string SERVICE_NAME { get; set; }
@@ -41,6 +44,8 @@ namespace MATORIN_Core_API.Models
         public string ID { get; set; }
         public object[] IMAGES { get; set; }
         public string PARENT_ID { get; set; }
+        public string DIRECTION_GUID { get; set; }
+        public string NAME { get; set; }
         public string SERVICE_COST { get; set; }
         public string SERVICE_GROUP { get; set; }
         public string SERVICE_GUID { get; set; }
@@ -60,6 +65,7 @@ namespace MATORIN_Core_API.Models
         [Required]
         public string LOTUS_GUID { get; set; }
         public string SERVICE_GUID { get; set; }
+        public string SUPP_GUID { get; set; }
 
     }
 

@@ -1,14 +1,16 @@
+using IdentityModel;
 using MATORIN_Core_API.Handler;
 using MATORIN_Core_API.Models;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Versioning;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System;
 
@@ -16,9 +18,12 @@ namespace MATORIN_Core_API
 {
     public class Startup
     {
+        
+
         public Startup(IConfiguration configuration)
         {
             Configuration = configuration;
+            
         }
 
         public IConfiguration Configuration { get; }
@@ -26,15 +31,38 @@ namespace MATORIN_Core_API
         // This method gets called by the runtime. Use this method to add services to the container.
         public void ConfigureServices(IServiceCollection services)
         {
+             
+
+
+
             services.AddControllers();
 
                 services.AddDbContext<TestDBContext>(options =>
                 options.UseSqlServer(
                     Configuration.GetConnectionString("TestDBDatabase")));
 
+            
+            //Терминалы
+            services.AddHttpClient("Terminal", c =>
+            {
+                c.BaseAddress = new Uri("http://172.20.20.30:8080");
+               
+            });
+
+            //Tinkoff
+            services.AddHttpClient("Tinkoff", c =>
+            {
+                c.BaseAddress = new Uri("https://securepay.tinkoff.ru/v2/");
+
+            });
+
+            //_________________________________________________
+
             services.AddDbContext<KvorumContext>(options =>
                 options.UseSqlServer(
                     Configuration.GetConnectionString("KvorumDatabase")));
+
+            
 
             services.AddControllers().AddJsonOptions(options =>
             {
@@ -78,16 +106,51 @@ namespace MATORIN_Core_API
 
             });
 
-            services.AddAuthentication("BasicAuthentication")
-                .AddScheme<AuthenticationSchemeOptions, BasicAuthenticationHandler>("BasicAuthentication", null);
 
-          
+            //Basic авторизация
+             services.AddAuthentication("BasicAuthentication")
+             .AddScheme<AuthenticationSchemeOptions, BasicAuthenticationHandler>("BasicAuthentication", null);
+
+            //IdentityServer авторизация
+
+            //services.AddAuthentication("Bearer")
+            //  .AddJwtBearer("Bearer", options =>
+            //  {
+            //      options.Authority = "https://localhost:5001";                
+            //      //options.RequireHttpsMetadata = false;
+            //      options.TokenValidationParameters = new TokenValidationParameters
+            //      {
+            //          ValidateAudience = false
+            //      };
+
+            //      // options.Audience = "apiCore";
+            //  });
+
+
+
+
+
+            //services.AddAuthorization(options =>
+            //{
+            //    options.AddPolicy("ApiScope", policy =>
+            //    {
+            //        policy.RequireAuthenticatedUser();                   
+            //        policy.RequireClaim("scope", "apiCore");
+            //        policy.RequireClaim("trr", "125800");
+
+            //    });
+            //});
+
+
+
+
 
             services.AddApiVersioning(o => {
                 o.ReportApiVersions = true;
                 o.AssumeDefaultVersionWhenUnspecified = true;
                 o.DefaultApiVersion = new ApiVersion(1, 0); });
         }
+
 
 
         //Комментарии к swagger
@@ -127,6 +190,11 @@ namespace MATORIN_Core_API
             app.UseAuthentication();
 
             app.UseAuthorization();
+
+            app.Use(async (context, next) => {
+                context.Request.EnableBuffering();
+                await next();
+            });
 
             app.UseEndpoints(endpoints =>
             {

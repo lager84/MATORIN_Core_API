@@ -40,7 +40,7 @@ namespace MATORIN_Core_API.Models.V2
         public string CHILDS { get; set; }
         public string ID { get; set; }
         public object[] IMAGES { get; set; }
-        public string PARENT_ID { get; set; }
+        public string NAME { get; set; }
         public string SERVICE_COST { get; set; }
         public string SERVICE_GROUP { get; set; }
         public string SERVICE_GUID { get; set; }

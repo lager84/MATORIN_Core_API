@@ -252,6 +252,27 @@
              
              </remarks>
         </member>
+        <member name="M:MATORIN_Core_API.Controllers.v2.Get_by_LSController.Post_Inddata_prof(MATORIN_Core_API.Models.V2.sp_QUICK_API_get_Inddata_Params)">
+            <summary>
+            Лицевые счета.
+            </summary>
+             <remarks>
+             Тестовый запрос:
+            
+                 POST /Get_by_LS
+                 
+             {
+             
+             "object_id":"389",
+             
+             "room":"5",
+             
+             "roomT":"1"
+             
+             }
+             
+             </remarks>
+        </member>
         <member name="M:MATORIN_Core_API.Controllers.v2.Get_room_by_tokenController.Post(MATORIN_Core_API.Models.V2.Params_get_room_by_token)">
             <summary>
             Получить список помещений c QR кодами.
@@ -262,6 +283,35 @@
             {"tokenId":"87F0C268-5FCA-44BA-8873-13FD9276C871"}
             
             </summary>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.v2.Insert_Tinkoff_PayController.PostInsert_Tinkoff_Pay(MATORIN_Core_API.Models.V2.Params_Insert_Tinkoff_Pay)">
+             <summary>
+             ApplePay добавление информации о платеже.
+             </summary>
+             <remarks>
+             Тестовый запрос:
+            
+                         {
+                         "success":"True" ,
+                         "errorCode": "" ,
+                         "terminalKey": "1587371806007DEMO" ,
+                        "status" : "CONFIRMED",
+                        "paymentId": "364040268" ,
+                        "orderId": "221900_1605550160.594044" ,
+                        "amount": "1000" ,
+                        "paymentURL": "ApplePay" ,
+                        "tokenID": "E7299074-8D0D-6E9F-4325-83940021C70A",
+                        "f_amount": "10.00" ,
+                        "e_amount": "10.00" ,
+                        "req_id": "" ,
+                        "obj": "г.Москва, ул.Верхняя, д.20, корп.1 (квартиры), кв.900",
+                        "login": "221900",
+                        "msg": "" ,
+                        "details": "",
+                        "shop_id": "402068",
+                        "pay_guid": "111111111test"
+             
+             </remarks>
         </member>
         <member name="M:MATORIN_Core_API.Controllers.v2.LoginSecondController.Post_LoginSecond(MATORIN_Core_API.Models.V2.Params_LoginSecond)">
             <summary>
@@ -284,6 +334,106 @@
              
              </remarks>
         </member>
+        <member name="M:MATORIN_Core_API.Controllers.GA2.V2.GA2Controller.Post_GA2(System.String)">
+            <summary>
+            Получение списка счетов пользователя.
+            </summary>
+             <remarks>
+             
+             "device_id":"96ac803e-90ca-4cc5-8e49-658a6f8b3ba9"
+             
+             }
+             
+             </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.GA2.V2.Get_accural_paymentsController.Post_Get_accural_payments(MATORIN_Core_API.Models.V2.sp_QUICK_API_Get_accural_payments_param)">
+            <summary>
+            Квитанции.
+            </summary>
+             <remarks>
+             
+             {
+             
+             "id":"",
+             "login":"221900",
+             "month":"",
+             "type":""
+            
+             }
+             
+             </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.GA2.V2.Get_bank_paymentsController.Post_Get_bank_payments(MATORIN_Core_API.Models.V2.sp_QUICK_API_Get_bank_payments_param)">
+            <summary>
+            Оплаты.
+            </summary>
+             <remarks>
+             
+             {
+             
+             "login":"221900"
+             
+             }
+             
+             </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.GA2.V2.Get_meter_list_ubController.Post_Get_meter_list_ub(MATORIN_Core_API.Models.V2.sp_QUICK_API_get_meter_param)">
+            <summary>
+            Получение списка счетчиков.
+            </summary>
+             <remarks>
+             
+             {
+             
+             "tokenid":"96ac803e-90ca-4cc5-8e49-658a6f8b3ba9"
+             
+             }
+             
+             </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.GA2.V2.Get_mp_directionsController.Post_get_mp_directions(MATORIN_Core_API.Models.V2.sp_QUICK_API_get_mp_directions_param)">
+            <summary>
+            Направления в магазине.
+            </summary>
+             <remarks>
+             
+             "tokenid":"96ac803e-90ca-4cc5-8e49-658a6f8b3ba9"
+             
+             }
+             
+             </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.GA2.V2.Get_mp_servicesController.Post_Get_mp_services(MATORIN_Core_API.Models.V2.sp_QUICK_API_get_mp_services_param)">
+            <summary>
+            Товары / услуги предоставляемые поставщиком.
+            </summary>
+             <remarks>
+             
+             {
+             
+             "supplier_guid":"33B8494F-B46A-4F00-AA6F-9FFB0BCE8A6E",
+             "supplier_services_group_id":"11829",
+             "tokenID":"E7299074-8D0D-6E9F-4325-83940021C70A" 
+             
+             }
+             
+             </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.GA2.V2.Get_mp_suppliersController.Post_get_mp_suppliers(MATORIN_Core_API.Models.V2.sp_QUICK_API_get_mp_suppliers_param)">
+            <summary>
+            Поставщики в магазине.
+            </summary>
+             <remarks>
+             
+             {
+             
+             "tokenid":"96ac803e-90ca-4cc5-8e49-658a6f8b3ba9",
+             "direction":"401DC0F1-EC15-4E70-978C-BE8136351723"
+             
+             }
+             
+             </remarks>
+        </member>
         <member name="M:MATORIN_Core_API.Controllers.Get_all_services_prof.V2.Get_all_services_profController.Post_Get_all_services_prof(MATORIN_Core_API.Models.Params_get_mp_services_prof)">
              <summary>
              Получить список услуг.
@@ -301,6 +451,18 @@
              "LOTUS_GUID":"708FE989-71B1-FAB7-4325-7F18004498EB", 
              
              "SERVICE_GUID":"3FAF4C11-0A4B-4104-AC61-D0B7620DD159" //Не обязательный 
+             
+             }
+             
+             </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.Get_news_feed.V2.Get_news_feedController.Post_Get_news_feed(MATORIN_Core_API.Models.V2.sp_QUICK_API_get_news_feed_params)">
+            <summary>
+            Получение новостей.
+            </summary>
+             <remarks>
+             
+             "tokenid":"96ac803e-90ca-4cc5-8e49-658a6f8b3ba9"
              
              }
              
@@ -332,6 +494,59 @@
             <summary>
             Получить список помещений.
             </summary>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.GO2.V2.GO2Controller.Post_GO2(System.String)">
+            <summary>
+            Получение общей информации пользователя при загрузке приложения.
+            </summary>
+             <remarks>
+             {
+             
+             "tokenID":"96ac803e-90ca-4cc5-8e49-658a6f8b3ba9"
+             
+             }
+             
+             </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.GO2.V2.Meter_value_add_ubController.Post_meter_value_add_ub(MATORIN_Core_API.Models.V2.sp_QUICK_API_meter_value_add_ub_param)">
+            <summary>
+            Передача новых значений счетчиков.
+            </summary>
+             <remarks>
+             
+             {
+             
+             
+             "ID":"34968",
+             "VALUE":"6001.005",
+             "VALUE2":"",
+             "VALUE3":""
+            
+             
+             }
+             
+             </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.GO2.V2.Request_tinkoff_paymentController.Post_get_shopID(MATORIN_Core_API.Models.V2.sp_QUICK_API_get_shopID_param)">
+            <summary>
+            Получение ссылки на оплату Тенькоф.
+            </summary>
+             <remarks>
+             
+             {
+             
+             "e_amount":"1025.43",
+             "f_amount":"1008.0",
+             "login":"221900",
+             "obj":"г.Москва, ул.Верхняя, д.20, корп.1 (квартиры), кв.900",
+             "pay_guid":"5384FE94-46AF-4B87-8AA6-7073A13F915C",
+             "req_id":"",
+             "tokenID":"E7299074-8D0D-6E9F-4325-83940021C70A"
+             
+             }
+             
+             
+             </remarks>
         </member>
         <member name="M:MATORIN_Core_API.Controllers.New_prof_request_add.V2.New_prof_request_addController.Post_add_request_prof(MATORIN_Core_API.Models.Params_Rootobject_add_request_prof)">
              <summary>
@@ -507,6 +722,36 @@
              "PROF_END_TIME" :"22:14:06", //Не обязательные
              
              }}
+             
+             </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.Send_FCM_token.V2.Send_FCM_tokenController.Post_Send_FCM_token(MATORIN_Core_API.Models.V2.Params_new_fcm_token)">
+            <summary>
+            Cинхронизация FireBaseToken, выполняется при каждом входе в приложение.
+            </summary>
+             <remarks>
+             {
+             
+             "tokenID":"E7299074-8D0D-6E9F-4325-83940021C70A",
+             "login":"221900",
+             "obj":"г.Москва, ул.Верхняя, д.20, корп.1 (квартиры), кв.900",
+             "deviceID":"6ec63e2c-134a-42a6-8a43-28cfd720a731",
+             "fcm_token":"dUqIwkeMSpyJfFOptHVErc:APA91bG67a5S0XVePkZqkGQc-8pfzwd5eGbA_mY-qFA-SN7tHMKWfTcSHMQs6UxPlWRvBEAgHUITkv6t-lPBFMuNE22rjYE6VEfQRKeUOvlcL-grHZToXMPAdJtgkjEobz6YSYqePs8u",
+             "os":"android"
+             
+             }
+             
+             </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.Show_news.V2.Show_newsController.Post_show_news(MATORIN_Core_API.Models.V2.sp_QUICK_API_show_news__params)">
+            <summary>
+            Детализация новости.
+            </summary>
+             <remarks>
+             
+             "ID":"96"
+             
+             }
              
              </remarks>
         </member>

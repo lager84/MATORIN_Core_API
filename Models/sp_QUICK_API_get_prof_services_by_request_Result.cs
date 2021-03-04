@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -11,6 +12,7 @@ namespace MATORIN_Core_API.Models
         [Key]
         public Nullable<int> REQUEST_ID { get; set; }
         public Nullable<int> P_SERVICE_ID { get; set; }
+        [Column(TypeName = "decimal(18, 2)")]
         public Nullable<decimal> QUANTITY { get; set; }
         public string COST { get; set; }
         public string SERVICE_SUPPLIER { get; set; }

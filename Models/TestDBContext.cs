@@ -1,13 +1,23 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Console;
+using NLog.Extensions.Logging;
+using System;
 
 namespace MATORIN_Core_API.Models
 {
     public class TestDBContext : DbContext
     {
+        
+
         public TestDBContext(DbContextOptions<TestDBContext> options)
            : base(options)
         {
+
         }
+
+        
+    
 
         public DbSet<sp_QUICK_API_auth_prof_Result> sp_QUICK_API_auth_prof_Result { get; set; }
         public DbSet<usp_QUICK_API_get_requests_prof_Result> usp_QUICK_API_get_requests_prof_Result { get; set; }
@@ -39,8 +49,29 @@ namespace MATORIN_Core_API.Models
         public DbSet<V2.sp_QUICK_API_new_slave_suppreq_edit_Result> sp_QUICK_API_new_slave_suppreq_edit_Result { get; set; }
         public DbSet<V2.sp_QUICK_API_Delete_Services_For_SupRequest> sp_QUICK_API_Delete_Services_For_SupRequest { get; set; }
         public DbSet<V2.usp_QUICK_API_change_suppreq_status_prof> usp_QUICK_API_change_suppreq_status_prof { get; set; }
-
+       
+        //usp_Insert_Tinkoff_Pay_Request
+        public DbSet<V2.usp_Insert_Tinkoff_Pay> usp_Insert_Tinkoff_Pay { get; set; }
+        public DbSet<V2.sp_QUICK_API_get_Inddata_Result> sp_QUICK_API_get_Inddata_Result { get; set; }
         
+        
+        public DbSet<V2.sp_QUICK_API_get_accounts_by_device_Result> sp_QUICK_API_get_accounts_by_device_Result { get; set; }
+        public DbSet<V2.sp_QUICK_API_Get_object_Result> sp_QUICK_API_Get_object_Result { get; set; }
+        public DbSet<V2.sp_QUICK_API_get_news_feed_Result> sp_QUICK_API_get_news_feed_Result { get; set; }
+        public DbSet<V2.sp_QUICK_API_show_news_Result> sp_QUICK_API_show_news_Result { get; set; }
+        public DbSet<V2.usp_QUICK_API_new_fcm_token> usp_QUICK_API_new_fcm_token { get; set; }
+        public DbSet<V2.sp_QUICK_API_get_meter_list_ub> sp_QUICK_API_get_meter_list_ub { get; set; }
+        public DbSet<V2.sp_QUICK_API_meter_value_add_ub> sp_QUICK_API_meter_value_add_ub { get; set; }
+        public DbSet<V2.sp_QUICK_API_Get_accural_payments> sp_QUICK_API_Get_accural_payments { get; set; }
+        public DbSet<V2.sp_QUICK_API_Get_bank_payments> sp_QUICK_API_Get_bank_payments { get; set; }
+        public DbSet<V2.sp_QUICK_API_get_shopID> sp_QUICK_API_get_shopID { get; set; }
+        public DbSet<V2.usp_Insert_Tinkoff_Pay_Request> usp_Insert_Tinkoff_Pay_Request { get; set; }
+        public DbSet<V2.sp_QUICK_API_get_mp_directions> sp_QUICK_API_get_mp_directions { get; set; }
+        public DbSet<V2.sp_QUICK_API_get_mp_suppliers> sp_QUICK_API_get_mp_suppliers { get; set; }
+        public DbSet<V2.sp_QUICK_API_get_mp_services> sp_QUICK_API_get_mp_services { get; set; }
+        public DbSet<V2.Services_image> sp_QUICK_API_get_mp_service_images { get; set; }
+        public DbSet<V2.sp_QUICK_API_new_master_suppreq_add> sp_QUICK_API_new_master_suppreq_add { get; set; }
+
 
 
 
@@ -69,6 +100,28 @@ namespace MATORIN_Core_API.Models
             }
            );
 
+            modelBuilder.Entity<V2.sp_QUICK_API_show_news_Result>(entity =>
+            {
+                entity.HasNoKey();
+
+            }
+         );
+
+            modelBuilder.Entity<V2.usp_QUICK_API_new_fcm_token>(entity =>
+            {
+                entity.HasNoKey();
+
+            }
+         );
+
+            modelBuilder.Entity<V2.sp_QUICK_API_meter_value_add_ub>(entity =>
+            {
+                entity.HasNoKey();
+
+            }
+       );
+
+
 
             //modelBuilder.Entity<sp_QUICK_API_get_prof_services_by_request_Result>(entity =>
             //{
@@ -77,7 +130,6 @@ namespace MATORIN_Core_API.Models
             //}
             //);
         }
-    }
-
-    
+          }
+  
     }

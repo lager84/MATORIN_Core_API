@@ -12,7 +12,7 @@ namespace MATORIN_Core_API.Controllers.Get_all_services_prof.V2
 {
     [ApiVersion("2")]
     [ApiExplorerSettings(GroupName = "v2")]
-    [Authorize]
+    [Authorize]//[Authorize(Policy = "ApiScope")]
     [Route("api/v{version:apiVersion}/[controller]")]
     public class Get_all_services_profController : Controller
     {
@@ -52,7 +52,7 @@ namespace MATORIN_Core_API.Controllers.Get_all_services_prof.V2
             List<sp_QUICK_API_get_mp_service_images_Result> limage = new List<sp_QUICK_API_get_mp_service_images_Result>();
             try
             {
-                var db = await _context.usp_QUICK_API_get_mp_services_prof_Result.FromSqlRaw("usp_QUICK_API_get_mp_services_prof {0},{1},{2}", param.tokenID, param.LOTUS_GUID , param.SERVICE_GUID).AsNoTracking().ToListAsync();
+                var db = await _context.usp_QUICK_API_get_mp_services_prof_Result.FromSqlRaw("usp_QUICK_API_get_mp_services_prof {0},{1},{2},{3}", param.tokenID, param.LOTUS_GUID , param.SERVICE_GUID , param.SUPP_GUID).AsNoTracking().ToListAsync();
 
                 if (db.Count == 0)
                 {
@@ -95,6 +95,8 @@ namespace MATORIN_Core_API.Controllers.Get_all_services_prof.V2
                         CHILDS = i.CHILDS.ToString(),
                         ID = i.id.ToString(),
                         PARENT_ID = i.parent_id.ToString(),
+                        DIRECTION_GUID = i.DIRECTION_GUID,
+                        NAME = i.NAME,
                         SERVICE_COST = i.SERVICE_COST,
                         SERVICE_GROUP = i.SERVICE_GROUP,
                         SERVICE_GUID = i.SERVICE_GUID,

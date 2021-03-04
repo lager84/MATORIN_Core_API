@@ -79,13 +79,25 @@ namespace MATORIN_Core_API.Models.v2
                     switch (param.STATUS_ID)
                     {
                         case "1": //CANCEL
+                            ret.ErrMsg = "Заявка в работе";
+                            break;
+                        case "2": //CLOSE
+                            ret.ErrMsg = "Заявка отправлена";
+                            break;
+                        case "3": //RETURN
+                            ret.ErrMsg = "Заявка выполнена";
+                            break;
+                        case "4": //RETURN
                             ret.ErrMsg = "Заявка отменена";
                             break;
-                        case "6": //CLOSE
+                        case "5": //RETURN
                             ret.ErrMsg = "Заявка закрыта";
                             break;
-                        case "9": //RETURN
-                            ret.ErrMsg = "Заявка возвращена в работу";
+                        case "6": //RETURN
+                            ret.ErrMsg = "Заявка ожидает ответа Диспетчера";
+                            break;
+                        case "7": //RETURN
+                            ret.ErrMsg = "Заявка ожидает ответа Жителя";
                             break;
                         default: //
                             ret.ErrMsg = "Статус заявки изменен";

@@ -42,6 +42,9 @@ namespace MATORIN_Core_API.Models.V2
         public Nullable<bool> CLICK_SUPPDISP { get; set; }
         public Nullable<bool> CLICK_MANAGER { get; set; }
         public string ICON { get; set; }
+        public string DESCRIPTION { get; set; }
+        public string Entrance_Tex { get; set; }
+        public string Floor_Tex { get; set; }
     }
 
     public partial class sp_QUICK_API_get_prof_services_by_master_suppreq_request_Result
@@ -199,6 +202,10 @@ namespace MATORIN_Core_API.Models.V2
         public string ICON { get; set; }
         public string TYPE_ID { get; set; }
         public string TYPE { get; set; }
+        public string DESCRIPTION { get; set; }
+        public string Entrance_Tex { get; set; }
+        public string Floor_Tex { get; set; }
+
     }
 
     public class SUPPREQ_SERVICES_get_requests_prof

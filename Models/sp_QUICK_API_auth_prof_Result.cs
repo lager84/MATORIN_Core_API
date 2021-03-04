@@ -20,6 +20,8 @@ namespace MATORIN_Core_API.Models
         [ForeignKey("OBJECT_ID")]
         public string LOTUS_GUID { get; set; }
         public string PROJECT_GUID { get; set; }
+        public bool IS_SUPPLIER { get; set; }
+        public string SUPP_GUID { get; set; }
     }
 
     public class Params_auth_prof
@@ -54,6 +56,8 @@ namespace MATORIN_Core_API.Models
         public object ROOM { get; set; }
         public string Result { get; set; }
         public string TOKENID { get; set; }
+        public bool IS_SUPPLIER { get; set; }
+        public string SUPP_GUID { get; set; }
         public OBJECT_auth_prof[] OBJECTS{ get; set; }
     }
 
