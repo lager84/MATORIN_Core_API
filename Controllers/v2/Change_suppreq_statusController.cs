@@ -47,23 +47,23 @@ namespace MATORIN_Core_API.Models.v2
        /// </remarks>
       // POST api/<controller>
     [HttpPost]
-        public async Task<ActionResult<Rootobject_change_suppreq_status_prof>> Post_change_suppreq_status_prof([FromBody]Param__change_suppreq_status_prof param)
+        public async Task<ActionResult<Rootobject_change_suppreq_status>> Post_change_suppreq_status([FromBody] usp_QUICK_API_change_suppreq_status_param param)
         {
-            Rootobject_change_suppreq_status_prof erp = new Rootobject_change_suppreq_status_prof();
+            Rootobject_change_suppreq_status erp = new Rootobject_change_suppreq_status();
 
             try
             {
-                var db = await _context.usp_QUICK_API_change_suppreq_status_prof.FromSqlRaw("usp_QUICK_API_change_suppreq_status_prof {0} , {1} , {2} , {3}", param.TokenID , param.REQ_GUID , param.STATUS_ID , param.DESCRIPTION).AsNoTracking().ToListAsync();
+                var db = await _context.usp_QUICK_API_change_suppreq_status.FromSqlRaw("usp_QUICK_API_change_suppreq_status {0} , {1} , {2} , {3}", param.tokenID , param.REQ_GUID , param.STATUS_ID , param.DESCRIPTION).AsNoTracking().ToListAsync();
 
-                if (db.Count == 0)
+                if (db[0].ID == "0")
                 {
-                    erp = new Rootobject_change_suppreq_status_prof
+                    erp = new Rootobject_change_suppreq_status
                     {
-                        ResultData = new Resultdata_change_suppreq_status_prof
+                        ResultData = new ResultData_change_suppreq_status
                         {
                             Result = "Fail",
-                            ErrNo = "200.2",
-                            ErrMsg = "Ошибка изменения статуса заявки магазина ПРОФ",
+                            ErrNo = "500.4",
+                            ErrMsg = "Изменение статуса заявки произошло с ошибкой.",
                            
                         }
                     };
@@ -71,42 +71,30 @@ namespace MATORIN_Core_API.Models.v2
                     return erp;
                 }
 
-                if (db.Count > 0)
+                if (db[0].ID != "0")
                 {
 
-                    Resultdata_change_suppreq_status_prof ret = new Resultdata_change_suppreq_status_prof();
+                    ResultData_change_suppreq_status ret = new ResultData_change_suppreq_status();
 
                     switch (param.STATUS_ID)
                     {
                         case "1": //CANCEL
-                            ret.ErrMsg = "Заявка в работе";
-                            break;
-                        case "2": //CLOSE
-                            ret.ErrMsg = "Заявка отправлена";
-                            break;
-                        case "3": //RETURN
-                            ret.ErrMsg = "Заявка выполнена";
-                            break;
-                        case "4": //RETURN
                             ret.ErrMsg = "Заявка отменена";
                             break;
-                        case "5": //RETURN
+                        case "6": //CLOSE
                             ret.ErrMsg = "Заявка закрыта";
                             break;
-                        case "6": //RETURN
-                            ret.ErrMsg = "Заявка ожидает ответа Диспетчера";
-                            break;
-                        case "7": //RETURN
-                            ret.ErrMsg = "Заявка ожидает ответа Жителя";
+                        case "9": //RETURN
+                            ret.ErrMsg = "Заявка возвращена в работу";
                             break;
                         default: //
                             ret.ErrMsg = "Статус заявки изменен";
                             break;
                     }
 
-                    erp = new Rootobject_change_suppreq_status_prof
+                    erp = new Rootobject_change_suppreq_status
                     {
-                        ResultData = new Resultdata_change_suppreq_status_prof
+                        ResultData = new ResultData_change_suppreq_status
                         {
                             Result = "Success",
                             ErrNo = "0",
@@ -117,9 +105,9 @@ namespace MATORIN_Core_API.Models.v2
                 }
                 else
                 {
-                    erp = new Rootobject_change_suppreq_status_prof
+                    erp = new Rootobject_change_suppreq_status
                     {
-                        ResultData = new Resultdata_change_suppreq_status_prof
+                        ResultData = new ResultData_change_suppreq_status
                         {
                             Result = "Fail",
                             ErrNo = "700.4",
@@ -132,9 +120,9 @@ namespace MATORIN_Core_API.Models.v2
             }
             catch (Exception e)
             {
-                erp = new Rootobject_change_suppreq_status_prof
+                erp = new Rootobject_change_suppreq_status
                 {
-                    ResultData = new Resultdata_change_suppreq_status_prof
+                    ResultData = new ResultData_change_suppreq_status
                     {
                         Result = "Fail",
                         ErrNo = "666",

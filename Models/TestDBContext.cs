@@ -72,7 +72,12 @@ namespace MATORIN_Core_API.Models
         public DbSet<V2.Services_image> sp_QUICK_API_get_mp_service_images { get; set; }
         public DbSet<V2.sp_QUICK_API_new_master_suppreq_add> sp_QUICK_API_new_master_suppreq_add { get; set; }
         public DbSet<V2.sp_QUICK_API_get_request_list3> sp_QUICK_API_get_request_list3 { get; set; }
+        public DbSet<V2.usp_QUICK_API_GET_REQUEST> usp_QUICK_API_GET_REQUEST { get; set; }
+        public DbSet<V2.usp_QUICK_API_change_suppreq_status> usp_QUICK_API_change_suppreq_status { get; set; }
+        public DbSet<V2.sp_QUICK_API_get_supp_shopID> sp_QUICK_API_get_supp_shopID { get; set; }
+        public DbSet<V2.sp_QUICK_API_new_request_add2> sp_QUICK_API_new_request_add2 { get; set; }
 
+     
 
 
 

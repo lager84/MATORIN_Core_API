@@ -73,7 +73,7 @@ namespace MATORIN_Core_API.Controllers.GA2.V2
                 {
                     lrq = new Rootobject_get_request_list3
                     {
-                        ResultData = new ResultData_get_accounts_by_device { 
+                        ResultData = new ResultData_get_request_list3 { 
                             Result = "Fail",
                             ErrNo = "500.1",
                             ErrMsg = "Нет лицевых счетов для отображения."
@@ -88,25 +88,44 @@ namespace MATORIN_Core_API.Controllers.GA2.V2
 
                     foreach (var i in db)
                 {
-                    olist.Add(new Resultdata_get_accounts_by_device
+                    olist.Add(new Resultdata_get_request_list3
                     {
-                    ID = i.id.ToString(),
-                    LOGIN = i.LOGIN,
-                    TOKEN_ID = i.TOKEN_ID,
-                    DEVICE_ID = i.DEVICE_ID,
-                    CITY = i.CITY,
-                    ADDRESS = System.Text.RegularExpressions.Regex.Unescape(i.ADDRESS)
 
-                    });
+                        NUMBER = i.NUMBER,
+                    ID = i.ID,
+                    GUID = i.GUID,
+                    AUTHOR = i.AUTHOR,
+                    OBJECT = i.OBJECT,
+                    ROOM = i.ROOM,
+                    CLIENT = i.CLIENT,
+                    STATUS = i.STATUS,
+                    PHONE_NUMBER = i.PHONE_NUMBER,
+                    WORK_CAT = i.WORK_CAT,
+                    WORK_KIND = i.WORK_KIND,
+                    WORK_DESCR = i.WORK_DESCR,
+                    COMMENT = i.COMMENT,
+                    CRDATE = i.CRDATE2.ToString(),
+                    STATUS_NAME = i.STATUS_NAME,
+                    DESTINATION = i.DESTINATION,
+                    STATUS_ID = i.STATUS_ID.ToString(),
+                    WORKDATE = i.WORKDATE.ToString(),
+                    WORKBEGIN = i.WORKBEGIN.ToString(),
+                    WORKEND = i.WORKEND.ToString(),
+                    FILES = i.FILES,
+                    PAYED = i.PAYED,
+                    PAYMENT_SUMM = i.PAYMENT_SUMM,
+                    ICON = i.ICON,
 
-                    lrq = new Rootobject_get_accounts_by_device
+                });
+
+                    lrq = new Rootobject_get_request_list3
                     {
-                        ResultData = new ResultData_get_accounts_by_device
+                        ResultData = new ResultData_get_request_list3
                         {
                             Result = "Success",
                             ErrNo = "0",
-                            ErrMsg = "OK",
-                            ACCOUNTS = olist.ToArray(),
+                            ErrMsg = "OK",  
+                            REQUESTS = olist.ToArray(),
                         }
                         
                         
@@ -120,9 +139,9 @@ namespace MATORIN_Core_API.Controllers.GA2.V2
             catch(Exception e)
             {
 
-                lrq = new Rootobject_get_accounts_by_device
+                lrq = new Rootobject_get_request_list3
                 {
-                    ResultData = new ResultData_get_accounts_by_device { 
+                    ResultData = new ResultData_get_request_list3 { 
                    
                         Result = "Fail",
                         ErrNo = "666",

@@ -300,7 +300,7 @@ namespace MATORIN_Core_API.Controllers.GO2.V2
                 return true;
                 
                 }
-            catch(Exception e)
+            catch(Exception)
             {
                 return false;
             }

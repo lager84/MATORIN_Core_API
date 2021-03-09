@@ -43,7 +43,7 @@ namespace MATORIN_Core_API.Models.V2
 
     public class Rootobject_get_request_list3
     {
-        public ResultData_get_accounts_by_device ResultData { get; set; }
+        public ResultData_get_request_list3 ResultData { get; set; }
     }
 
     public class ResultData_get_request_list3
