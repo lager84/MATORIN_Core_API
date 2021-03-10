@@ -104,7 +104,9 @@ namespace MATORIN_Core_API.Controllers.V2
 
             try
             {
-                var db = await _context.sp_QUICK_API_new_master_suppreq_add.FromSqlRaw("sp_QUICK_API_new_master_suppreq_add {0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13},{14},{15},{16},{17},{18},{19},{20},{21}", param.suppRequest.TOKENID, param.suppRequest.LOGIN, guid , param.suppRequest.STATUS, param.suppRequest.AUTHOR , param.suppRequest.OBJECT, param.suppRequest.ROOM , param.suppRequest.CLIENT , param.suppRequest.PHONE_NUMBER, param.suppRequest.COMMENT, param.suppRequest.FILES, param.suppRequest.PAYMENT_SUMM , param.suppRequest.PAYED , param.suppRequest.SUPPLIER, param.suppRequest.COMMENTS ,param.suppRequest.CUSTOM, param.suppRequest.WORKDATE, param.suppRequest.WORKBEGIN , param.suppRequest.WORKEND,  param.suppRequest.SUPPLIER_GUID, param.suppRequest.OBJECT_ID, param.suppRequest.request_type ).ToListAsync();
+   
+
+                var db = await _context.sp_QUICK_API_new_master_suppreq_add.FromSqlRaw("sp_QUICK_API_new_master_suppreq_add {0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13},{14},{15},{16},{17},{18},{19},{20},{21},{22},{23},{24},{25}", param.suppRequest.TOKENID , param.suppRequest.LOGIN , guid, param.suppRequest.STATUS , param.suppRequest.AUTHOR ,  param.suppRequest.OBJECT ,  param.suppRequest.ROOM ,  param.suppRequest.CLIENT , param.suppRequest.SPECIALIST_ID , param.suppRequest.RESPONSIBLE_ID , param.suppRequest.PHONE_NUMBER , param.suppRequest.COMMENT , param.suppRequest.FILES , param.suppRequest.PAYMENT_SUMM , param.suppRequest.PAYED ,  param.suppRequest.SUPPLIER , param.suppRequest.COMMENTS , param.suppRequest.CUSTOM , param.suppRequest.WORKDATE , param.suppRequest.WORKBEGIN , param.suppRequest.WORKEND ,  param.suppRequest.SUPPLIER_GUID , param.suppRequest.OBJECT_ID , param.suppRequest.Entrance_Tex , param.suppRequest.Floor_Tex , param.suppRequest.request_type ).ToListAsync();
 
                 if (db.Count == 0)
                 {

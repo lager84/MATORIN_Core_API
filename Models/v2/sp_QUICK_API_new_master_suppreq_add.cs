@@ -5,7 +5,7 @@ namespace MATORIN_Core_API.Models.V2
     public class sp_QUICK_API_new_master_suppreq_add
     {
         [Key]
-        public string ID { get; set;}
+        public long ID { get; set;}
     }
 
     public class sp_QUICK_API_new_master_suppreq_add_param

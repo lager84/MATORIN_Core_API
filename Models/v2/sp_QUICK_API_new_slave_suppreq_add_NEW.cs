@@ -31,7 +31,7 @@ namespace MATORIN_Core_API.Models.V2
             public string WORKDATE { get; set; }
             public string WORKEND { get; set; }
             public string MASTER_GUID { get; set; }
-            public string MASTER_ID { get; set; }    
+            public string MASTER_ID { get; set; }   
             
         }
      }
