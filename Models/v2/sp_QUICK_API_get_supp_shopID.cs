@@ -18,7 +18,7 @@ namespace MATORIN_Core_API.Models.V2
             public string obj { get; set; } 
             public string login { get; set; } 
             public string pay_guid { get; set; } 
-            public string PAY_GUID { get; set; }
+            //public string PAY_GUID { get; set; }
     }
 
     public class Rootobject_get_supp_shopID

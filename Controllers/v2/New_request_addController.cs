@@ -77,7 +77,16 @@ namespace MATORIN_Core_API.Controllers.New_request_add2.V2
 
             try {
 
-                var db = await _context.sp_QUICK_API_new_request_add2.FromSqlRaw("sp_QUICK_API_new_request_add2 {0}, {1}, {2}, {3}, {4}, {5}, {6}, {7}, {8}, {9} ", param.tokenID , param.phone_number.Replace("__DEFAULT_VALUE__", ""), param.description, param.work_kind, param.files, param.workdate.Replace("__DEFAULT_VALUE__", "").Equals("") ? "" : DateTime.ParseExact(param.workdate, "dd.MM.yyyy", System.Globalization.CultureInfo.InvariantCulture).ToShortDateString(), param.workbegin.Replace("__DEFAULT_VALUE__", "").Replace("-", ":"), param.workend.Replace("__DEFAULT_VALUE__", "").Replace("-", ":"), param.destination.Replace("__DEFAULT_VALUE__", "")).ToListAsync();
+                var db = await _context.sp_QUICK_API_new_request_add2.FromSqlRaw("sp_QUICK_API_new_request_add2 {0}, {1}, {2}, {3}, {4}, {5}, {6}, {7}, {8} ", 
+                    param.tokenID , 
+                    param.phone_number.Replace("__DEFAULT_VALUE__", ""),
+                    param.description,
+                    param.work_kind, 
+                    param.files, 
+                    param.workdate.Replace("__DEFAULT_VALUE__", "").Equals("") ? "" : DateTime.ParseExact(param.workdate, "dd.MM.yyyy", System.Globalization.CultureInfo.InvariantCulture).ToShortDateString(), 
+                    param.workbegin.Replace("__DEFAULT_VALUE__", "").Replace("-", ":"),
+                    param.workend.Replace("__DEFAULT_VALUE__", "").Replace("-", ":"), 
+                    param.destination.Replace("__DEFAULT_VALUE__", "")).ToListAsync();
 
                 if (db.Count == 0)
                 {

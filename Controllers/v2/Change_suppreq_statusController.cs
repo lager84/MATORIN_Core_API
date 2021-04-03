@@ -55,7 +55,7 @@ namespace MATORIN_Core_API.Models.v2
             {
                 var db = await _context.usp_QUICK_API_change_suppreq_status.FromSqlRaw("usp_QUICK_API_change_suppreq_status {0} , {1} , {2} , {3}", param.tokenID , param.REQ_GUID , param.STATUS_ID , param.DESCRIPTION).AsNoTracking().ToListAsync();
 
-                if (db[0].ID == "0")
+                if (db[0].ID == 0)
                 {
                     erp = new Rootobject_change_suppreq_status
                     {
@@ -71,7 +71,7 @@ namespace MATORIN_Core_API.Models.v2
                     return erp;
                 }
 
-                if (db[0].ID != "0")
+                if (db[0].ID != 0)
                 {
 
                     ResultData_change_suppreq_status ret = new ResultData_change_suppreq_status();

@@ -5,7 +5,7 @@ namespace MATORIN_Core_API.Models.V2
     public class usp_QUICK_API_change_suppreq_status
     {
         [Key]
-        public string ID { get; set; }
+        public int ID { get; set; }
     }
 
     public class usp_QUICK_API_change_suppreq_status_param

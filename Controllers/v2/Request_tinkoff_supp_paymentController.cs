@@ -31,12 +31,13 @@ namespace MATORIN_Core_API.Controllers.Request_tinkoff_supp_payment.V2
 
 
 
-        public Request_tinkoff_supp_paymentController(ILogger<Request_tinkoff_supp_paymentController> logger,TestDBContext context )
+        public Request_tinkoff_supp_paymentController(ILogger<Request_tinkoff_supp_paymentController> logger,TestDBContext context, IHttpClientFactory clientFactory)
         {
             _context = context;
 
             _logger = logger;
 
+            _clientFactory = clientFactory;
         }
 
 
