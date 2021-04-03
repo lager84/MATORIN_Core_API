@@ -205,6 +205,19 @@
              
              </remarks>
         </member>
+        <member name="M:MATORIN_Core_API.Controllers.EA2.V2.EA2Controller.Post_EA2(System.String)">
+            <summary>
+            Получение общей информации пользователя при загрузке приложения.
+            </summary>
+             <remarks>
+             {
+             
+             "tokenID":"96ac803e-90ca-4cc5-8e49-658a6f8b3ba9"
+             
+             }
+             
+             </remarks>
+        </member>
         <member name="M:MATORIN_Core_API.Controllers.v2.Edit_suppreq_slaveController.Post_edit_slave_suppreq(MATORIN_Core_API.Models.V2.Params_Rootobject_Edit_slave_suppreq)">
              <summary>
              Редактирование заявки магазина.
@@ -450,20 +463,6 @@
              
              </remarks>
         </member>
-        <member name="M:MATORIN_Core_API.Controllers.GA2.V2.GRL2Controller.Post_GRL2(System.String)">
-            <summary>
-            Истории заявок: заявки ТЭО, пропуска и заявки магазина.
-            </summary>
-             <remarks>
-            
-             {
-             
-             "tokenid":"96ac803e-90ca-4cc5-8e49-658a6f8b3ba9"
-             
-             }
-             
-             </remarks>
-        </member>
         <member name="M:MATORIN_Core_API.Controllers.Get_all_services_prof.V2.Get_all_services_profController.Post_Get_all_services_prof(MATORIN_Core_API.Models.Params_get_mp_services_prof)">
              <summary>
              Получить список услуг.
@@ -557,24 +556,31 @@
              
              </remarks>
         </member>
-        <member name="M:MATORIN_Core_API.Controllers.GO2.V2.Request_tinkoff_paymentController.Post_get_shopID(MATORIN_Core_API.Models.V2.sp_QUICK_API_get_shopID_param)">
+        <member name="M:MATORIN_Core_API.Controllers.GR2.V2.GR2Controller.Post_GR2(System.String,System.String,System.String)">
             <summary>
-            Получение ссылки на оплату Тенькоф.
+            Истории заявок: заявки ТЭО, пропуска и заявки магазина.
             </summary>
              <remarks>
+            
              
+             
+             http://31.3.22.226:12480/CoreApi/api/v2/GR2/tokenID=E7299074-8D0D-6E9F-4325-83940021C70A/id=13064/cancel=1
+             
+             
+             
+             </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.GRL2.V2.GRL2Controller.Post_GRL2(System.String)">
+            <summary>
+            Истории заявок: заявки ТЭО, пропуска и заявки магазина.
+            </summary>
+             <remarks>
+            
              {
              
-             "e_amount":"1025.43",
-             "f_amount":"1008.0",
-             "login":"221900",
-             "obj":"г.Москва, ул.Верхняя, д.20, корп.1 (квартиры), кв.900",
-             "pay_guid":"5384FE94-46AF-4B87-8AA6-7073A13F915C",
-             "req_id":"",
-             "tokenID":"E7299074-8D0D-6E9F-4325-83940021C70A"
+             "tokenid":"96ac803e-90ca-4cc5-8e49-658a6f8b3ba9"
              
              }
-             
              
              </remarks>
         </member>
@@ -779,6 +785,27 @@
              
              </remarks>
         </member>
+        <member name="M:MATORIN_Core_API.Controllers.Request_tinkoff_payment2.V2.Request_tinkoff_paymentController.Post_get_shopID(MATORIN_Core_API.Models.V2.sp_QUICK_API_get_shopID_param)">
+            <summary>
+            Получение ссылки на оплату Тенькоф.
+            </summary>
+             <remarks>
+             
+             {
+             
+             "e_amount":"1025.43",
+             "f_amount":"1008.0",
+             "login":"221900",
+             "obj":"г.Москва, ул.Верхняя, д.20, корп.1 (квартиры), кв.900",
+             "pay_guid":"5384FE94-46AF-4B87-8AA6-7073A13F915C",
+             "req_id":"",
+             "tokenID":"E7299074-8D0D-6E9F-4325-83940021C70A"
+             
+             }
+             
+             
+             </remarks>
+        </member>
         <member name="M:MATORIN_Core_API.Controllers.Request_tinkoff_supp_payment.V2.Request_tinkoff_supp_paymentController.Post_get_supp_shopID(MATORIN_Core_API.Models.V2.sp_QUICK_API_get_supp_shopID_param)">
             <summary>
             Оплата заявок магазина и ТЭО.
@@ -871,7 +898,9 @@
               
               "STATUS_ID":"2",
               
-              "tokenID":"FB726D76-8BFF-4566-AF9B-103D3159787F"
+              "tokenID":"FB726D76-8BFF-4566-AF9B-103D3159787F",
+              
+              "DONE_FILES":"1.txt,2.txt"
             
              }
              

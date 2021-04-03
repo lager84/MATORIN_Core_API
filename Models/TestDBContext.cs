@@ -76,8 +76,11 @@ namespace MATORIN_Core_API.Models
         public DbSet<V2.usp_QUICK_API_change_suppreq_status> usp_QUICK_API_change_suppreq_status { get; set; }
         public DbSet<V2.sp_QUICK_API_get_supp_shopID> sp_QUICK_API_get_supp_shopID { get; set; }
         public DbSet<V2.sp_QUICK_API_new_request_add2> sp_QUICK_API_new_request_add2 { get; set; }
+        public DbSet<V2.sp_QUICK_API_get_profile> sp_QUICK_API_get_profile { get; set; }
+        public DbSet<V2.sp_QUICK_API_get_request_Result> sp_QUICK_API_get_request_Result { get; set; }
 
-     
+       
+
 
 
 
@@ -86,13 +89,22 @@ namespace MATORIN_Core_API.Models
             modelBuilder.Entity<usp_QUICK_API_add_service_prof_Result>(entity =>
             {
                 entity.HasNoKey();
-            
+
             }
             );
 
             //Версия 2
 
-            modelBuilder.Entity<V2.sp_QUICK_API_new_slave_suppreq_add_NEW>(entity =>
+
+            modelBuilder.Entity<V2.sp_QUICK_API_get_mp_suppliers>(entity =>
+            {
+                entity.HasNoKey();
+
+            }
+            );
+
+
+           modelBuilder.Entity<V2.sp_QUICK_API_new_slave_suppreq_add_NEW>(entity =>
             {
                 entity.HasNoKey();
 
@@ -125,6 +137,10 @@ namespace MATORIN_Core_API.Models
                 entity.HasNoKey();
 
             }
+
+
+
+             
        );
 
 

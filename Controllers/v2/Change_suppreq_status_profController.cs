@@ -40,20 +40,22 @@ namespace MATORIN_Core_API.Models.v2
         ///  
         ///  "STATUS_ID":"2",
         ///  
-        ///  "tokenID":"FB726D76-8BFF-4566-AF9B-103D3159787F"
+        ///  "tokenID":"FB726D76-8BFF-4566-AF9B-103D3159787F",
+        ///  
+        ///  "DONE_FILES":"1.txt,2.txt"
         ///
         /// }
         /// 
-       /// </remarks>
-      // POST api/<controller>
-    [HttpPost]
+        /// </remarks>
+        // POST api/<controller>
+        [HttpPost]
         public async Task<ActionResult<Rootobject_change_suppreq_status_prof>> Post_change_suppreq_status_prof([FromBody]Param__change_suppreq_status_prof param)
         {
             Rootobject_change_suppreq_status_prof erp = new Rootobject_change_suppreq_status_prof();
 
             try
             {
-                var db = await _context.usp_QUICK_API_change_suppreq_status_prof.FromSqlRaw("usp_QUICK_API_change_suppreq_status_prof {0} , {1} , {2} , {3}", param.TokenID , param.REQ_GUID , param.STATUS_ID , param.DESCRIPTION).AsNoTracking().ToListAsync();
+                var db = await _context.usp_QUICK_API_change_suppreq_status_prof.FromSqlRaw("usp_QUICK_API_change_suppreq_status_prof {0} , {1} , {2} , {3} , {4}", param.TokenID , param.REQ_GUID , param.STATUS_ID , param.DESCRIPTION , param.DONE_FILES).AsNoTracking().ToListAsync();
 
                 if (db.Count == 0)
                 {

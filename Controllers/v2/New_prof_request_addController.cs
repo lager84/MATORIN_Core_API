@@ -6,6 +6,7 @@ using MATORIN_Core_API.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -18,6 +19,7 @@ namespace MATORIN_Core_API.Controllers.New_prof_request_add.V2
     public class New_prof_request_addController : Controller
     {
         private readonly TestDBContext _context;
+       
 
         public New_prof_request_addController(TestDBContext context)
         {

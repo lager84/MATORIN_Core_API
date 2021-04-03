@@ -140,11 +140,35 @@ namespace MATORIN_Core_API.Controllers.GA2.V2
                             ErrMsg = "OK",
                             SUPPSERVICES = olist.ToArray(),
                             ID = i.ID.ToString(),
+                            tokenID = i.TOKENID,
+                            login = i.LOGIN,
+                            STATUS = i.STATUS,
+                            AUTHOR = i.AUTHOR,
+                            OBJECT = i.OBJECT,
+                            OBJECT_ID = i.OBJECT_ID,
+                            SYS_NALOG = i.SYS_NALOG,
+                            STAV_NALOG = i.STAV_NALOG,
+                            APPLE_PAY_SHOPID = "", 
+                            ROOM = i.ROOM,
+                            CLIENT = i.CLIENT,
+                            PHONE_NUMBER = i.PHONE_NUMBER,
+                            COMMENT = i.COMMENT,
+                            COMMENTS = i.COMMENTS,
+                            FILES = i.FILES,
+                            PAYMENT_SUMM = i.PAYMENT_SUMM,
+                            PAYED = i.PAYED,
+                            SUPPLIER = i.SUPPLIER,
+                            SUPPLIER_GUID = i.SUPPLIER_GUID,
+                            SUPPLIER_ICON = i.SUPPLIER_ICON,
                             SHOP_ID = i.SHOP_ID,
                             STATUS_NAME = i.STATUS_NAME,
-                            SUPPLIER_ICON = i.SUPPLIER_ICON
+                            GUID = i.GUID,
+                            CUSTOM = i.CRDATE.ToString(),
+                            WORKDATE = i.WORKDATE.ToString(),
+                            WORKBEGIN = i.WORKBEGIN.ToString(),
+                            WORKEND = i.WORKEND.ToString()
 
-                            
+
                         }
                         
                         

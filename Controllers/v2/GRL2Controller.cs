@@ -14,7 +14,7 @@ using System.Threading.Tasks;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
-namespace MATORIN_Core_API.Controllers.GA2.V2
+namespace MATORIN_Core_API.Controllers.GRL2.V2
 {
     [ApiVersion("2")]
     [ApiExplorerSettings(GroupName = "v2")]
@@ -52,7 +52,7 @@ namespace MATORIN_Core_API.Controllers.GA2.V2
         /// }
         /// 
         /// </remarks>
-        [HttpPost("{tokenID}", Name = "GRL2")]
+        [HttpPost("tokenID={tokenID}", Name = "GRL2")]
         public async Task<ActionResult<Rootobject_get_request_list3>> Post_GRL2([FromRoute] string tokenID)
         {
 

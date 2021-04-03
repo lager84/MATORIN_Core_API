@@ -74,6 +74,33 @@ namespace MATORIN_Core_API.Models.V2
         public string SUPPLIER_ICON { get; set; }
         public string SHOP_ID { get; set; }
         public string STATUS_NAME { get; set; }
+        public string tokenID { get; set; }
+        public string login { get; set; }
+       // public string LOGIN { get; set; }
+        public string GUID { get; set; }
+        public string STATUS { get; set; }
+        public string AUTHOR { get; set; }
+        public string OBJECT { get; set; }
+        public string OBJECT_ID { get; set; }
+        public string Entrance_Tex { get; set; }
+        public string Floor_Tex { get; set; }
+        public string SYS_NALOG { get; set; }
+        public string STAV_NALOG { get; set; }
+        public string APPLE_PAY_SHOPID { get; set; }
+        public string ROOM { get; set; }
+        public string CLIENT { get; set; }
+        public string PHONE_NUMBER { get; set; }
+        public string COMMENT { get; set; }
+        public string FILES { get; set; }
+        public string PAYMENT_SUMM { get; set; }
+        public string PAYED { get; set; }
+        public string SUPPLIER { get; set; }
+        public string SUPPLIER_GUID { get; set; }
+        public string COMMENTS { get; set; }
+        public string CUSTOM { get; set; }
+        public string WORKDATE { get; set; }
+        public string WORKBEGIN { get; set; }
+        public string WORKEND { get; set; }
         public Resultdata_GET_REQUEST[] SUPPSERVICES { get; set; }
         
 

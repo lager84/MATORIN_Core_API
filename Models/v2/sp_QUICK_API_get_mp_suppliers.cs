@@ -9,7 +9,6 @@ namespace MATORIN_Core_API.Models.V2
         public string GUID { get; set; }
         public string ICON { get; set; }
         public bool VISIBLE { get; set; }
-        [Key]
         public int ID { get; set; }
         public string DIRECTION { get; set; }
         public long SupplierServicesGroupId { get; set; }

@@ -18,7 +18,7 @@ namespace MATORIN_Core_API.Controllers.GA2.V2
 {
     [ApiVersion("2")]
     [ApiExplorerSettings(GroupName = "v2")]
-    [Authorize]
+    [Authorize(Policy = "ApiScope")]
     [Route("api/v{version:apiVersion}/[controller]")]
     public class Get_accural_paymentsController : Controller
     {

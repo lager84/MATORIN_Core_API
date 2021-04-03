@@ -271,7 +271,7 @@ namespace MATORIN_Core_API.Controllers.Request_tinkoff_supp_payment.V2
 
         }
 
-        public Boolean Insert_Tinkoff_Pay_Request(Insert_Tinkoff_param param)
+        private Boolean Insert_Tinkoff_Pay_Request(Insert_Tinkoff_param param)
         {
             try
             {
@@ -286,7 +286,7 @@ namespace MATORIN_Core_API.Controllers.Request_tinkoff_supp_payment.V2
             }
         }
 
-        public int Get_kops(String rblkops)
+        private int Get_kops(String rblkops)
         {
             String rbl, kops;
             rblkops = rblkops.Replace(',', '.');

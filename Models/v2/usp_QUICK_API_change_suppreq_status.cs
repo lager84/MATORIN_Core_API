@@ -14,6 +14,7 @@ namespace MATORIN_Core_API.Models.V2
             public string REQ_GUID {get; set;} 
             public string STATUS_ID {get; set;} 
             public string DESCRIPTION {get; set;}
+            public string DONE_FILES { get; set; }
     }
 
     public class Rootobject_change_suppreq_status_prof

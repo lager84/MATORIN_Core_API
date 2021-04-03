@@ -16,7 +16,7 @@ using System.Threading.Tasks;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
-namespace MATORIN_Core_API.Controllers.GO2.V2
+namespace MATORIN_Core_API.Controllers.Request_tinkoff_payment2.V2
 {
     [ApiVersion("2")]
     [ApiExplorerSettings(GroupName = "v2")]
@@ -271,7 +271,8 @@ namespace MATORIN_Core_API.Controllers.GO2.V2
 
         }
 
-        public int Get_kops(String rblkops)
+        // [ApiExplorerSettings(IgnoreApi = true)]
+        private int Get_kops(String rblkops)
         {
             String rbl, kops;
             rblkops = rblkops.Replace(',', '.');
@@ -292,7 +293,8 @@ namespace MATORIN_Core_API.Controllers.GO2.V2
             return int.Parse(rbl + kops);
         }
 
-        public Boolean Insert_Tinkoff_Pay_Request(Insert_Tinkoff_param param)
+        // [ApiExplorerSettings(IgnoreApi = true)]
+        private Boolean Insert_Tinkoff_Pay_Request(Insert_Tinkoff_param param)
         {
             try { 
             var idb =  _context.usp_Insert_Tinkoff_Pay_Request.FromSqlRaw("usp_Insert_Tinkoff_Pay_Request {0} , {1}, {2}, {3}, {4}, {5}, {6}, {7}, {8}, {9}, {10}, {11}, {12}, {13}, {14}, {15}, {16}, {17}", param.Success, param.ErrorCode, param.TerminalKey, param.Status, param.PaymentId, param.OrderId, param.Amount, param.PaymentURL, param.tokenID, param.f_amount, param.e_amount, param.req_id, param.obj, param.login, param.msg, param.details, param.shop_id, param.pay_guid  ).ToListAsync();

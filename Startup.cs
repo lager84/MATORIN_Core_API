@@ -73,19 +73,19 @@ namespace MATORIN_Core_API
             // Регистрируем Swagger
             services.AddSwaggerGen(c =>
             {
-                c.SwaggerDoc("v1", new OpenApiInfo { Title = "MATORIN_Core_API", Version = "v1" });
-                c.SwaggerDoc("v2", new OpenApiInfo { Title = "MATORIN_Core_API", Version = "v2" });
+                c.SwaggerDoc("v1", new OpenApiInfo { Title = "УправБот", Version = "v1" });
+                c.SwaggerDoc("v2", new OpenApiInfo { Title = "УправБот", Version = "v2" });
                 c.IncludeXmlComments(GetXmlCommentsPath());
 
                 //Авторизация swaggerUI
 
-                c.AddSecurityDefinition("basic", new OpenApiSecurityScheme
+                c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
                 {
                     Name = "Authorization",
-                    Type = SecuritySchemeType.Http,
-                    Scheme = "basic",
+                    Type = SecuritySchemeType.ApiKey,
+                    Scheme = "Bearer",
                     In = ParameterLocation.Header,
-                    Description = "Basic Authorization header using the Bearer scheme."
+                    Description = "JWT Authorization header using the Bearer scheme (Example: 'Bearer 12345abcdef')"
                 });
 
                 c.AddSecurityRequirement(new OpenApiSecurityRequirement
@@ -96,7 +96,7 @@ namespace MATORIN_Core_API
                                 Reference = new OpenApiReference
                                 {
                                     Type = ReferenceType.SecurityScheme,
-                                    Id = "basic"
+                                    Id = "Bearer"
                                 }
                             },
                             new string[] {}
@@ -108,38 +108,38 @@ namespace MATORIN_Core_API
 
 
             //Basic авторизация
-             services.AddAuthentication("BasicAuthentication")
-             .AddScheme<AuthenticationSchemeOptions, BasicAuthenticationHandler>("BasicAuthentication", null);
+            //  services.AddAuthentication("BasicAuthentication")
+            // .AddScheme<AuthenticationSchemeOptions, BasicAuthenticationHandler>("BasicAuthentication", null);
 
             //IdentityServer авторизация
 
-            //services.AddAuthentication("Bearer")
-            //  .AddJwtBearer("Bearer", options =>
-            //  {
-            //      options.Authority = "https://localhost:5001";                
-            //      //options.RequireHttpsMetadata = false;
-            //      options.TokenValidationParameters = new TokenValidationParameters
-            //      {
-            //          ValidateAudience = false
-            //      };
+            services.AddAuthentication("Bearer")
+              .AddJwtBearer("Bearer", options =>
+              {
+                  options.Authority = "https://upravbot.ru/IDS4";
+                  //options.RequireHttpsMetadata = false;                 
+                  options.TokenValidationParameters = new TokenValidationParameters
+                  {
+                      ValidateAudience = false
+                  };
 
-            //      // options.Audience = "apiCore";
-            //  });
-
-
+                  // options.Audience = "apiCore";
+              });
 
 
 
-            //services.AddAuthorization(options =>
-            //{
-            //    options.AddPolicy("ApiScope", policy =>
-            //    {
-            //        policy.RequireAuthenticatedUser();                   
-            //        policy.RequireClaim("scope", "apiCore");
-            //        policy.RequireClaim("trr", "125800");
 
-            //    });
-            //});
+
+            services.AddAuthorization(options =>
+            {
+                options.AddPolicy("ApiScope", policy =>
+                {
+                    policy.RequireAuthenticatedUser();
+                    policy.RequireClaim("scope", "apiCore");
+                    policy.RequireClaim("trr", "125800");
+
+                });
+            });
 
 
 
@@ -176,10 +176,11 @@ namespace MATORIN_Core_API
             app.UseSwaggerUI(c =>
             {
                 //string swaggerJsonBasePath = string.IsNullOrWhiteSpace(c.RoutePrefix) ? "." : "..";
-                c.SwaggerEndpoint("/CoreAPI/swagger/v1/swagger.json", "My API V1");
-                c.SwaggerEndpoint("/CoreAPI/swagger/v2/swagger.json", "My API V2");
+                c.SwaggerEndpoint("/CoreAPI/swagger/v1/swagger.json", "API V1");
+                c.SwaggerEndpoint("/CoreAPI/swagger/v2/swagger.json", "API V2");
                 // c.SwaggerEndpoint("/swagger/v1/swagger.json", "My API V1");
-                c.RoutePrefix = string.Empty;               
+                c.RoutePrefix = string.Empty; 
+                
 
             });
 
