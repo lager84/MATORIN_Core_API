@@ -5,7 +5,7 @@ namespace MATORIN_Core_API.Models.V2
 {
     public class usp_QUICK_API_GET_REQUEST
     {
-        [Key]
+       
         public long ID { get; set; }
         public string TOKENID { get; set; }
         public string LOGIN { get; set; }
@@ -31,6 +31,8 @@ namespace MATORIN_Core_API.Models.V2
         public TimeSpan? WORKBEGIN { get; set; }
         public TimeSpan? WORKEND { get; set; }
         public string SUPPLIER_GUID { get; set; }
+        
+        [Key]
         public string SERVICE_GUID { get; set; }
         public string SERVICE_NAME { get; set; }
         public string SERVICE_NOTES { get; set; }

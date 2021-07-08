@@ -38,6 +38,7 @@ namespace MATORIN_Core_API.Models.V2
     public class sp_QUICK_API_new_request_add2_param
     {
             public string  tokenID { get; set; } 
+            public string SPECIALIST_ID { get; set; }
             public string  phone_number { get; set; } 
             public string  description { get; set; } 
             public string  work_kind { get; set; } 

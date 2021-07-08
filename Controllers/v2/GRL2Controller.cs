@@ -52,8 +52,8 @@ namespace MATORIN_Core_API.Controllers.GRL2.V2
         /// }
         /// 
         /// </remarks>
-        [HttpPost("tokenID={tokenID}", Name = "GRL2")]
-        public async Task<ActionResult<Rootobject_get_request_list3>> Post_GRL2([FromRoute] string tokenID)
+        [HttpPost]
+        public async Task<ActionResult<Rootobject_get_request_list3>> Post_GRL2([FromBody] sp_QUICK_API_get_request_list3_param param)
         {
 
             // Пример Логирования какое хочешь
@@ -67,7 +67,7 @@ namespace MATORIN_Core_API.Controllers.GRL2.V2
 
             try {
 
-                var db = await _context.sp_QUICK_API_get_request_list3.FromSqlRaw("sp_QUICK_API_get_request_list3 {0}", tokenID).ToListAsync();
+                var db = await _context.sp_QUICK_API_get_request_list3.FromSqlRaw("sp_QUICK_API_get_request_list3 {0}", param.tokenID).ToListAsync();
 
                 if (db.Count == 0)
                 {

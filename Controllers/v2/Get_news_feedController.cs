@@ -65,6 +65,8 @@ namespace MATORIN_Core_API.Controllers.Get_news_feed.V2
 
             try {
 
+                
+
                 var db = await _context.sp_QUICK_API_get_news_feed_Result.FromSqlRaw("sp_QUICK_API_get_news_feed {0}",  param.tokenID).ToListAsync();
 
                 if (db.Count == 0)

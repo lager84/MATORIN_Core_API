@@ -46,14 +46,17 @@ namespace MATORIN_Core_API.Controllers.GR2.V2
         /// <remarks>
         ///
         /// 
-        /// 
-        /// http://31.3.22.226:12480/CoreApi/api/v2/GR2/tokenID=E7299074-8D0D-6E9F-4325-83940021C70A/id=13064/cancel=1
-        /// 
+        /// {
+        /// "tokenID":"E7299074-8D0D-6E9F-4325-83940021C70A",
+        /// "id":"13064",
+        /// "cancel":"1"
+        /// }
         /// 
         /// 
         /// </remarks>
-        [HttpPost("tokenID={tokenID}/id={id}/cancel={cancel}", Name = "GR2")]
-        public async Task<ActionResult<Rootobject_get_request>> Post_GR2([FromRoute] string tokenID , string id, string cancel)
+       // [HttpPost("tokenID={tokenID}/id={id}/cancel={cancel}", Name = "GR2")]
+       [HttpPost]
+        public async Task<ActionResult<Rootobject_get_request>> Post_GR2([FromBody] sp_QUICK_API_get_request_Result_param param)
         {
 
             // Пример Логирования какое хочешь
@@ -67,9 +70,9 @@ namespace MATORIN_Core_API.Controllers.GR2.V2
 
             try {
 
-                var db = await _context.sp_QUICK_API_get_request_Result.FromSqlRaw("sp_QUICK_API_get_request {0} , {1}, {2}" , tokenID , id , cancel).ToListAsync();
+                var db = await _context.sp_QUICK_API_get_request_Result.FromSqlRaw("sp_QUICK_API_get_request {0} , {1}, {2}" , param.tokenID, param.id, param.cancel).ToListAsync();
 
-                if(cancel.Contains("1"))
+                if(param.cancel.Contains("1"))
                 {
                     lrq = new Rootobject_get_request
                     {

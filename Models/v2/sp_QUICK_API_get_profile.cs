@@ -20,7 +20,13 @@ namespace MATORIN_Core_API.Models.V2
         public int State_OprosID { get; set; }
     }
 
-    public class Rootobject_sp_QUICK_API_get_profile
+
+    public class sp_QUICK_API_get_profile_param
+    {
+        public string ID { get; set; }
+    }
+
+        public class Rootobject_sp_QUICK_API_get_profile
     {
         public ResultData_sp_QUICK_API_get_profile ResultData { get; set; }
     }

@@ -31,6 +31,13 @@ namespace MATORIN_Core_API.Models.V2
         public string STATUS_NAME { get; set; }
     }
 
+    public class sp_QUICK_API_get_request_Result_param
+    {
+        public string tokenID{get; set;} 
+        public string id{get; set;} 
+        public string cancel{get; set;}
+    }
+
     public class Rootobject_get_request
     {
         public ResultData_get_request ResultData { get; set; }

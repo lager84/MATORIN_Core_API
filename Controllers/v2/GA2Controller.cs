@@ -50,8 +50,8 @@ namespace MATORIN_Core_API.Controllers.GA2.V2
         /// }
         /// 
         /// </remarks>
-        [HttpPost("{device_id}", Name = "GA2")]
-        public async Task<ActionResult<Rootobject_get_accounts_by_device>>Post_GA2([FromRoute] string device_id)
+        [HttpPost]
+        public async Task<ActionResult<Rootobject_get_accounts_by_device>>Post_GA2([FromBody] sp_QUICK_API_get_accounts_by_device_params param)
         {
 
             // Пример Логирования какое хочешь
@@ -65,7 +65,7 @@ namespace MATORIN_Core_API.Controllers.GA2.V2
 
             try {
 
-                var db = await _context.sp_QUICK_API_get_accounts_by_device_Result.FromSqlRaw("sp_QUICK_API_get_accounts_by_device {0}", device_id).ToListAsync();
+                var db = await _context.sp_QUICK_API_get_accounts_by_device_Result.FromSqlRaw("sp_QUICK_API_get_accounts_by_device {0}", param.device_id).ToListAsync();
 
                 if (db.Count == 0)
                 {

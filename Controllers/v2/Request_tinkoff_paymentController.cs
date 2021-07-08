@@ -78,7 +78,7 @@ namespace MATORIN_Core_API.Controllers.Request_tinkoff_payment2.V2
 
             try {
 
-                var db = await _context.sp_QUICK_API_get_shopID.FromSqlRaw("sp_QUICK_API_get_shopID {0} , {1}, {2}", param.tokenID , param.login, param.obj).ToListAsync();
+                var db = await _context.sp_QUICK_API_get_shopID.FromSqlRaw("sp_QUICK_API_get_shopID {0} , {1}, {2} , {3}", param.tokenID , param.login, param.obj, param.pay_guid).ToListAsync();
 
                 if (db.Count == 0)
                 {

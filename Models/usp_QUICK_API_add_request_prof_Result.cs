@@ -30,10 +30,13 @@ namespace MATORIN_Core_API.Models
         public SERVICE_add_request_prof[] SERVICES { get; set; }
         [Required]
         public string TOKEN_ID { get; set; }
+        public string SPECIALIST_ID { get; set; }
         [Required]
         public string PLAN_END_DATE { get; set; }
         [Required]
         public string PLAN_END_TIME { get; set; }
+        public string PHONE_NUMBER { get; set; }
+
     }
 
     public class SERVICE_add_request_prof

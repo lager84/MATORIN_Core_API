@@ -136,7 +136,9 @@ namespace MATORIN_Core_API.Controllers.Prof_request_edit.V2
                         }
                     };
                 }
-               
+
+                await _context.sp_QUICK_API_set_request_status.FromSqlRaw("sp_QUICK_API_set_request_status {0},{1}", param.profRequest.ID, param.profRequest.STATUS_ID).ToListAsync();
+                await _context.sp_QUICK_API_request_change_status_autopilot.FromSqlRaw("sp_QUICK_API_request_change_status_autopilot {0},{1},{2},{3}", param.profRequest.ID, param.profRequest.STATUS_ID, "", param.profRequest.TOKEN_ID).ToListAsync();
 
                 return erp;
             }

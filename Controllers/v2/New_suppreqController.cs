@@ -22,12 +22,15 @@ namespace MATORIN_Core_API.Controllers.V2
     {
         private readonly TestDBContext _context;
         private readonly ILogger _logger;
+        private readonly KvorumContext _context_kvorum;
 
-        public New_suppreqController(ILogger<New_suppreqController> logger, TestDBContext context)
+        public New_suppreqController(ILogger<New_suppreqController> logger, TestDBContext context , KvorumContext context_kvorum)
         {
             _context = context;
 
             _logger = logger;
+
+            _context_kvorum = context_kvorum;
         }
 
         ///<summary>
@@ -104,9 +107,9 @@ namespace MATORIN_Core_API.Controllers.V2
 
             try
             {
-   
 
-                var db = await _context.sp_QUICK_API_new_master_suppreq_add.FromSqlRaw("sp_QUICK_API_new_master_suppreq_add {0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13},{14},{15},{16},{17},{18},{19},{20},{21},{22},{23},{24},{25}", param.suppRequest.TOKENID , param.suppRequest.LOGIN , guid, param.suppRequest.STATUS , param.suppRequest.AUTHOR ,  param.suppRequest.OBJECT ,  param.suppRequest.ROOM ,  param.suppRequest.CLIENT , param.suppRequest.SPECIALIST_ID , param.suppRequest.RESPONSIBLE_ID , param.suppRequest.PHONE_NUMBER , param.suppRequest.COMMENT , param.suppRequest.FILES , param.suppRequest.PAYMENT_SUMM , param.suppRequest.PAYED ,  param.suppRequest.SUPPLIER , param.suppRequest.COMMENTS , param.suppRequest.CUSTOM , param.suppRequest.WORKDATE , param.suppRequest.WORKBEGIN , param.suppRequest.WORKEND ,  param.suppRequest.SUPPLIER_GUID , param.suppRequest.OBJECT_ID , param.suppRequest.Entrance_Tex , param.suppRequest.Floor_Tex , param.suppRequest.request_type ).ToListAsync();
+
+                var db = await _context.sp_QUICK_API_new_master_suppreq_add.FromSqlRaw("sp_QUICK_API_new_master_suppreq_add {0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10},{11},{12},{13},{14},{15},{16},{17},{18},{19},{20},{21},{22},{23},{24},{25}", param.suppRequest.TOKENID, param.suppRequest.LOGIN, guid, param.suppRequest.STATUS, param.suppRequest.AUTHOR, param.suppRequest.OBJECT, param.suppRequest.ROOM, param.suppRequest.CLIENT, param.suppRequest.SPECIALIST_ID, param.suppRequest.RESPONSIBLE_ID, param.suppRequest.PHONE_NUMBER, param.suppRequest.COMMENT, param.suppRequest.FILES, param.suppRequest.PAYMENT_SUMM, param.suppRequest.PAYED, param.suppRequest.SUPPLIER, param.suppRequest.COMMENTS, param.suppRequest.CUSTOM, param.suppRequest.WORKDATE, param.suppRequest.WORKBEGIN, param.suppRequest.WORKEND, param.suppRequest.SUPPLIER_GUID, param.suppRequest.OBJECT_ID, param.suppRequest.Entrance_Tex, param.suppRequest.Floor_Tex, param.suppRequest.request_type).ToListAsync();
 
                 if (db.Count == 0)
                 {
@@ -126,20 +129,20 @@ namespace MATORIN_Core_API.Controllers.V2
                     };
 
                     return lrq;
-                  
+
                 }
 
                 //------
-                foreach(var i in db)
+                foreach (var i in db)
                 {
                     IDs = i.ID.ToString();
                 }
                 foreach (var i in param.suppRequest.SUPPSERVICES)
                 {
 
-                    var dbs = await _context.sp_QUICK_API_new_slave_suppreq_add_NEW.FromSqlRaw("sp_QUICK_API_new_slave_suppreq_add {0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10}", i.SERVICE_GUID, i.SERVICE_NAME, i.SERVICE_COST,i.SERVICE_COUNT, i.SERVICE_END_COST, i.SERVICE_PERCENT , i.SERVICE_SHOP_ID, i.SERVICE_COMMENT, i.SERVICE_CUSTOM, guid , IDs ).ToListAsync();
+                    var dbs = await _context.sp_QUICK_API_new_slave_suppreq_add_NEW.FromSqlRaw("sp_QUICK_API_new_slave_suppreq_add {0},{1},{2},{3},{4},{5},{6},{7},{8},{9},{10}", i.SERVICE_GUID, i.SERVICE_NAME, i.SERVICE_COST, i.SERVICE_COUNT, i.SERVICE_END_COST, i.SERVICE_PERCENT, i.SERVICE_SHOP_ID, i.SERVICE_COMMENT, i.SERVICE_CUSTOM, guid, IDs).ToListAsync();
 
-                   
+
 
                     /*  olist.Add(new Params_New_slave_suppreq
 
@@ -158,22 +161,41 @@ namespace MATORIN_Core_API.Controllers.V2
                 }
 
 
-                lrq = new Rootobject_new_master_suppreq_add
+                var ServicesOfRequest = "";
+                for (int i = 0; i < param.suppRequest.SUPPSERVICES.Count(); i++)
                 {
-                    ResultData = new ResultData_new_master_suppreq_add
+                    if (i == 0)
                     {
-                        Result = "Success",
-                        ErrNo = "0",
-                        ID = IDs,
-                        COUNT = param.suppRequest.SUPPSERVICES.Count().ToString(),
-                        ErrMsg = "Ваша заявка № П-" + IDs + " успешно отправлена."
-
+                        ServicesOfRequest = param.suppRequest.SUPPSERVICES[i].SERVICE_NAME; //suppservice[i].SERVICE_NAME;
                     }
-                };
+                    else
+                    {
+                        ServicesOfRequest = ServicesOfRequest + ", " + param.suppRequest.SUPPSERVICES[i].SERVICE_NAME;
+                    }
+                }
 
-                return lrq;
+                    var TextEmail = "Для Вас создана заявка № П-" + IDs + " по услуге «" + ServicesOfRequest + "»";
 
 
+
+                    lrq = new Rootobject_new_master_suppreq_add
+                    {
+                        ResultData = new ResultData_new_master_suppreq_add
+                        {
+                            Result = "Success",
+                            ErrNo = "0",
+                            ID = IDs,
+                            COUNT = param.suppRequest.SUPPSERVICES.Count().ToString(),
+                            ErrMsg = "Ваша заявка № П-" + IDs + " успешно отправлена."
+
+                        }
+                    };
+
+                    SendEmailForRequest(TextEmail, "", -1, 2, 856, guid);
+
+                    return lrq;
+
+                
 
             }
             catch (Exception e)
@@ -190,7 +212,7 @@ namespace MATORIN_Core_API.Controllers.V2
                 };
 
                 return lrq;
-              
+
 
 
             }
@@ -198,6 +220,32 @@ namespace MATORIN_Core_API.Controllers.V2
 
         }
 
-        
+        private int SendEmailForRequest(string text, string EMAIL_ADRESS, int inserted_Requestid, int REQUEST_STATUS, int lgId, string ReqGuid = null)
+        {
+            string RequestPage = "/Supplier_Admin/CreateDispRequest.aspx";
+            string EMAIL_GUID = Guid.NewGuid().ToString();
+
+            string BASE_URL = "upravbot.ru";
+
+            string REQUEST_LINK = Request.Scheme + "://" + BASE_URL + RequestPage + "?eml=" + EMAIL_GUID;
+
+            try
+            {
+               
+
+
+
+
+                var dbs =  _context_kvorum.Send_Mail_To_Responsibles.FromSqlRaw("Send_Mail_To_Responsibles {0},{1},{2},{3},{4},{5},{6},{7},{8}", text, REQUEST_LINK, null , inserted_Requestid , REQUEST_STATUS, EMAIL_GUID , lgId, "Диспетчер поставщика", ReqGuid).ToList();
+
+                return dbs.Count();
+            }
+            catch (Exception e)
+            {
+                e.Message.ToString();
+                return -35;
+            }
+
+        }
     }
 }

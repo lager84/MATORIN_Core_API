@@ -71,7 +71,7 @@ namespace MATORIN_Core_API.Controllers.Send_FCM_token.V2
 
             try {
 
-                var db = await _context.usp_QUICK_API_new_fcm_token.FromSqlRaw("usp_QUICK_API_new_fcm_token {0} , {1}, {2}, {3}, {4}, {5}", param.tokenID , param.login, param.obj , param.deviceID , param.fcm_token, param.os).ToListAsync();
+                var db = await _context.usp_QUICK_API_new_fcm_token.FromSqlRaw("usp_QUICK_API_new_fcm_token {0} , {1}, {2}, {3}, {4}, {5}", param.login, param.obj, param.tokenID, param.fcm_token, param.deviceID , param.os).ToListAsync();
 
                 if (db[0].IDCOUNT == 0)
                 {

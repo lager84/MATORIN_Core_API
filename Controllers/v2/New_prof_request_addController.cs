@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -19,11 +20,12 @@ namespace MATORIN_Core_API.Controllers.New_prof_request_add.V2
     public class New_prof_request_addController : Controller
     {
         private readonly TestDBContext _context;
-       
+        private readonly ILogger _logger;
 
-        public New_prof_request_addController(TestDBContext context)
+        public New_prof_request_addController(ILogger<New_prof_request_addController> logger, TestDBContext context)
         {
             _context = context;
+            _logger = logger;
         }
 
         /// <summary>
@@ -96,10 +98,13 @@ namespace MATORIN_Core_API.Controllers.New_prof_request_add.V2
 
             try
             {
-                var db = await _context.usp_QUICK_API_add_request_prof_Result.FromSqlRaw("usp_QUICK_API_add_request_prof {0}, {1}, {2}, {3}, {4}, {5}, {6}, {7}, {8}, {9}, {10}",
-                    param.profRequest.TOKEN_ID, param.profRequest.OBJECT_GUID, param.profRequest.ENTRANCE, param.profRequest.FLOOR, param.profRequest.ROOM_TYPE,
-                    param.profRequest.ROOM_NUMBER, param.profRequest.REQUEST_TEXT, param.profRequest.FILES, param.profRequest.TOTAL_COST, param.profRequest.PLAN_END_DATE, param.profRequest.PLAN_END_TIME).ToListAsync();
+                if (param.profRequest.SPECIALIST_ID == "")
+                { 
+                    var db = await _context.usp_QUICK_API_add_request_prof_Result.FromSqlRaw("usp_QUICK_API_add_request_prof {0}, {1}, {2}, {3}, {4}, {5}, {6}, {7}, {8}, {9}, {10}, {11}",
+                        param.profRequest.TOKEN_ID, param.profRequest.SPECIALIST_ID, param.profRequest.OBJECT_GUID, param.profRequest.ENTRANCE, param.profRequest.FLOOR, param.profRequest.ROOM_TYPE,
+                        param.profRequest.ROOM_NUMBER, param.profRequest.REQUEST_TEXT, param.profRequest.FILES, param.profRequest.TOTAL_COST, param.profRequest.PLAN_END_DATE, param.profRequest.PLAN_END_TIME).ToListAsync();
 
+               
 
                 if (db.Count == 0 )
                 {
@@ -147,6 +152,71 @@ namespace MATORIN_Core_API.Controllers.New_prof_request_add.V2
                     };
                 }
                 return arp;
+                }
+                else
+                {
+
+                    var db = await _context.sp_QUICK_API_new_request_add2.FromSqlRaw("sp_QUICK_API_new_request_add2 {0}, {1}, {2}, {3}, {4}, {5}, {6}, {7}, {8}, {9}, {10}, {11} ",
+               param.profRequest.TOKEN_ID,
+               param.profRequest.SPECIALIST_ID,
+               param.profRequest.PHONE_NUMBER.Replace("__DEFAULT_VALUE__", ""),
+               param.profRequest.REQUEST_TEXT,
+               "7F49C2E1-5244-965B-4325-80F9006E2479",// это гуид ТО
+               param.profRequest.FILES,
+               param.profRequest.PLAN_END_DATE.Replace("__DEFAULT_VALUE__", "").Equals("") ? "" : DateTime.ParseExact(param.profRequest.PLAN_END_DATE, "dd.MM.yyyy", System.Globalization.CultureInfo.InvariantCulture).ToShortDateString(),
+               param.profRequest.PLAN_END_TIME.Replace("__DEFAULT_VALUE__", "").Replace("-", ":"),
+               param.profRequest.PLAN_END_TIME.Replace("__DEFAULT_VALUE__", "").Replace("-", ":"),
+               "PROF", param.profRequest.PLAN_END_DATE , param.profRequest.PLAN_END_TIME).ToListAsync();
+
+                    if (db.Count == 0)
+                    {
+                        arp = new Rootobject_add_request_prof
+                        {
+                            ResultData = new Resultdata_add_request_prof
+                            {
+                                Result = "Fail",
+                                ErrNo = "200.2",
+                                ErrMsg = "Ошибка отправки заявки ПРОФ",
+                                ID = "-1",
+                                COUNT = "0",
+                            }
+                        };
+                        return arp;
+                    }
+
+                    foreach (var i in db)
+                    {
+                        larp.Add(new usp_QUICK_API_add_request_prof_Result
+                        {
+                            ID = Convert.ToInt64(i.NUMBER)
+                        });
+
+                        if (param.profRequest.SERVICES.Count() > 0)
+                        {
+                            foreach (var s in param.profRequest.SERVICES)
+                            {
+                                var sdb = await _context.Database.ExecuteSqlRawAsync("usp_QUICK_API_add_service_prof {0},{1},{2},{3},{4}", i.NUMBER, s.P_SERVICE_ID, s.QUANTITY, s.COST, s.SERVICE_GUID);
+
+                                scount++;
+                            }
+                        }
+
+                        arp = new Rootobject_add_request_prof
+                        {
+                            ResultData = new Resultdata_add_request_prof
+                            {
+                                Result = "Success",
+                                ErrNo = "0",
+                                ID = i.NUMBER,
+                                COUNT = scount.ToString(),
+                                ErrMsg = "Ваша заявка № " + i.NUMBER + " успешно отправлена."
+                            }
+                        };
+                    }
+                    return arp;
+
+
+                }
             }
             catch (Exception e)
             {

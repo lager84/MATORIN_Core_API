@@ -45,6 +45,8 @@ namespace MATORIN_Core_API.Models.V2
         public string DESCRIPTION { get; set; }
         public string Entrance_Tex { get; set; }
         public string Floor_Tex { get; set; }
+        public string H_COMMNET_FILE_END { get; set; }
+        public string REQUEST_COMMENT_END { get; set; }
     }
 
     public partial class sp_QUICK_API_get_prof_services_by_master_suppreq_request_Result
@@ -205,6 +207,8 @@ namespace MATORIN_Core_API.Models.V2
         public string DESCRIPTION { get; set; }
         public string Entrance_Tex { get; set; }
         public string Floor_Tex { get; set; }
+        public string H_COMMNET_FILE_END { get; set; }
+        public string REQUEST_COMMENT_END { get; set; }
 
     }
 

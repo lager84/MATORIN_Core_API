@@ -190,12 +190,14 @@ namespace MATORIN_Core_API.Controllers.Get_profrequest_list.V2
                         WORKEND = i.WORKEND.ToString(),
                         TYPE = "Магазин",
                         TYPE_ID = "2",
-                        DESCRIPTION = i.DESCRIPTION
+                        DESCRIPTION = i.DESCRIPTION,
+                        H_COMMNET_FILE_END = i.H_COMMNET_FILE_END,
+                        REQUEST_COMMENT_END = i.REQUEST_COMMENT_END
 
 
 
 
-                    }
+    }
 
                         );
 
@@ -332,7 +334,7 @@ namespace MATORIN_Core_API.Controllers.Get_profrequest_list.V2
                         TOTAL_COST =i.TOTAL_COST,
                         VALUATION_ID =i.VALUATION_ID.ToString(),
                         WORKING_TIME = i.WORKING_TIME.ToString(),
-                        REQUEST_COMMENT = i.REQUEST_COMMENT,
+                        REQUEST_COMMENT = i.REQUEST_COMMENT,                     
                         COMMENT_DATETIME = i.COMMENT_DATETIME.ToString(),
                         TYPE = "ТО",
                         TYPE_ID = "1"

@@ -24,16 +24,18 @@ namespace MATORIN_Core_API.Controllers.New_request_add2.V2
     {
 
         private readonly TestDBContext _context;
+        private readonly KvorumContext _kvorum_context;
         private readonly ILogger _logger;
 
 
 
-        public New_request_addController(ILogger<New_request_addController> logger,TestDBContext context )
+        public New_request_addController(ILogger<New_request_addController> logger,TestDBContext context, KvorumContext kvorum_context )
         {
             _context = context;
 
             _logger = logger;
 
+            _kvorum_context = kvorum_context;
         }
 
 
@@ -77,8 +79,9 @@ namespace MATORIN_Core_API.Controllers.New_request_add2.V2
 
             try {
 
-                var db = await _context.sp_QUICK_API_new_request_add2.FromSqlRaw("sp_QUICK_API_new_request_add2 {0}, {1}, {2}, {3}, {4}, {5}, {6}, {7}, {8} ", 
+                var db = await _context.sp_QUICK_API_new_request_add2.FromSqlRaw("sp_QUICK_API_new_request_add2 {0}, {1}, {2}, {3}, {4}, {5}, {6}, {7}, {8}, {9} ", 
                     param.tokenID , 
+                    param.SPECIALIST_ID,
                     param.phone_number.Replace("__DEFAULT_VALUE__", ""),
                     param.description,
                     param.work_kind, 
@@ -131,6 +134,28 @@ namespace MATORIN_Core_API.Controllers.New_request_add2.V2
                         }
                                                
                     };
+
+                    if (param.work_kind == "490F9FEA-DB91-A9A4-4325-80F9006E94CC" )
+                    {
+
+                        var resposible = await _context.sp_QUICK_API_get_responsible_id.FromSqlRaw("sp_QUICK_API_get_responsible_id {0}", i.OBJECT).ToListAsync();
+
+
+
+                        var dbr = await _kvorum_context.REQUEST.FirstOrDefaultAsync(x=>x.MOBILE_NUMBER == i.id.ToString());
+                        if (dbr != null)
+                        {
+                            dbr.RESPONSIBLE_ID = resposible[0].LOG_IN_ID;
+
+                          await  _kvorum_context.SaveChangesAsync();
+                        }
+
+                             
+
+                        
+
+                        var sdb = await _context.Database.ExecuteSqlRawAsync("usp_QUICK_API_add_service_prof {0},{1},{2},{3},{4}", i.id, null, "1.00", 0, resposible[0].SERVICE_GUID);
+                    }
                 }
 
                 return lrq;

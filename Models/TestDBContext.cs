@@ -13,11 +13,16 @@ namespace MATORIN_Core_API.Models
         public TestDBContext(DbContextOptions<TestDBContext> options)
            : base(options)
         {
-
+            
         }
 
-        
-    
+        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        //{
+           
+
+        //    optionsBuilder.UseSqlServer(@"Server=(localdb)\mssqllocaldb;Database=Test");
+        //}
+
 
         public DbSet<sp_QUICK_API_auth_prof_Result> sp_QUICK_API_auth_prof_Result { get; set; }
         public DbSet<usp_QUICK_API_get_requests_prof_Result> usp_QUICK_API_get_requests_prof_Result { get; set; }
@@ -53,9 +58,11 @@ namespace MATORIN_Core_API.Models
         //usp_Insert_Tinkoff_Pay_Request
         public DbSet<V2.usp_Insert_Tinkoff_Pay> usp_Insert_Tinkoff_Pay { get; set; }
         public DbSet<V2.sp_QUICK_API_get_Inddata_Result> sp_QUICK_API_get_Inddata_Result { get; set; }
-        
-        
+
+
         public DbSet<V2.sp_QUICK_API_get_accounts_by_device_Result> sp_QUICK_API_get_accounts_by_device_Result { get; set; }
+
+
         public DbSet<V2.sp_QUICK_API_Get_object_Result> sp_QUICK_API_Get_object_Result { get; set; }
         public DbSet<V2.sp_QUICK_API_get_news_feed_Result> sp_QUICK_API_get_news_feed_Result { get; set; }
         public DbSet<V2.sp_QUICK_API_show_news_Result> sp_QUICK_API_show_news_Result { get; set; }
@@ -78,8 +85,24 @@ namespace MATORIN_Core_API.Models
         public DbSet<V2.sp_QUICK_API_new_request_add2> sp_QUICK_API_new_request_add2 { get; set; }
         public DbSet<V2.sp_QUICK_API_get_profile> sp_QUICK_API_get_profile { get; set; }
         public DbSet<V2.sp_QUICK_API_get_request_Result> sp_QUICK_API_get_request_Result { get; set; }
+        public DbSet<V2.sp_QUICK_API_auth_Result> sp_QUICK_API_auth_Result { get; set; }
+        public DbSet<V2.sp_QUICK_API_del_account_by_id_Result> sp_QUICK_API_del_account_by_id_Result { get; set; }
+        public DbSet<V2.sp_QUICK_API_new_master_pass_add_Result> sp_QUICK_API_new_master_pass_add_Result { get; set; }
+        public DbSet<V2.sp_QUICK_API_new_slave_pass_add_Result> sp_QUICK_API_new_slave_pass_add_Result { get; set; }
+        public DbSet<V2.sp_Send_Mail_New_Pass_Request_Result> sp_Send_Mail_New_Pass_Request_Result { get; set; }
+        public DbSet<V2.sp_QUICK_API_update_profile_Result> sp_QUICK_API_update_profile_Result { get; set; }
+        public DbSet<V2.usp_QUICK_API_del_photo> usp_QUICK_API_del_photo { get; set; }
+        public DbSet<V2.sp_QUICK_API_set_request_status> sp_QUICK_API_set_request_status { get; set; }
+        public DbSet<V2.sp_QUICK_API_request_change_status_autopilot> sp_QUICK_API_request_change_status_autopilot { get; set; }
+        public DbSet<V2.sp_QUICK_API_get_accounts_by_device_Result1> sp_QUICK_API_get_accounts_by_device_Result1 { get; set; }
+        public DbSet<V2.sp_QUICK_API_get_responsible_id> sp_QUICK_API_get_responsible_id { get; set; }
 
-       
+        public DbSet<V2.sp_QUICK_API_get_pass_Result> sp_QUICK_API_get_pass_Result { get; set; }
+
+        public DbSet<V2.MOBILE_FILES> MOBILE_FILES { get; set; }
+
+
+
 
 
 

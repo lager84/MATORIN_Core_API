@@ -184,6 +184,27 @@
              
              </remarks>
         </member>
+        <member name="M:MATORIN_Core_API.Controllers.Auth2.V2.Auth2Controller.Post_Auth2(MATORIN_Core_API.Models.V2.sp_QUICK_API_auth_param)">
+            <summary>
+            Авторизация.
+            </summary>
+             <remarks>
+             Тестовый запрос:
+            
+                 POST /Auth2
+                 
+             {
+             
+             "login":"Login_779",
+             
+             "pass":"123456Aa",
+             
+             "device_id":"96ac803e-90ca-4cc5-8e49-658a6f8b3ba9", //Не обязательный
+             
+             }
+             
+             </remarks>
+        </member>
         <member name="M:MATORIN_Core_API.Controllers.Auth_prof.V2.Auth_profController.Post_Auth_prof(MATORIN_Core_API.Models.Params_auth_prof)">
             <summary>
             Авторизация.
@@ -205,7 +226,21 @@
              
              </remarks>
         </member>
-        <member name="M:MATORIN_Core_API.Controllers.EA2.V2.EA2Controller.Post_EA2(System.String)">
+        <member name="M:MATORIN_Core_API.Controllers.DA2.V2.DA2Controller.Post_DA2(System.String)">
+            <summary>
+            Удаление ЛС.
+            </summary>
+             <remarks>
+            
+             
+             
+             http://31.3.22.226:12480/CoreApi/api/v2/DA2?id=39676
+             
+             
+             
+             </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.EA2.V2.EA2Controller.Post_EA2(MATORIN_Core_API.Models.V2.sp_QUICK_API_get_profile_param)">
             <summary>
             Получение общей информации пользователя при загрузке приложения.
             </summary>
@@ -347,7 +382,7 @@
              
              </remarks>
         </member>
-        <member name="M:MATORIN_Core_API.Controllers.GA2.V2.GA2Controller.Post_GA2(System.String)">
+        <member name="M:MATORIN_Core_API.Controllers.GA2.V2.GA2Controller.Post_GA2(MATORIN_Core_API.Models.V2.sp_QUICK_API_get_accounts_by_device_params)">
             <summary>
             Получение списка счетов пользователя.
             </summary>
@@ -463,6 +498,18 @@
              
              </remarks>
         </member>
+        <member name="M:MATORIN_Core_API.Controllers.GA3.V2.GA3Controller.Post_GA2(MATORIN_Core_API.Models.V2.sp_QUICK_API_get_accounts_by_device_params1)">
+            <summary>
+            Получение списка счетов пользователя.
+            </summary>
+             <remarks>
+             
+             "device_id":"96ac803e-90ca-4cc5-8e49-658a6f8b3ba9"
+             
+             }
+             
+             </remarks>
+        </member>
         <member name="M:MATORIN_Core_API.Controllers.Get_all_services_prof.V2.Get_all_services_profController.Post_Get_all_services_prof(MATORIN_Core_API.Models.Params_get_mp_services_prof)">
              <summary>
              Получить список услуг.
@@ -485,6 +532,23 @@
              
              </remarks>
         </member>
+        <member name="M:MATORIN_Core_API.Controllers.Get_Comments_prof.V2.Get_Comments_profController.Post_GetCommentsById(MATORIN_Core_API.Models.V2.GetCommentsById_param)">
+            <summary>
+            Коментарии к состоянию заявки.
+            </summary>
+             <remarks>
+             {
+             
+             "req_guid":"a7570004-2e43-46e2-9082-03073a661822" --для магазинных заявок
+             
+             или
+             
+             "rid":"5315"-- для ук заявки
+             
+             }
+             
+             </remarks>
+        </member>
         <member name="M:MATORIN_Core_API.Controllers.Get_news_feed.V2.Get_news_feedController.Post_Get_news_feed(MATORIN_Core_API.Models.V2.sp_QUICK_API_get_news_feed_params)">
             <summary>
             Получение новостей.
@@ -492,6 +556,18 @@
              <remarks>
              
              "tokenid":"96ac803e-90ca-4cc5-8e49-658a6f8b3ba9"
+             
+             }
+             
+             </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.Get_pass.V2.Get_passController.Post_Get_pass(MATORIN_Core_API.Models.V2.sp_QUICK_API_get_pass_param)">
+            <summary>
+            Получение списка пропусков.
+            </summary>
+             <remarks>
+             
+             {"ID" :"14164", "tokenID": "E7299074-8D0D-6E9F-4325-83940021C70A","login": "221900"}
              
              }
              
@@ -524,7 +600,7 @@
             Получить список помещений.
             </summary>
         </member>
-        <member name="M:MATORIN_Core_API.Controllers.GO2.V2.GO2Controller.Post_GO2(System.String)">
+        <member name="M:MATORIN_Core_API.Controllers.GO2.V2.GO2Controller.Post_GO2(MATORIN_Core_API.Models.V2.sp_QUICK_API_Get_object_params)">
             <summary>
             Получение общей информации пользователя при загрузке приложения.
             </summary>
@@ -556,21 +632,23 @@
              
              </remarks>
         </member>
-        <member name="M:MATORIN_Core_API.Controllers.GR2.V2.GR2Controller.Post_GR2(System.String,System.String,System.String)">
+        <member name="M:MATORIN_Core_API.Controllers.GR2.V2.GR2Controller.Post_GR2(MATORIN_Core_API.Models.V2.sp_QUICK_API_get_request_Result_param)">
             <summary>
             Истории заявок: заявки ТЭО, пропуска и заявки магазина.
             </summary>
              <remarks>
             
              
-             
-             http://31.3.22.226:12480/CoreApi/api/v2/GR2/tokenID=E7299074-8D0D-6E9F-4325-83940021C70A/id=13064/cancel=1
-             
+             {
+             "tokenID":"E7299074-8D0D-6E9F-4325-83940021C70A",
+             "id":"13064",
+             "cancel":"1"
+             }
              
              
              </remarks>
         </member>
-        <member name="M:MATORIN_Core_API.Controllers.GRL2.V2.GRL2Controller.Post_GRL2(System.String)">
+        <member name="M:MATORIN_Core_API.Controllers.GRL2.V2.GRL2Controller.Post_GRL2(MATORIN_Core_API.Models.V2.sp_QUICK_API_get_request_list3_param)">
             <summary>
             Истории заявок: заявки ТЭО, пропуска и заявки магазина.
             </summary>
@@ -580,6 +658,26 @@
              
              "tokenid":"96ac803e-90ca-4cc5-8e49-658a6f8b3ba9"
              
+             }
+             
+             </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.New_pass.V2.New_passController.Post_New_pass(MATORIN_Core_API.Models.V2.PassRequest_param)">
+            <summary>
+            Пропуск.
+            </summary>
+             <remarks>
+             
+             {
+             
+             "AUTHOR":"Житель УправБотович",
+             "CLIENT":"Житель УправБотович",
+             "DATE_FROM":"07.04.2021",
+             "DATE_TO":"25.08.2017",
+             "FILES":"http://31.3.22.226:12480/Files/E7299074-8D0D-6E9F-4325-83940021C70A/5cbd04dd-3657-42a4-ab78-52db2ac0895b.jpeg",
+             "OBJECT":"г.Москва, ул.Верхняя, д.20, корп.1 (квартиры), кв.900",
+             "PASSES":[{"CAR_MODEL":"","CAR_NUMBER":"","CAR_PARKING_NUMBER":"","CAR_TYPE":"собственника","NAME":"Иванушка","PARKING_TYPE":"","PERSON_CAR":"1","login":"","phone":"8800000888","tokenID":"9"},{"CAR_MODEL":"феррарррри","CAR_NUMBER":"111111","CAR_PARKING_NUMBER":"","CAR_TYPE":"собственника","NAME":"","PARKING_TYPE":"-","PERSON_CAR":"2","login":"","phone":"8800000888","tokenID":"10"}],"PASS_FOR":"собственника","PASS_TYPE":"Постоянный","ROOM":"900","STATUS":"","comment":"","login":"221900","phone":"8800000888","tokenID":"E7299074-8D0D-6E9F-4325-83940021C70A"}"
+            
              }
              
              </remarks>
@@ -858,6 +956,14 @@
              
              </remarks>
         </member>
+        <member name="M:MATORIN_Core_API.Controllers.UploadFile.V2.UploadFileController.Post_UploadFile(MATORIN_Core_API.Models.V2.UploadFile_param)">
+            <summary>
+            Загрузка файлов.
+            </summary>
+             <remarks>
+             
+             </remarks>
+        </member>
         <member name="M:MATORIN_Core_API.Models.v2.Change_suppreq_statusController.Post_change_suppreq_status(MATORIN_Core_API.Models.V2.usp_QUICK_API_change_suppreq_status_param)">
              <summary>
              Редактирование статус заявки магазин.
@@ -901,6 +1007,52 @@
               "tokenID":"FB726D76-8BFF-4566-AF9B-103D3159787F",
               
               "DONE_FILES":"1.txt,2.txt"
+            
+             }
+             
+             </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Models.v2.DP2Controller.Post_Update_profile(System.String)">
+             <summary>
+             Удаление фото
+             </summary>
+             <remarks>
+             Тестовый запрос:
+            
+                 POST /Change_suppreq_status
+                 
+             {
+             
+              "DESCRIPTION":"",
+              
+              "REQ_GUID":"c4354771-3b85-4b67-ac45-9a7fe7ea7ae1",
+              
+              "STATUS_ID":"2",
+              
+              "tokenID":"FB726D76-8BFF-4566-AF9B-103D3159787F"
+            
+             }
+             
+             </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Models.v2.Update_profileController.Post_Update_profile(MATORIN_Core_API.Models.V2.sp_QUICK_API_update_profile_param)">
+             <summary>
+             Обновление профиля
+             </summary>
+             <remarks>
+             Тестовый запрос:
+            
+                 POST /Change_suppreq_status
+                 
+             {
+             
+              "DESCRIPTION":"",
+              
+              "REQ_GUID":"c4354771-3b85-4b67-ac45-9a7fe7ea7ae1",
+              
+              "STATUS_ID":"2",
+              
+              "tokenID":"FB726D76-8BFF-4566-AF9B-103D3159787F"
             
              }
              

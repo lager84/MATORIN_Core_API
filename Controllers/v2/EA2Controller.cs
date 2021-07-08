@@ -51,8 +51,8 @@ namespace MATORIN_Core_API.Controllers.EA2.V2
         /// }
         /// 
         /// </remarks>
-        [HttpPost("{ID}", Name = "EA2")]
-        public async Task<ActionResult<Rootobject_sp_QUICK_API_get_profile>> Post_EA2([FromRoute]string ID)
+        [HttpPost]
+        public async Task<ActionResult<Rootobject_sp_QUICK_API_get_profile>> Post_EA2([FromBody] sp_QUICK_API_get_profile_param param)
         {
 
             // Пример Логирования какое хочешь
@@ -66,7 +66,7 @@ namespace MATORIN_Core_API.Controllers.EA2.V2
 
             try {
 
-                var db = await _context.sp_QUICK_API_get_profile.FromSqlRaw("sp_QUICK_API_get_profile {0}", ID).ToListAsync();
+                var db = await _context.sp_QUICK_API_get_profile.FromSqlRaw("sp_QUICK_API_get_profile {0}", param.ID).ToListAsync();
 
                 if (db.Count == 0)
                 {

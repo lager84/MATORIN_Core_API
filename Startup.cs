@@ -37,11 +37,16 @@ namespace MATORIN_Core_API
 
             services.AddControllers();
 
-                services.AddDbContext<TestDBContext>(options =>
-                options.UseSqlServer(
-                    Configuration.GetConnectionString("TestDBDatabase")));
 
-            
+
+
+            services.AddDbContext<TestDBContext>(options =>
+            options.UseSqlServer(
+                Configuration.GetConnectionString("TestDBDatabase")));
+
+          
+
+
             //Терминалы
             services.AddHttpClient("Terminal", c =>
             {
@@ -62,7 +67,7 @@ namespace MATORIN_Core_API
                 options.UseSqlServer(
                     Configuration.GetConnectionString("KvorumDatabase")));
 
-            
+
 
             services.AddControllers().AddJsonOptions(options =>
             {
@@ -76,7 +81,7 @@ namespace MATORIN_Core_API
                 c.SwaggerDoc("v1", new OpenApiInfo { Title = "УправБот", Version = "v1" });
                 c.SwaggerDoc("v2", new OpenApiInfo { Title = "УправБот", Version = "v2" });
                 c.IncludeXmlComments(GetXmlCommentsPath());
-
+              
                 //Авторизация swaggerUI
 
                 c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
@@ -110,6 +115,14 @@ namespace MATORIN_Core_API
             //Basic авторизация
             //  services.AddAuthentication("BasicAuthentication")
             // .AddScheme<AuthenticationSchemeOptions, BasicAuthenticationHandler>("BasicAuthentication", null);
+
+
+
+
+           
+
+
+
 
             //IdentityServer авторизация
 

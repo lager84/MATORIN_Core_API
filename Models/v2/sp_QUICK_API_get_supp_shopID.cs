@@ -6,7 +6,7 @@ namespace MATORIN_Core_API.Models.V2
     {
         [Key]
         public string SHOP_ID { get; set; }
-        public string FEE { get; set; }
+        public decimal FEE { get; set; }
     }
 
     public class sp_QUICK_API_get_supp_shopID_param

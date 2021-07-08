@@ -51,8 +51,8 @@ namespace MATORIN_Core_API.Controllers.GO2.V2
         /// }
         /// 
         /// </remarks>
-        [HttpPost("{tokenID}", Name = "GO2")]
-        public async Task<ActionResult<Rootobject_Get_object>>Post_GO2([FromRoute]string tokenID)
+        [HttpPost]
+        public async Task<ActionResult<Rootobject_Get_object>>Post_GO2([FromBody] sp_QUICK_API_Get_object_params param)
         {
 
             // Пример Логирования какое хочешь
@@ -66,7 +66,7 @@ namespace MATORIN_Core_API.Controllers.GO2.V2
 
             try {
 
-                var db = await _context.sp_QUICK_API_Get_object_Result.FromSqlRaw("sp_QUICK_API_get_object2 {0}", tokenID).ToListAsync();
+                var db = await _context.sp_QUICK_API_Get_object_Result.FromSqlRaw("sp_QUICK_API_get_object2 {0}", param.tokenID).ToListAsync();
 
                 if (db.Count == 0)
                 {

@@ -103,8 +103,9 @@ namespace MATORIN_Core_API.Controllers.Request_tinkoff_supp_payment.V2
                     foreach (var i in db)
                 {
 
+
                     shopID = i.SHOP_ID;
-                    feepercent = Int32.Parse(i.FEE);
+                    feepercent = Int32.Parse(Convert.ToInt32(i.FEE).ToString());
 
                 }
                 
