@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -66,6 +67,15 @@ namespace MATORIN_Core_API
             services.AddDbContext<KvorumContext>(options =>
                 options.UseSqlServer(
                     Configuration.GetConnectionString("KvorumDatabase")));
+
+
+            services.AddDbContext<ApplicationDbContext>(options =>
+               options.UseSqlServer(
+                   Configuration.GetConnectionString("appdbDatabase")));
+
+            services.AddDefaultIdentity<ApplicationUser>(options =>
+        options.SignIn.RequireConfirmedAccount = false)
+               .AddEntityFrameworkStores<ApplicationDbContext>();
 
 
 
@@ -154,7 +164,7 @@ namespace MATORIN_Core_API
                 });
             });
 
-
+            
 
 
 

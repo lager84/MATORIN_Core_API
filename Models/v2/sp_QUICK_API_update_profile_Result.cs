@@ -23,9 +23,12 @@ namespace MATORIN_Core_API.Models.V2
 
     public class sp_QUICK_API_update_profile_param
     {
-       public string tokenID { get; set; }
-       public string phone { get; set; }
-       public string fio { get; set; }
-       public string email { get; set; }
+      // public string tokenID { get; set; }
+       
+       public string picture { get; set; }
+       public string family_name { get; set; }
+       public string name { get; set; }
+       public string given_name { get; set; }
+        public string email { get; set; }
     }
 }

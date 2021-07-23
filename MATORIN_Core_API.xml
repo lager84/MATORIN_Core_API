@@ -1042,17 +1042,20 @@
              <remarks>
              Тестовый запрос:
             
-                 POST /Change_suppreq_status
+                 POST /Update_profile
                  
              {
              
-              "DESCRIPTION":"",
+              "email":"test@test.ru",
               
-              "REQ_GUID":"c4354771-3b85-4b67-ac45-9a7fe7ea7ae1",
+              "family_name":"Пупкин",
               
-              "STATUS_ID":"2",
+              "name":"Василий",
               
-              "tokenID":"FB726D76-8BFF-4566-AF9B-103D3159787F"
+              "given_name":"Васильевич",
+              
+              "picture":"http://upravbot.ru/files/img1.jpg",
+              
             
              }
              
