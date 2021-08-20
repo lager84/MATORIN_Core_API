@@ -94,7 +94,7 @@ namespace MATORIN_Core_API.Controllers.GA3.V2
                     lrq = new Rootobject_get_accounts_by_device1
                     {
                         ResultData = new ResultData_get_accounts_by_device1{ 
-                            Result = "Fail",
+                            Result = "Success", //Для Паши
                             ErrNo = "500.1",
                             ErrMsg = "Нет лицевых счетов для отображения."
                         }

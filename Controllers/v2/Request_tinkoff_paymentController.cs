@@ -137,8 +137,23 @@ namespace MATORIN_Core_API.Controllers.Request_tinkoff_payment2.V2
                 tjson.TerminalKey = "1543488954254";
                 tjson.Amount = e_amount_.ToString();
                 tjson.OrderId = param.login + "_" + DateTime.Now.Ticks.ToString();
-                tjson.Shops = new Shops[]
-                { new Shops
+
+                if (ShopId == "521093" || ShopId == "521094")
+                {
+                    tjson.Shops = new Shops[]
+                    { new Shops
+                {
+                    ShopCode = ShopId,
+                    Amount = e_amount_.ToString(),                   
+                    Name = "Оплата ЖКУ"
+                }
+
+                    };
+                }
+                else
+                {
+                    tjson.Shops = new Shops[]
+                   { new Shops
                 {
                     ShopCode = ShopId,
                     Amount = e_amount_.ToString(),
@@ -146,7 +161,8 @@ namespace MATORIN_Core_API.Controllers.Request_tinkoff_payment2.V2
                     Name = "Оплата ЖКУ"
                 }
 
-                };
+                   };
+                }
 
                 HttpClient client = _clientFactory.CreateClient("Tinkoff");
 
