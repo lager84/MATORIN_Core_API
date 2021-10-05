@@ -1,4 +1,5 @@
 ﻿using MATORIN_Core_API.Models;
+using MATORIN_Core_API.Models.v2;
 using MATORIN_Core_API.Models.V2;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -25,6 +26,7 @@ namespace MATORIN_Core_API.Controllers.GA2.V2
 
         private readonly TestDBContext _context;
         private readonly ILogger _logger;
+        
 
 
 
@@ -33,6 +35,8 @@ namespace MATORIN_Core_API.Controllers.GA2.V2
             _context = context;
 
             _logger = logger;
+
+          
 
         }
 
@@ -61,75 +65,84 @@ namespace MATORIN_Core_API.Controllers.GA2.V2
 
 
 
+            //ResultData_Get_bank_payments rgbp = new ResultData_Get_bank_payments(new ResultData() , new Resultdata_sp_QUICK_API_Get_bank_payments { new Resultdata_sp_QUICK_API_Get_bank_payments() });
 
-            Rootobject_sp_QUICK_API_Get_bank_payments lrq = new Rootobject_sp_QUICK_API_Get_bank_payments();
+           //rgbp;
+            
+
             List<Resultdata_sp_QUICK_API_Get_bank_payments> olist = new List<Resultdata_sp_QUICK_API_Get_bank_payments>();
+            Rootobject_sp_QUICK_API_Get_bank_payments lrq = new Rootobject_sp_QUICK_API_Get_bank_payments();
 
-            try {
+            try
+            {
 
                 var db = await _context.sp_QUICK_API_Get_bank_payments.FromSqlRaw("sp_QUICK_API_Get_bank_payments {0} ", param.login).ToListAsync();
 
                 if (db.Count == 0)
                 {
+
+
                     lrq = new Rootobject_sp_QUICK_API_Get_bank_payments
                     {
-                        ResultData = new ResultData_Get_bank_payments { 
-                            Result = "Fail",
-                            ErrNo = "500.1",
-                            ErrMsg = "Данных по оплатам нет."
-                        }
 
+                        ResultData = new ResultData_Get_bank_payments
+                        {
+                            ErrMsg = "Fail",
+                            ErrNo = "500.1",
+                            Result = "Данных по оплатам нет."
+
+                        }
                     };
+
 
                     return lrq;
                 }
-                   
 
 
-                    foreach (var i in db)
+
+
+
+                foreach (var i in db)
                 {
                     olist.Add(new Resultdata_sp_QUICK_API_Get_bank_payments
                     {
-                    ID = i.id.ToString(),
-                    PAY_DATE = i.PAY_DATE.ToString(),
-                    PAY_TIME = i.PAY_TIME,
-                    SOURCE = i.SOURCE,
-                    PAY_SUMM = i.PAY_SUMM.ToString(),
-                    FIO = i.FIO,
-                    CUSTOM = i.CUSTOM,
+                        ID = i.id.ToString(),
+                        PAY_DATE = i.PAY_DATE.ToString(),
+                        PAY_TIME = i.PAY_TIME,
+                        SOURCE = i.SOURCE,
+                        PAY_SUMM = i.PAY_SUMM.ToString(),
+                        FIO = i.FIO,
+                        CUSTOM = i.CUSTOM,
 
-                });
+                    });
 
-                    lrq = new Rootobject_sp_QUICK_API_Get_bank_payments
-                    {
-                        ResultData = new ResultData_Get_bank_payments
-                        {
-                            Result = "Success",
-                            ErrNo = "0",
-                            ErrMsg = "OK",
-                            RECORDS = olist.ToArray()
-                        }
-                        
-                        
-
-                    };
                 }
 
-                return lrq;
+               
 
+                lrq = new Rootobject_sp_QUICK_API_Get_bank_payments {
+                    ResultData = new ResultData_Get_bank_payments { 
+                ErrMsg = "OK",
+                ErrNo = "0",
+                RECORDS = olist.ToArray(),
+                Result = "Success"
+                    } };
+
+
+
+
+                return  lrq;
             }
             catch(Exception e)
             {
-
                 lrq = new Rootobject_sp_QUICK_API_Get_bank_payments { 
-                ResultData = new ResultData_Get_bank_payments{ 
-                   
-                        Result = "Fail",
+                    ResultData = new ResultData_Get_bank_payments { 
+                        ErrMsg = "Fail", 
                         ErrNo = "666",
-                        ErrMsg = e.Message,
-                    }
-                };
-                return lrq;
+                        Result = e.Message 
+                    } } ;
+               
+               return lrq;
             }
 
         }

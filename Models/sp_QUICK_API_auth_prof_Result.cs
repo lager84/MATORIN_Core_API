@@ -22,6 +22,7 @@ namespace MATORIN_Core_API.Models
         public string PROJECT_GUID { get; set; }
         public bool IS_SUPPLIER { get; set; }
         public string SUPP_GUID { get; set; }
+        public string APIurl { get; set; }
     }
 
     public class Params_auth_prof
@@ -59,6 +60,7 @@ namespace MATORIN_Core_API.Models
         public bool IS_SUPPLIER { get; set; }
         public string SUPP_GUID { get; set; }
         public OBJECT_auth_prof[] OBJECTS{ get; set; }
+        public string APIurl { get; set; }
     }
 
     public class OBJECT_auth_prof

@@ -83,16 +83,16 @@ namespace MATORIN_Core_API.Controllers
                         COST = s.COST,
                         P_SERVICE_ID = s.P_SERVICE_ID.ToString(),
                         QUANTITY = s.QUANTITY.ToString(),
-                        SERVICE_COST = s.SERVICE_COST,
+                        SERVICE_COST = s.SERVICE_COST.ToString(),
                         SERVICE_GROUP = s.SERVICE_GROUP,
-                        SERVICE_GUID = s.SERVICE_GUID,
+                        SERVICE_GUID = s.SERVICE_GUID.ToString(),
                         SERVICE_ICON = s.SERVICE_ICON,
                         SERVICE_NAME = s.SERVICE_NAME,
                         SERVICE_NOTES = s.SERVICE_NOTES,
                         SERVICE_PROJECT = s.SERVICE_PROJECT,
                         SERVICE_SUPPLIER = s.SERVICE_SUPPLIER,
                         SERVICE_UNIT = s.SERVICE_UNIT,
-                        SUPPLIER_GUID =s.SUPPLIER_GUID
+                        SUPPLIER_GUID =s.SUPPLIER_GUID.ToString()
                        
                     }
                     

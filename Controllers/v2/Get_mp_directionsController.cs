@@ -89,11 +89,11 @@ namespace MATORIN_Core_API.Controllers.GA2.V2
                     olist.Add(new Resultdata_sp_QUICK_API_get_mp_directions
                     { 
                         
-                    ID = i.id.ToString(),
+                   // ID = i.id.ToString(),
                     NAME = i.NAME,
-                    GUID = i.GUID,
+                    GUID = i.GUID.ToString(),
                     ICON = i.ICON,
-                    VISIBLE = i.VISIBLE.ToString(),
+                   // VISIBLE = i.VISIBLE.ToString(),
 
                 });
 

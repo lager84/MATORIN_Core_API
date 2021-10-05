@@ -195,7 +195,7 @@
                  
              {
              
-             "login":"Login_779",
+             "log":"Login_779",
              
              "pass":"123456Aa",
              
@@ -226,7 +226,7 @@
              
              </remarks>
         </member>
-        <member name="M:MATORIN_Core_API.Controllers.DA2.V2.DA2Controller.Post_DA2(System.String)">
+        <member name="M:MATORIN_Core_API.Controllers.DA2.V2.DA2Controller.Post_DA2(MATORIN_Core_API.Models.V2.sp_QUICK_API_del_account_by_id_param)">
             <summary>
             Удаление ЛС.
             </summary>
@@ -234,7 +234,11 @@
             
              
              
-             http://31.3.22.226:12480/CoreApi/api/v2/DA2?id=39676
+            {
+            
+            "id" : "40050"
+            
+            }
              
              
              

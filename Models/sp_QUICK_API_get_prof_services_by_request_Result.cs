@@ -19,7 +19,9 @@ namespace MATORIN_Core_API.Models
         public string SERVICE_NAME { get; set; }
         public string SERVICE_UNIT { get; set; }
         public string SERVICE_NOTES { get; set; }
-        public string SERVICE_COST { get; set; }
+
+        [Column(TypeName = "decimal(18, 2)")]
+        public Nullable<decimal> SERVICE_COST { get; set; }
         public string SERVICE_ICON { get; set; }
         public string SERVICE_PROJECT { get; set; }
         public string SERVICE_GROUP { get; set; }

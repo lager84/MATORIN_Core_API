@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MATORIN_Core_API.Models.v2;
+using System;
 using System.ComponentModel.DataAnnotations;
 
 namespace MATORIN_Core_API.Models.V2
@@ -33,6 +34,23 @@ namespace MATORIN_Core_API.Models.V2
         public Resultdata_sp_QUICK_API_Get_bank_payments[] RECORDS { get; set; }
         public string Result { get; set; }
     }
+
+
+
+    //public class ResultData_Get_bank_payments : ResultData
+    //{
+
+    //    public Resultdata_sp_QUICK_API_Get_bank_payments[] RECORDS { get; set; }
+
+
+    //    public ResultData_Get_bank_payments(string _ErrMsg, string _ErrNo, string _Result, Resultdata_sp_QUICK_API_Get_bank_payments[] _records) : base(_ErrMsg, _ErrNo, _Result)
+    //    {
+    //        RECORDS = _records;
+    //    }
+
+
+    //}
+
 
     public class Resultdata_sp_QUICK_API_Get_bank_payments
     {

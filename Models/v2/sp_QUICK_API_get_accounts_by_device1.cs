@@ -30,6 +30,7 @@ namespace MATORIN_Core_API.Models.V2
         public int fLast { get; set; }
         public string typeLS { get; set; }
         public string APIurl { get; set; }
+        public string OprosUrl { get; set; }
     }
 
     public class sp_QUICK_API_get_accounts_by_device_params1
@@ -78,5 +79,6 @@ namespace MATORIN_Core_API.Models.V2
         public int fLast { get; set; }
         public string typeLS { get; set; }
         public string APIurl { get; set; }
+        public string OprosUrl { get; set; }
     }
 }

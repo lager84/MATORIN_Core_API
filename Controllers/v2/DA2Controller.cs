@@ -47,13 +47,17 @@ namespace MATORIN_Core_API.Controllers.DA2.V2
         ///
         /// 
         /// 
-        /// http://31.3.22.226:12480/CoreApi/api/v2/DA2?id=39676
+        ///{
+        ///
+        ///"id" : "40050"
+        ///
+        ///}
         /// 
         /// 
         /// 
         /// </remarks>
-        [HttpPost]
-        public async Task<ActionResult<Rootobject_sp_QUICK_API_del_account_by_id>> Post_DA2([FromQuery] string id)
+    [HttpPost]
+        public async Task<ActionResult<Rootobject_sp_QUICK_API_del_account_by_id>> Post_DA2([FromBody] sp_QUICK_API_del_account_by_id_param param)
         {
 
             // Пример Логирования какое хочешь
@@ -67,7 +71,7 @@ namespace MATORIN_Core_API.Controllers.DA2.V2
 
             try {
 
-                var db = await _context.sp_QUICK_API_del_account_by_id_Result.FromSqlRaw("sp_QUICK_API_del_account_by_id {0}", id ).ToListAsync();
+                var db = await _context.sp_QUICK_API_del_account_by_id_Result.FromSqlRaw("sp_QUICK_API_del_account_by_id {0}", param.id ).ToListAsync();
 
                 if(db.Count == 0)
                 {

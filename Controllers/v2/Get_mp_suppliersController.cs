@@ -94,7 +94,7 @@ namespace MATORIN_Core_API.Controllers.GA2.V2
                         
                     ID = i.ID.ToString(),
                     NAME = i.NAME,
-                    GUID = i.GUID,
+                    GUID = i.GUID.ToString(),
                     ICON = i.ICON,
                     VISIBLE = i.VISIBLE.ToString(),
                     COMMENTS = i.COMMENTS,

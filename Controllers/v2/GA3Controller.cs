@@ -135,11 +135,12 @@ namespace MATORIN_Core_API.Controllers.GA3.V2
                         TOKENID = i.TOKEN_ID2,
                         fLast = i.fLast,
                         typeLS = i.typeLS,
-                        APIurl = i.APIurl
+                        APIurl = i.APIurl,
+                        OprosUrl = i.OprosUrl
 
 
 
-                    }) ;
+    }) ;
 
                     lrq = new Rootobject_get_accounts_by_device1
                     {

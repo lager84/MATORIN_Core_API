@@ -50,7 +50,7 @@ namespace MATORIN_Core_API.Controllers.Auth2.V2
         ///     
         /// {
         /// 
-        /// "login":"Login_779",
+        /// "log":"Login_779",
         /// 
         /// "pass":"123456Aa",
         /// 

@@ -70,29 +70,51 @@ namespace MATORIN_Core_API.Controllers.Auth_prof.V2
 
             Rootobject_auth_prof lrq = new Rootobject_auth_prof();
             List<OBJECT_auth_prof> olist = new List<OBJECT_auth_prof>();
-
+            List<sp_QUICK_API_auth_prof_Result> db = new List<sp_QUICK_API_auth_prof_Result>();
             try {
 
-                var db = await _context.sp_QUICK_API_auth_prof_Result.FromSqlRaw("sp_QUICK_API_auth_prof {0},{1},{2}", param.login, param.pass, param.device_id).ToListAsync();
+                var db_com = await _context.sp_QUICK_API_auth_prof_Result.FromSqlRaw("sp_QUICK_API_auth_prof {0},{1},{2}", param.login, param.pass, param.device_id).ToListAsync();
 
-                if (db.Count == 0)
+                if(db_com.Count == 0)
                 {
-                    lrq = new Rootobject_auth_prof
+                    var cs = _context.Database.GetDbConnection().ConnectionString.Split(";");
+
+                    if (cs[0].ToString() == "Server=172.20.20.24")
                     {
-                        ResultData = new Resultdata_auth_prof
-                        {
-                            Result = "Fail",
-                            ErrNo = "100.1",
-                            ErrMsg = "Логин или пароль введены неверно.",
-                            OBJECTS = new OBJECT_auth_prof[] { }
+                        _context.Database.GetDbConnection().ConnectionString = "Server = 172.20.20.58; Database = TestDB; User id = KVORUM; Password = kvorum1!; Trusted_Connection = False; ";
+                    }
+                    else
+                    {
+                        _context.Database.GetDbConnection().ConnectionString = "Server = 172.20.20.24; Database = TestDB; User id = KVORUM; Password = kvorum1!; Trusted_Connection = False; ";
+                    }
 
-
-                        }
-                    };
-
-                    return lrq;
-                }
+                    var db_uk = await _context.sp_QUICK_API_auth_prof_Result.FromSqlRaw("sp_QUICK_API_auth_prof {0},{1},{2}", param.login, param.pass, param.device_id).ToListAsync();
                    
+                    if (db_uk.Count == 0)
+                    {
+                        lrq = new Rootobject_auth_prof
+                        {
+                            ResultData = new Resultdata_auth_prof
+                            {
+                                Result = "Fail",
+                                ErrNo = "100.1",
+                                ErrMsg = "Логин или пароль введены неверно.",
+                                OBJECTS = new OBJECT_auth_prof[] { }
+
+
+                            }
+                        };
+
+                        return lrq;
+                    }
+
+                    db = db_uk;
+                }
+                else
+                {
+                    db = db_com;
+                }
+
 
 
                     foreach (var i in db)
@@ -103,7 +125,7 @@ namespace MATORIN_Core_API.Controllers.Auth_prof.V2
                         OBJECT_GUID = i.LOTUS_GUID,
                         OBJECT_ID = i.OBJECT_ID.ToString(),
                         PROJECT_GUID = i.PROJECT_GUID,
-
+                        
                     });
 
                     lrq = new Rootobject_auth_prof
@@ -119,6 +141,7 @@ namespace MATORIN_Core_API.Controllers.Auth_prof.V2
                             EMAIL = i.E_MAIL,
                             IS_SUPPLIER = i.IS_SUPPLIER,
                             SUPP_GUID = i.SUPP_GUID,
+                            APIurl = i.APIurl,
                             OBJECTS = olist.ToArray(),
                             Result = "Success",
                             ErrNo = "0",

@@ -8,6 +8,11 @@ namespace MATORIN_Core_API.Models.V2
         public string ID { get; set; }
     }
 
+    public class sp_QUICK_API_del_account_by_id_param
+    {
+        public string id { get; set; }
+    }
+
     public class Rootobject_sp_QUICK_API_del_account_by_id
     {
         public Resultdata_sp_QUICK_API_del_account_by_id ResultData { get; set; }
