@@ -57,22 +57,17 @@ namespace MATORIN_Core_API.Controllers.GA2.V2
         /// 
         /// </remarks>
         [HttpPost]
-        public async Task<ActionResult<Rootobject_sp_QUICK_API_Get_bank_payments>> Post_Get_bank_payments([FromBody] sp_QUICK_API_Get_bank_payments_param param)
+        public async Task<ActionResult<Rootobject<RD>>> Post_Get_bank_payments([FromBody] sp_QUICK_API_Get_bank_payments_param param)
         {
 
             // Пример Логирования какое хочешь
             //  _logger.LogInformation($"{Request.Scheme} , {Request.GetDisplayUrl().ToString()}, {param.login}, {param.pass}, {param.device_id}"); _logger.LogTrace($"{Request.Scheme} , {Request.GetDisplayUrl().ToString()}, {param.login}, {param.pass}, {param.device_id}");
 
-
-
-            //ResultData_Get_bank_payments rgbp = new ResultData_Get_bank_payments(new ResultData() , new Resultdata_sp_QUICK_API_Get_bank_payments { new Resultdata_sp_QUICK_API_Get_bank_payments() });
-
-           //rgbp;
-            
-
+           
             List<Resultdata_sp_QUICK_API_Get_bank_payments> olist = new List<Resultdata_sp_QUICK_API_Get_bank_payments>();
-            Rootobject_sp_QUICK_API_Get_bank_payments lrq = new Rootobject_sp_QUICK_API_Get_bank_payments();
+            Rootobject<RD> lrq = new Rootobject<RD>();
 
+        
             try
             {
 
@@ -80,26 +75,9 @@ namespace MATORIN_Core_API.Controllers.GA2.V2
 
                 if (db.Count == 0)
                 {
-
-
-                    lrq = new Rootobject_sp_QUICK_API_Get_bank_payments
-                    {
-
-                        ResultData = new ResultData_Get_bank_payments
-                        {
-                            ErrMsg = "Fail",
-                            ErrNo = "500.1",
-                            Result = "Данных по оплатам нет."
-
-                        }
-                    };
-
-
+                    lrq.ResultData = new RD(ErrMsg.Fail, "500.1", "Данных по оплатам нет.", null);               
                     return lrq;
                 }
-
-
-
 
 
                 foreach (var i in db)
@@ -118,31 +96,13 @@ namespace MATORIN_Core_API.Controllers.GA2.V2
 
                 }
 
-               
-
-                lrq = new Rootobject_sp_QUICK_API_Get_bank_payments {
-                    ResultData = new ResultData_Get_bank_payments { 
-                ErrMsg = "OK",
-                ErrNo = "0",
-                RECORDS = olist.ToArray(),
-                Result = "Success"
-                    } };
-
-
-
-
+                lrq.ResultData = new RD(ErrMsg.Success, "0", "OK", olist.ToArray());
                 return  lrq;
             }
             catch(Exception e)
             {
-                lrq = new Rootobject_sp_QUICK_API_Get_bank_payments { 
-                    ResultData = new ResultData_Get_bank_payments { 
-                        ErrMsg = "Fail", 
-                        ErrNo = "666",
-                        Result = e.Message 
-                    } } ;
-               
-               return lrq;
+                lrq.ResultData = new RD(ErrMsg.Fail, "666", e.Message, null);
+                return lrq;
             }
 
         }
