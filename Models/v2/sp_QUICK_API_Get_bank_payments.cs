@@ -22,34 +22,20 @@ namespace MATORIN_Core_API.Models.V2
         public string login { get; set; }       
     }
 
-    public class Rootobject_sp_QUICK_API_Get_bank_payments
-    {
-        public ResultData_Get_bank_payments ResultData { get; set; }
-    }
 
-    public class ResultData_Get_bank_payments
+    public class RD : ResultData
     {
-        public string ErrMsg { get; set; }
-        public string ErrNo { get; set; }
         public Resultdata_sp_QUICK_API_Get_bank_payments[] RECORDS { get; set; }
-        public string Result { get; set; }
-    }
 
 
 
-    //public class ResultData_Get_bank_payments : ResultData
-    //{
+        public RD(string ErrMsg, string ErrNo, string Result, Resultdata_sp_QUICK_API_Get_bank_payments[] _records) : base(ErrMsg, ErrNo, Result)
+        {
+            RECORDS = _records;
+        }
 
-    //    public Resultdata_sp_QUICK_API_Get_bank_payments[] RECORDS { get; set; }
+    } 
 
-
-    //    public ResultData_Get_bank_payments(string _ErrMsg, string _ErrNo, string _Result, Resultdata_sp_QUICK_API_Get_bank_payments[] _records) : base(_ErrMsg, _ErrNo, _Result)
-    //    {
-    //        RECORDS = _records;
-    //    }
-
-
-    //}
 
 
     public class Resultdata_sp_QUICK_API_Get_bank_payments
