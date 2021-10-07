@@ -2,14 +2,10 @@
 using MATORIN_Core_API.Models.v2;
 using MATORIN_Core_API.Models.V2;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Text;
 using System.Threading.Tasks;
 
 
@@ -25,24 +21,12 @@ namespace MATORIN_Core_API.Controllers.GA2.V2
     {
 
         private readonly TestDBContext _context;
-        private readonly ILogger _logger;
-        
-
-
-
-        public Get_bank_paymentsController(ILogger<Get_bank_paymentsController> logger,TestDBContext context )
+      
+        public Get_bank_paymentsController(TestDBContext context )
         {
             _context = context;
 
-            _logger = logger;
-
-          
-
         }
-
-
-
-
 
         ///<summary>
         ///Оплаты.
@@ -57,15 +41,12 @@ namespace MATORIN_Core_API.Controllers.GA2.V2
         /// 
         /// </remarks>
         [HttpPost]
-        public async Task<ActionResult<Rootobject<RD>>> Post_Get_bank_payments([FromBody] sp_QUICK_API_Get_bank_payments_param param)
+        public async Task<ActionResult<Rootobject<RD_Get_bank_payments>>> Post_Get_bank_payments([FromBody] sp_QUICK_API_Get_bank_payments_param param)
         {
-
-            // Пример Логирования какое хочешь
-            //  _logger.LogInformation($"{Request.Scheme} , {Request.GetDisplayUrl().ToString()}, {param.login}, {param.pass}, {param.device_id}"); _logger.LogTrace($"{Request.Scheme} , {Request.GetDisplayUrl().ToString()}, {param.login}, {param.pass}, {param.device_id}");
 
            
             List<Resultdata_sp_QUICK_API_Get_bank_payments> olist = new List<Resultdata_sp_QUICK_API_Get_bank_payments>();
-            Rootobject<RD> lrq = new Rootobject<RD>();
+            Rootobject<RD_Get_bank_payments> lrq = new Rootobject<RD_Get_bank_payments>();
 
         
             try
@@ -75,7 +56,7 @@ namespace MATORIN_Core_API.Controllers.GA2.V2
 
                 if (db.Count == 0)
                 {
-                    lrq.ResultData = new RD(ErrMsg.Fail, "500.1", "Данных по оплатам нет.", null);               
+                    lrq.ResultData = new RD_Get_bank_payments(ErrMsg.Fail, "500.1", "Данных по оплатам нет.", null);               
                     return lrq;
                 }
 
@@ -96,12 +77,12 @@ namespace MATORIN_Core_API.Controllers.GA2.V2
 
                 }
 
-                lrq.ResultData = new RD(ErrMsg.Success, "0", "OK", olist.ToArray());
+                lrq.ResultData = new RD_Get_bank_payments("OK", "0", ErrMsg.Success, olist.ToArray());
                 return  lrq;
             }
             catch(Exception e)
             {
-                lrq.ResultData = new RD(ErrMsg.Fail, "666", e.Message, null);
+                lrq.ResultData = new RD_Get_bank_payments(ErrMsg.Fail, "666", e.Message, null);
                 return lrq;
             }
 

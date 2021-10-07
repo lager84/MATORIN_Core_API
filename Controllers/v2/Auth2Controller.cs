@@ -1,4 +1,5 @@
 ﻿using MATORIN_Core_API.Models;
+using MATORIN_Core_API.Models.v2;
 using MATORIN_Core_API.Models.V2;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -24,15 +25,14 @@ namespace MATORIN_Core_API.Controllers.Auth2.V2
     {
 
         private readonly TestDBContext _context;
-        private readonly ILogger _logger;
+       
 
 
 
-        public Auth2Controller(ILogger<Auth2Controller> logger,TestDBContext context )
+        public Auth2Controller(TestDBContext context )
         {
             _context = context;
-
-            _logger = logger;
+          
 
         }
 
@@ -60,17 +60,12 @@ namespace MATORIN_Core_API.Controllers.Auth2.V2
         /// 
         /// </remarks>
         [HttpPost]
-        public async Task<ActionResult<Rootobject_sp_QUICK_API_auth>> Post_Auth2([FromBody] sp_QUICK_API_auth_param param)
+        public async Task<ActionResult<Rootobject<RD_sp_QUICK_API_auth>>> Post_Auth2([FromBody] sp_QUICK_API_auth_param param)
         {
 
-            // Пример Логирования какое хочешь
-            //  _logger.LogInformation($"{Request.Scheme} , {Request.GetDisplayUrl().ToString()}, {param.login}, {param.pass}, {param.device_id}"); _logger.LogTrace($"{Request.Scheme} , {Request.GetDisplayUrl().ToString()}, {param.login}, {param.pass}, {param.device_id}");
 
-
-
-
-            Rootobject_sp_QUICK_API_auth lrq = new Rootobject_sp_QUICK_API_auth();
-            List<sp_QUICK_API_auth_Result> db = new List<sp_QUICK_API_auth_Result>();
+            Rootobject<RD_sp_QUICK_API_auth> lrq = new Rootobject<RD_sp_QUICK_API_auth>();
+            List<sp_QUICK_API_auth_Result> db;
 
             try {
 
@@ -96,18 +91,11 @@ namespace MATORIN_Core_API.Controllers.Auth2.V2
 
                     if (db_uk[0].errNo == "100.2")
                     {
-                        lrq = new Rootobject_sp_QUICK_API_auth
-                        {
-                            ResultData = new Resultdata_sp_QUICK_API_auth
-                            {
-                                Result = "Fail",
-                                ErrNo = "100.1",
-                                ErrMsg = "Логин или пароль введены неверно."
 
-                            }
-                        };
-                    
-                    return lrq;
+                        lrq.ResultData = new RD_sp_QUICK_API_auth("Логин или пароль введены неверно.", "100.1", ErrMsg.Fail, null, null, null, null);
+                 
+
+                        return lrq;
                     }
                     db = db_uk;
                 }
@@ -120,24 +108,9 @@ namespace MATORIN_Core_API.Controllers.Auth2.V2
 
                     foreach (var i in db)
                 {
-                   
+                    lrq.ResultData = new RD_sp_QUICK_API_auth(i.errMsg , i.errNo, i.result, i.tokenID, i.name, i.phone, i.PHOTO);
 
-                    lrq = new Rootobject_sp_QUICK_API_auth
-                    {
-                        ResultData = new Resultdata_sp_QUICK_API_auth
-                        { 
-                    Result = i.result,
-                    ErrNo = i.errNo,
-                    ErrMsg = i.errMsg,
-                    TokenId = i.tokenID,
-                    Name = i.name,
-                    Phone = i.phone,
-                    Photo = i.PHOTO,
-
-                    }
-                
-
-                    };
+                  
                 }
 
                 return lrq;
@@ -145,23 +118,8 @@ namespace MATORIN_Core_API.Controllers.Auth2.V2
             }
             catch(Exception e)
             {
-
-                lrq = new Rootobject_sp_QUICK_API_auth
-                {
-                    ResultData = new Resultdata_sp_QUICK_API_auth
-                    {
-                        Result = "Fail",
-                        ErrNo = "666",
-                        ErrMsg = e.Message,
-                        TokenId = "GLOBAL ERROR",
-                        Name = "SERVER IS DOWN",
-                        Phone = "?"
-
-
-
-            }
-
-                };
+                lrq.ResultData = new RD_sp_QUICK_API_auth(e.Message, "666", ErrMsg.Fail, "GLOBAL ERROR", "SERVER IS DOWN", "?", null);
+              
                 return lrq;
             }
 

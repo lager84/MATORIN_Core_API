@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MATORIN_Core_API.Models.V2
 {
@@ -6,6 +7,7 @@ namespace MATORIN_Core_API.Models.V2
     {
         [Key]
         public string SHOP_ID { get; set; }
+        [Column(TypeName = "decimal(18, 2)")]
         public decimal FEE { get; set; }
     }
 

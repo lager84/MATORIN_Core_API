@@ -1,4 +1,5 @@
 ﻿using MATORIN_Core_API.Models;
+using MATORIN_Core_API.Models.v2;
 using MATORIN_Core_API.Models.V2;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -25,20 +26,17 @@ namespace MATORIN_Core_API.Controllers.GA2.V2
     {
 
         private readonly TestDBContext _context;
-        private readonly ILogger _logger;
+       
 
 
 
-        public Get_accural_paymentsController(ILogger<Get_accural_paymentsController> logger,TestDBContext context )
+        public Get_accural_paymentsController(TestDBContext context )
         {
             _context = context;
 
-            _logger = logger;
+           
 
         }
-
-
-
 
 
         ///<summary>
@@ -57,16 +55,11 @@ namespace MATORIN_Core_API.Controllers.GA2.V2
         /// 
         /// </remarks>
         [HttpPost]
-        public async Task<ActionResult<Rootobject_sp_QUICK_API_Get_accural_payments>> Post_Get_accural_payments([FromBody] sp_QUICK_API_Get_accural_payments_param param)
+        public async Task<ActionResult<Rootobject<RD_Get_accural_payments>>> Post_Get_accural_payments([FromBody] sp_QUICK_API_Get_accural_payments_param param)
         {
 
-            // Пример Логирования какое хочешь
-            //  _logger.LogInformation($"{Request.Scheme} , {Request.GetDisplayUrl().ToString()}, {param.login}, {param.pass}, {param.device_id}"); _logger.LogTrace($"{Request.Scheme} , {Request.GetDisplayUrl().ToString()}, {param.login}, {param.pass}, {param.device_id}");
 
-
-
-
-            Rootobject_sp_QUICK_API_Get_accural_payments lrq = new Rootobject_sp_QUICK_API_Get_accural_payments();
+            Rootobject<RD_Get_accural_payments> lrq = new Rootobject<RD_Get_accural_payments>();
             List<Resultdata_sp_QUICK_API_Get_accural_payments> olist = new List<Resultdata_sp_QUICK_API_Get_accural_payments>();
 
             try {
@@ -75,15 +68,7 @@ namespace MATORIN_Core_API.Controllers.GA2.V2
 
                 if (db.Count == 0)
                 {
-                    lrq = new Rootobject_sp_QUICK_API_Get_accural_payments
-                    {
-                        ResultData = new ResultData_Get_accural_payments { 
-                            Result = "Fail",
-                            ErrNo = "500.1",
-                            ErrMsg = "Данных нет."
-                        }
-
-                    };
+                    lrq.ResultData = new RD_Get_accural_payments("Данных нет.", "500.1", ErrMsg.Fail, null);                   
 
                     return lrq;
                 }
@@ -95,7 +80,7 @@ namespace MATORIN_Core_API.Controllers.GA2.V2
                     olist.Add(new Resultdata_sp_QUICK_API_Get_accural_payments
                     {
 
-                        ID = i.id.ToString(),
+                    ID = i.id.ToString(),
                     LS = i.LS,
                     ADDRESS = i.ADDRESS,
                     MONTH = i.MONTH,
@@ -125,19 +110,8 @@ namespace MATORIN_Core_API.Controllers.GA2.V2
                     AFERT_TEXT = i.AFERT_TEXT,
                 });
 
-                    lrq = new Rootobject_sp_QUICK_API_Get_accural_payments
-                    {
-                        ResultData = new ResultData_Get_accural_payments
-                        {
-                            Result = "Success",
-                            ErrNo = "0",
-                            ErrMsg = "OK",
-                            RECORDS = olist.ToArray()
-                        }
-                        
-                        
-
-                    };
+                    lrq.ResultData = new RD_Get_accural_payments("OK", "0", ErrMsg.Success, olist.ToArray());
+                  
                 }
 
                 return lrq;
@@ -146,14 +120,8 @@ namespace MATORIN_Core_API.Controllers.GA2.V2
             catch(Exception e)
             {
 
-                lrq = new Rootobject_sp_QUICK_API_Get_accural_payments { 
-                ResultData = new ResultData_Get_accural_payments{ 
-                   
-                        Result = "Fail",
-                        ErrNo = "666",
-                        ErrMsg = e.Message,
-                    }
-                };
+                lrq.ResultData = new RD_Get_accural_payments(e.Message, "666", ErrMsg.Fail, olist.ToArray());
+            
                 return lrq;
             }
 

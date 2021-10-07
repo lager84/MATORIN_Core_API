@@ -23,15 +23,13 @@ namespace MATORIN_Core_API.Controllers.Auth_prof.V2
     {
 
         private readonly TestDBContext _context;
-        private readonly ILogger _logger;
+        
 
 
 
-        public Auth_profController(ILogger<Auth_profController> logger,TestDBContext context )
+        public Auth_profController(TestDBContext context )
         {
             _context = context;
-
-            _logger = logger;
 
         }
 
@@ -70,7 +68,7 @@ namespace MATORIN_Core_API.Controllers.Auth_prof.V2
 
             Rootobject_auth_prof lrq = new Rootobject_auth_prof();
             List<OBJECT_auth_prof> olist = new List<OBJECT_auth_prof>();
-            List<sp_QUICK_API_auth_prof_Result> db = new List<sp_QUICK_API_auth_prof_Result>();
+            List<sp_QUICK_API_auth_prof_Result> db;
             try {
 
                 var db_com = await _context.sp_QUICK_API_auth_prof_Result.FromSqlRaw("sp_QUICK_API_auth_prof {0},{1},{2}", param.login, param.pass, param.device_id).ToListAsync();

@@ -1,6 +1,7 @@
 ﻿using MATORIN_Core_API.Models.v2;
 using System;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MATORIN_Core_API.Models.V2
 {
@@ -11,6 +12,7 @@ namespace MATORIN_Core_API.Models.V2
         public DateTime? PAY_DATE { get; set; }
         public string PAY_TIME { get; set; }
         public string SOURCE { get; set; }
+        [Column(TypeName = "decimal(18, 2)")]
         public decimal? PAY_SUMM { get; set; }
         public string FIO { get; set; }
         public string CUSTOM { get; set; }
@@ -23,13 +25,13 @@ namespace MATORIN_Core_API.Models.V2
     }
 
 
-    public class RD : ResultData
+    public class RD_Get_bank_payments : ResultData
     {
         public Resultdata_sp_QUICK_API_Get_bank_payments[] RECORDS { get; set; }
 
 
 
-        public RD(string ErrMsg, string ErrNo, string Result, Resultdata_sp_QUICK_API_Get_bank_payments[] _records) : base(ErrMsg, ErrNo, Result)
+        public RD_Get_bank_payments(string ErrMsg, string ErrNo, string Result, Resultdata_sp_QUICK_API_Get_bank_payments[] _records) : base(ErrMsg, ErrNo, Result)
         {
             RECORDS = _records;
         }
