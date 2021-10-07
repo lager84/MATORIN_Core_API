@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MATORIN_Core_API.Models.V2
 {
@@ -13,8 +14,11 @@ namespace MATORIN_Core_API.Models.V2
         public string TYPE { get; set; }
         public int TARIFFS { get; set; }
         public  long? DATE { get; set; }
+        [Column(TypeName = "decimal(18, 2)")]
         public  decimal? VALUE { get; set; }
+        [Column(TypeName = "decimal(18, 2)")]
         public  decimal? VALUE2 { get; set; }
+        [Column(TypeName = "decimal(18, 2)")]
         public  decimal? VALUE3 { get; set; }
         public string IS_AUTO { get; set; }
         public  int? START_CNTR { get; set; }

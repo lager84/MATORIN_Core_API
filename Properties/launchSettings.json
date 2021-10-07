@@ -19,11 +19,11 @@
     "MATORIN_Core_API": {
       "commandName": "Project",
       "launchBrowser": true,
-      "launchUrl": "swagger",
+      "launchUrl": "http://localhost:54518/CoreAPI/",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       },
-      "applicationUrl": "http://localhost:54518/CoreAPI/"
+      "applicationUrl": "http://localhost:54518"
     }
   }
 }

@@ -16,13 +16,7 @@ namespace MATORIN_Core_API.Models
             
         }
 
-        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        //{
-           
-
-        //    optionsBuilder.UseSqlServer(@"Server=(localdb)\mssqllocaldb;Database=Test");
-        //}
-
+      
 
         public DbSet<sp_QUICK_API_auth_prof_Result> sp_QUICK_API_auth_prof_Result { get; set; }
         public DbSet<usp_QUICK_API_get_requests_prof_Result> usp_QUICK_API_get_requests_prof_Result { get; set; }

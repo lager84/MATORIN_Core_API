@@ -44,7 +44,7 @@ namespace MATORIN_Core_API.Handler
                 string login = credentials[0];
                 string password = credentials[1];
 
-                 var user = _context.UsersExecApi.Where(user => user.Login == login && user.Password == password).FirstOrDefault();
+                 var user = await Task.Run(() =>  _context.UsersExecApi.Where(user => user.Login == login && user.Password == password).FirstOrDefault());
                 
 
                 if (user == null)

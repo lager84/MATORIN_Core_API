@@ -18,13 +18,12 @@ namespace MATORIN_Core_API.Controllers.Get_profrequest_list.V2
     public class Get_profrequest_listController : Controller
     {
         private readonly Models.TestDBContext _context;
-        private readonly ILogger<Get_profrequest_listController> _logger;
+       
 
 
         public Get_profrequest_listController(Models.TestDBContext context)
         {
-          // _logger = logger;
-           // _logger.LogDebug(1, "NLog добавлен Get_profrequest_listController");
+         
 
             _context = context;
            

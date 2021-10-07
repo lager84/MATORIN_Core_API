@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using MATORIN_Core_API.Models.v2;
+using System.ComponentModel.DataAnnotations;
 
 namespace MATORIN_Core_API.Models.V2
 {
@@ -21,19 +22,22 @@ namespace MATORIN_Core_API.Models.V2
        public string device_id { get; set; }
     }
 
-    public class Rootobject_sp_QUICK_API_auth
-    {
-        public Resultdata_sp_QUICK_API_auth ResultData { get; set; }
-    }
+    
 
-    public class Resultdata_sp_QUICK_API_auth
+    public class RD_sp_QUICK_API_auth : ResultData
     {
-        public string Result { get; set; }
-        public string ErrNo { get; set; }
-        public string ErrMsg { get; set; }
+
         public string TokenId { get; set; }
         public string Name { get; set; }
         public string Phone { get; set; }
         public string Photo { get; set; }
+
+        public RD_sp_QUICK_API_auth(string ErrMsg, string ErrNo, string Result , string _TokenId , string _Name, string _Phone, string _Photo) : base(ErrMsg, ErrNo, Result)
+        {
+            TokenId = _TokenId;
+            Name = _Name;
+            Phone = _Phone;
+            Photo = _Photo;
+        }
     }
 }

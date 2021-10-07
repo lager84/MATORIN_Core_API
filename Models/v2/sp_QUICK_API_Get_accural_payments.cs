@@ -1,5 +1,7 @@
-﻿using System;
+﻿using MATORIN_Core_API.Models.v2;
+using System;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MATORIN_Core_API.Models.V2
 {
@@ -9,17 +11,28 @@ namespace MATORIN_Core_API.Models.V2
         public string ADDRESS { get; set; }
         public string MONTH { get; set; }
         public string SERVICE { get; set; }
+        [Column(TypeName = "decimal(18, 2)")]
         public decimal? VOLUME { get; set; }
         public string UNITS { get; set; }
+
+        [Column(TypeName = "decimal(18, 2)")]
         public decimal? TARIFF { get; set; }
+        [Column(TypeName = "decimal(18, 2)")]
         public decimal? ONBEGIN { get; set; }
+        [Column(TypeName = "decimal(18, 2)")]
         public decimal? CONSTANT { get; set; }
+        [Column(TypeName = "decimal(18, 2)")]
         public decimal? LGOTA { get; set; }
+        [Column(TypeName = "decimal(18, 2)")]
         public decimal? RECALC { get; set; }
+        [Column(TypeName = "decimal(18, 2)")]
         public decimal? OVERALL { get; set; }
+        [Column(TypeName = "decimal(18, 2)")]
         public decimal? PAYMENTS { get; set; }
         public string PAYDATE { get; set; }
+        [Column(TypeName = "decimal(18, 2)")]
         public decimal? SALDO { get; set; }
+        [Column(TypeName = "decimal(18, 2)")]
         public decimal? ONEND { get; set; }
         public long id { get; set; }
         public string LOAD_GUID { get; set; }
@@ -47,17 +60,18 @@ namespace MATORIN_Core_API.Models.V2
             public string type { get; set; }
     }
 
-    public class Rootobject_sp_QUICK_API_Get_accural_payments
-    {
-        public ResultData_Get_accural_payments ResultData { get; set; }
-    }
+  
 
-    public class ResultData_Get_accural_payments
+    public class RD_Get_accural_payments : ResultData
     {
-        public string ErrMsg { get; set; }
-        public string ErrNo { get; set; }
+       
         public Resultdata_sp_QUICK_API_Get_accural_payments[] RECORDS { get; set; }
-        public string Result { get; set; }
+
+        public RD_Get_accural_payments(string ErrMsg, string ErrNo, string Result, Resultdata_sp_QUICK_API_Get_accural_payments[] _records) : base(ErrMsg, ErrNo, Result)
+        {
+            RECORDS = _records;
+        }
+
     }
 
     public class Resultdata_sp_QUICK_API_Get_accural_payments

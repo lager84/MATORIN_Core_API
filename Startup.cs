@@ -1,11 +1,7 @@
-using IdentityModel;
-using MATORIN_Core_API.Handler;
 using MATORIN_Core_API.Models;
-using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -185,9 +181,14 @@ namespace MATORIN_Core_API
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
+
+
+           
+
             if (env.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();
+               
             }
 
             // app.UseHttpsRedirection();
@@ -203,7 +204,7 @@ namespace MATORIN_Core_API
                 c.SwaggerEndpoint("/CoreAPI/swagger/v2/swagger.json", "API V2");
                 // c.SwaggerEndpoint("/swagger/v1/swagger.json", "My API V1");
                 c.RoutePrefix = string.Empty; 
-                
+
 
             });
 
