@@ -199,9 +199,10 @@ namespace MATORIN_Core_API
 
             app.UseSwaggerUI(c =>
             {
+               
                 //string swaggerJsonBasePath = string.IsNullOrWhiteSpace(c.RoutePrefix) ? "." : "..";
-                c.SwaggerEndpoint("/CoreAPI/swagger/v1/swagger.json", "API V1");
-                c.SwaggerEndpoint("/CoreAPI/swagger/v2/swagger.json", "API V2");
+                c.SwaggerEndpoint("./swagger/v1/swagger.json", "API V1");
+                c.SwaggerEndpoint("./swagger/v2/swagger.json", "API V2");
                 // c.SwaggerEndpoint("/swagger/v1/swagger.json", "My API V1");
                 c.RoutePrefix = string.Empty; 
 

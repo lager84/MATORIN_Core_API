@@ -3,7 +3,7 @@
     "windowsAuthentication": false,
     "anonymousAuthentication": true,
     "iisExpress": {
-      "applicationUrl": "http://localhost:54518/CoreAPI/",
+      "applicationUrl": "http://localhost:54518/",
       "sslPort": 0
     }
   },
@@ -12,6 +12,7 @@
     "IIS Express": {
       "commandName": "IISExpress",
       "launchBrowser": true,
+      "launchUrl": "CoreAPI/",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       }
@@ -19,7 +20,6 @@
     "MATORIN_Core_API": {
       "commandName": "Project",
       "launchBrowser": true,
-      "launchUrl": "http://localhost:54518/CoreAPI/",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       },
