@@ -486,6 +486,21 @@
              
              </remarks>
         </member>
+        <member name="M:MATORIN_Core_API.Controllers.GA2.V2.Get_searchController.Post_Get_search(MATORIN_Core_API.Models.V2.sp_QUICK_API_get_search_param)">
+            <summary>
+            Поиск по услугам
+            </summary>
+             <remarks>
+             
+             {
+             
+             "search":"тариф",
+             "tokenID":"E7299074-8D0D-6E9F-4325-83940021C70A",
+            
+             }
+             
+             </remarks>
+        </member>
         <member name="M:MATORIN_Core_API.Controllers.GA2.V2.Get_supplier_requestController.Post_Get_supplier_request(MATORIN_Core_API.Models.V2.usp_QUICK_API_GET_REQUEST_param)">
             <summary>
             Заявка из магазина, отражается в разделе истории заявок.
