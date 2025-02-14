@@ -76,7 +76,7 @@ namespace MATORIN_Core_API.Controllers.GRL2.V2
                         ResultData = new ResultData_get_request_list3 { 
                             Result = "Fail",
                             ErrNo = "500.1",
-                            ErrMsg = "Нет лицевых счетов для отображения."
+                            ErrMsg = "Нет заявок для отображения."
                         }
 
                     };

@@ -138,7 +138,7 @@ namespace MATORIN_Core_API.Controllers.New_request_add2.V2
                     if (param.work_kind == "490F9FEA-DB91-A9A4-4325-80F9006E94CC" )
                     {
 
-                        var resposible = await _context.sp_QUICK_API_get_responsible_id.FromSqlRaw("sp_QUICK_API_get_responsible_id {0}", i.OBJECT).ToListAsync();
+                        var resposible = await _context.sp_QUICK_API_get_responsible_id_Cli.FromSqlRaw("sp_QUICK_API_get_responsible_id_Cli {0}", i.OBJECT).ToListAsync();
 
 
 
@@ -150,12 +150,34 @@ namespace MATORIN_Core_API.Controllers.New_request_add2.V2
                           await  _kvorum_context.SaveChangesAsync();
                         }
 
-                             
-
-                        
+                        await _context.Database.ExecuteSqlRawAsync("DELETE FROM kvorum.dbo.REQUEST_SERVICE WHERE REQUEST_ID=" + dbr.REQUEST_ID);
+                  
 
                         var sdb = await _context.Database.ExecuteSqlRawAsync("usp_QUICK_API_add_service_prof {0},{1},{2},{3},{4}", i.id, null, "1.00", 0, resposible[0].SERVICE_GUID);
                     }
+                    else
+                    {
+                       
+
+                            var resposible = await _context.sp_QUICK_API_get_responsible_id_TO.FromSqlRaw("sp_QUICK_API_get_responsible_id {0}", i.OBJECT).ToListAsync();
+
+
+
+                            var dbr = await _kvorum_context.REQUEST.FirstOrDefaultAsync(x => x.MOBILE_NUMBER == i.id.ToString());
+                            if (dbr != null)
+                            {
+                                dbr.RESPONSIBLE_ID = resposible[0].LOG_IN_ID;
+
+                                await _kvorum_context.SaveChangesAsync();
+                            }
+
+
+                        await _context.Database.ExecuteSqlRawAsync("DELETE FROM kvorum.dbo.REQUEST_SERVICE WHERE REQUEST_ID=" + dbr.REQUEST_ID);
+
+                        var sdb = await _context.Database.ExecuteSqlRawAsync("usp_QUICK_API_add_service_prof {0},{1},{2},{3},{4}", i.id, null, "1.00", 0, resposible[0].SERVICE_GUID);
+                        
+                    }
+                    
                 }
 
                 return lrq;

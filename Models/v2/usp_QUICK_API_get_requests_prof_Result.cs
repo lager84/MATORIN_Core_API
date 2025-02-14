@@ -103,6 +103,8 @@ namespace MATORIN_Core_API.Models.V2
         public string RATING_COMMENT { get; set; }
         public string R_CANCEL_COMMENT { get; set; }
         public string TOTAL_COST { get; set; }
+        public string Urgency { get; set; }
+        public string UrgencyTitle { get; set; }
         public Nullable<int> R_NUMBER { get; set; }
         public string ADRESS { get; set; }
         public Nullable<int> CLIENT_ID { get; set; }
@@ -147,6 +149,8 @@ namespace MATORIN_Core_API.Models.V2
         [Required]
         public string tokenID { get; set; }
         public string STATUS_ID { get; set; }
+        public string Rid { get; set; }
+        public string RQGuid { get; set; }
     }
 
     public class Rootobject_get_requests_prof
@@ -181,6 +185,7 @@ namespace MATORIN_Core_API.Models.V2
         public string PHONE_NUMBER { get; set; }
         public string COMMENT { get; set; }
         public string FILES { get; set; }
+        public Files_url[] FILES_ARR { get; set; }
         public Nullable<System.DateTime> CRDATE { get; set; }
         public string PAYMENT_SUMM { get; set; }
         public string PAYED { get; set; }
@@ -208,6 +213,7 @@ namespace MATORIN_Core_API.Models.V2
         public string Entrance_Tex { get; set; }
         public string Floor_Tex { get; set; }
         public string H_COMMNET_FILE_END { get; set; }
+        public REQUEST_STATUS_FILE_CLOSE[] H_COMMNET_FILE_END_ARR { get; set; }
         public string REQUEST_COMMENT_END { get; set; }
 
     }
@@ -244,6 +250,7 @@ namespace MATORIN_Core_API.Models.V2
         public string DATETIME_TOWORK { get; set; }
         public string DELIVERY_TYPE_ID { get; set; }
         public string DESC_FILES_STATUS { get; set; }
+        public REQUEST_STATUS_FILE_CLOSE[] DESC_FILES_STATUS_ARR { get; set; }
         public string DESC_TEXT_STATUS { get; set; }
         public string DOC_ID { get; set; }
         public string DONE_DATE { get; set; }
@@ -292,6 +299,8 @@ namespace MATORIN_Core_API.Models.V2
         public string STATUS { get; set; }
         public string STATUS_ID { get; set; }
         public string TOTAL_COST { get; set; }
+        public string Urgency { get; set; }
+        public string UrgencyTitle { get; set; }
         public string VALUATION_ID { get; set; }
         public string WORKING_TIME { get; set; }
         public string PROF_PLAN_END_DATE { get; set; }
@@ -311,6 +320,12 @@ namespace MATORIN_Core_API.Models.V2
     {
         public string URL_FILES { get; set; }
         public string PREVIEW {get; set;}
+    }
+
+    public class REQUEST_STATUS_FILE_CLOSE
+    {
+        public string URL_FILES { get; set; }
+        public string PREVIEW { get; set; }
     }
 
     public class REQUEST_SERVICES_get_requests_prof

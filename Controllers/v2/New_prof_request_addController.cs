@@ -98,6 +98,22 @@ namespace MATORIN_Core_API.Controllers.New_prof_request_add.V2
 
             try
             {
+                //if(param.profRequest.TOKEN_ID == "9A8F0199-77D9-4EA1-8403-590366933F6E")
+                //{
+                //    arp = new Rootobject_add_request_prof
+                //    {
+                //        ResultData = new Resultdata_add_request_prof
+                //        {
+                //            Result = "Fail",
+                //            ErrNo = "200.2",
+                //            ErrMsg = "Ошибка отправки заявки ПРОФ",
+                //            ID = "-1",
+                //            COUNT = "0",
+                //        }
+                //    };
+                //    return arp;
+                //}
+
                 if (param.profRequest.SPECIALIST_ID == "")
                 { 
                     var db = await _context.usp_QUICK_API_add_request_prof_Result.FromSqlRaw("usp_QUICK_API_add_request_prof {0}, {1}, {2}, {3}, {4}, {5}, {6}, {7}, {8}, {9}, {10}, {11}",
@@ -156,7 +172,7 @@ namespace MATORIN_Core_API.Controllers.New_prof_request_add.V2
                 else
                 {
 
-                    var db = await _context.sp_QUICK_API_new_request_add2.FromSqlRaw("sp_QUICK_API_new_request_add2 {0}, {1}, {2}, {3}, {4}, {5}, {6}, {7}, {8}, {9}, {10}, {11} ",
+                    var db = await _context.sp_QUICK_API_new_request_add2.FromSqlRaw("sp_QUICK_API_new_request_add2 {0}, {1}, {2}, {3}, {4}, {5}, {6}, {7}, {8}, {9}, {10}, {11}, {12} ",
                param.profRequest.TOKEN_ID,
                param.profRequest.SPECIALIST_ID,
                param.profRequest.PHONE_NUMBER.Replace("__DEFAULT_VALUE__", ""),
@@ -166,7 +182,11 @@ namespace MATORIN_Core_API.Controllers.New_prof_request_add.V2
                param.profRequest.PLAN_END_DATE.Replace("__DEFAULT_VALUE__", "").Equals("") ? "" : DateTime.ParseExact(param.profRequest.PLAN_END_DATE, "dd.MM.yyyy", System.Globalization.CultureInfo.InvariantCulture).ToShortDateString(),
                param.profRequest.PLAN_END_TIME.Replace("__DEFAULT_VALUE__", "").Replace("-", ":"),
                param.profRequest.PLAN_END_TIME.Replace("__DEFAULT_VALUE__", "").Replace("-", ":"),
-               "PROF", param.profRequest.PLAN_END_DATE , param.profRequest.PLAN_END_TIME).ToListAsync();
+               "PROF", 
+               param.profRequest.PLAN_END_DATE , 
+               param.profRequest.PLAN_END_TIME,
+               param.profRequest.TOTAL_COST
+               ).ToListAsync();
 
                     if (db.Count == 0)
                     {

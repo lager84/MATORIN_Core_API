@@ -1,3 +1,4 @@
+using MATORIN_Core_API.GraphQL;
 using MATORIN_Core_API.Models;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -39,9 +40,9 @@ namespace MATORIN_Core_API
 
             services.AddDbContext<TestDBContext>(options =>
             options.UseSqlServer(
-                Configuration.GetConnectionString("TestDBDatabase")));
+                Configuration.GetConnectionString("TestDBDatabase") , sqlServerOptions => sqlServerOptions.CommandTimeout(60)));
 
-          
+           
 
 
             //Терминалы
@@ -50,6 +51,15 @@ namespace MATORIN_Core_API
                 c.BaseAddress = new Uri("http://172.20.20.30:8080");
                
             });
+
+            //Пропуск Охрана
+
+            services.AddHttpClient("Pass", c =>
+            {
+                c.BaseAddress = new Uri("https://gkm.upravbot.ru/ProjectApi/Request_Fili/");
+
+            });
+
 
             //Tinkoff
             services.AddHttpClient("Tinkoff", c =>
@@ -62,7 +72,7 @@ namespace MATORIN_Core_API
 
             services.AddDbContext<KvorumContext>(options =>
                 options.UseSqlServer(
-                    Configuration.GetConnectionString("KvorumDatabase")));
+                    Configuration.GetConnectionString("KvorumDatabase"), sqlServerOptions => sqlServerOptions.CommandTimeout(60)));
 
 
             services.AddDbContext<ApplicationDbContext>(options =>
@@ -135,12 +145,17 @@ namespace MATORIN_Core_API
             services.AddAuthentication("Bearer")
               .AddJwtBearer("Bearer", options =>
               {
-                  options.Authority = "https://upravbot.ru/IDS4";
-                  //options.RequireHttpsMetadata = false;                 
+                  options.Authority = "https://upravbot.ru/IDS4";// поменять как будет сертификат на https => https://upravbot.ru/IDS4
+                 // options.RequireHttpsMetadata = false; // закоментить когда будет сертификат
+                  
                   options.TokenValidationParameters = new TokenValidationParameters
                   {
-                      ValidateAudience = false
+                      ValidateAudience = false,
+                    
+
                   };
+
+                  
 
                   // options.Audience = "apiCore";
               });
@@ -168,9 +183,21 @@ namespace MATORIN_Core_API
                 o.ReportApiVersions = true;
                 o.AssumeDefaultVersionWhenUnspecified = true;
                 o.DefaultApiVersion = new ApiVersion(1, 0); });
+
+            //GraphQL
+
+            //    services.AddGraphQLServer()
+            //.AddQueryType<Query>();
+
+           
+          
+            
+
+
         }
 
 
+        
 
         //Комментарии к swagger
         private static string GetXmlCommentsPath()
@@ -188,7 +215,9 @@ namespace MATORIN_Core_API
             if (env.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();
-               
+
+                Microsoft.IdentityModel.Logging.IdentityModelEventSource.ShowPII = true;
+
             }
 
             // app.UseHttpsRedirection();
@@ -217,6 +246,17 @@ namespace MATORIN_Core_API
 
             app.UseAuthorization();
 
+            app.UseCors(builder =>
+            {
+                builder.AllowAnyOrigin()
+                .AllowAnyHeader()
+                .AllowAnyMethod()
+                .AllowCredentials()
+                .WithOrigins("https://localhost:5001", "https://localhost:5002" , "https://images.upravbot.ru");
+
+
+            });
+
             app.Use(async (context, next) => {
                 context.Request.EnableBuffering();
                 await next();
@@ -227,7 +267,12 @@ namespace MATORIN_Core_API
                 endpoints.MapControllers();
             });
 
-           
+            //app.UseEndpoints(endpoints =>
+            //{
+            //    endpoints.MapGraphQL("/graphql");
+            //});
+
+
         }
     }
 }

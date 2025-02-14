@@ -529,6 +529,22 @@
              
              </remarks>
         </member>
+        <member name="M:MATORIN_Core_API.Controllers.GetDispsRequests.V2.GetDispsRequestsController.Post_GetRequests_by_Role(MATORIN_Core_API.Models.V2.GetRequests_by_Role_param)">
+            <summary>
+            Список заявок
+            </summary>
+             <remarks>
+            
+             {
+             
+             "lg": "937",
+            "role": "17",
+             "all": 0
+             
+             }
+             
+             </remarks>
+        </member>
         <member name="M:MATORIN_Core_API.Controllers.Get_all_services_prof.V2.Get_all_services_profController.Post_Get_all_services_prof(MATORIN_Core_API.Models.Params_get_mp_services_prof)">
              <summary>
              Получить список услуг.
@@ -546,6 +562,23 @@
              "LOTUS_GUID":"708FE989-71B1-FAB7-4325-7F18004498EB", 
              
              "SERVICE_GUID":"3FAF4C11-0A4B-4104-AC61-D0B7620DD159" //Не обязательный 
+             
+             }
+             
+             </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.Get_Comments_Img_for_Raport.V2.Get_Comments_Img_for_RaportController.Post_Get_Comments_Img_for_Raport(MATORIN_Core_API.Models.v2.Get_Comments_Img_for_Raport_param)">
+            <summary>
+            Фото к отчёту.
+            </summary>
+             <remarks>
+             {
+             
+             "req_guid":"a7570004-2e43-46e2-9082-03073a661822" --для магазинных заявок
+             
+             или
+             
+             "rid":"5315"-- для ук заявки
              
              }
              
@@ -607,6 +640,12 @@
              
              
              "STATUS_ID":"3", //Не обязательный
+             
+             "Rid":"94480", //Не обязательный id заявки ТО
+             
+             "RQGuid":"0f9e6d2d-8e05-4101-a230-13bf868fbc9c",  //Не обязательный id заявки Магазин
+             
+             Одновременно нельзя использовать Rid и RQGuid что то одно.
              
              }
              
@@ -697,6 +736,41 @@
              "OBJECT":"г.Москва, ул.Верхняя, д.20, корп.1 (квартиры), кв.900",
              "PASSES":[{"CAR_MODEL":"","CAR_NUMBER":"","CAR_PARKING_NUMBER":"","CAR_TYPE":"собственника","NAME":"Иванушка","PARKING_TYPE":"","PERSON_CAR":"1","login":"","phone":"8800000888","tokenID":"9"},{"CAR_MODEL":"феррарррри","CAR_NUMBER":"111111","CAR_PARKING_NUMBER":"","CAR_TYPE":"собственника","NAME":"","PARKING_TYPE":"-","PERSON_CAR":"2","login":"","phone":"8800000888","tokenID":"10"}],"PASS_FOR":"собственника","PASS_TYPE":"Постоянный","ROOM":"900","STATUS":"","comment":"","login":"221900","phone":"8800000888","tokenID":"E7299074-8D0D-6E9F-4325-83940021C70A"}"
             
+             }
+             
+             </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.New_prof_comment_request_add.V2.New_prof_comment_request_addController.Post_add_request_prof(MATORIN_Core_API.Models.V2.Params_Rootobject_New_prof_comment_request_add)">
+             <summary>
+             Добавление комментария.
+             </summary>
+             <remarks>
+             Тестовый запрос:
+            
+                 POST /New_prof_comment_request_add
+                 
+             {
+             "AUTHOR":"Кротова Ольга Васильевна" ,
+             "Comment":"Тест10",
+             "lg":"937" , -id логина
+             "rq":"75890" -id заявки
+             }
+             
+             </remarks>
+        </member>
+        <member name="M:MATORIN_Core_API.Controllers.New_prof_file_request_add.V2.New_prof_file_request_addController.Post_add_request_prof(MATORIN_Core_API.Models.V2.Params_Rootobject_New_prof_file_request_add)">
+             <summary>
+             Добавление файлов.
+             </summary>
+             <remarks>
+             Тестовый запрос:
+            
+                 POST /New_prof_file_request_add
+                 
+             {
+             "AUTHOR":"Кротова Ольга Васильевна" ,
+             "rq":"75890" -id заявки
+             "imgs":"https://gkm.upravbot.ru//Files/0cb8b7e7-cb83-4a25-b9fe-87d97c60a0da.jpg"
              }
              
              </remarks>

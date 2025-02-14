@@ -78,13 +78,13 @@ namespace MATORIN_Core_API.Controllers.Auth2.V2
 
                     var cs = _context.Database.GetDbConnection().ConnectionString.Split(";");
 
-                    if (cs[0].ToString() == "Server=172.20.20.24")
+                    if (cs[0].ToString() == "Server=172.30.20.44")
                     {
-                        _context.Database.GetDbConnection().ConnectionString = "Server = 172.20.20.58; Database = TestDB; User id = KVORUM; Password = kvorum1!; Trusted_Connection = False; ";
+                        _context.Database.GetDbConnection().ConnectionString = "Server = 172.30.20.57; Database = TestDB; User id = KVORUM; Password = kvorum1!; Trusted_Connection = False; ";
                     }
                     else
                     {
-                        _context.Database.GetDbConnection().ConnectionString = "Server = 172.20.20.24; Database = TestDB; User id = KVORUM; Password = kvorum1!; Trusted_Connection = False; ";
+                        _context.Database.GetDbConnection().ConnectionString = "Server = 172.30.20.44; Database = TestDB; User id = KVORUM; Password = kvorum1!; Trusted_Connection = False; ";
                     }
 
                     var db_uk = await _context.sp_QUICK_API_auth_Result.FromSqlRaw("sp_QUICK_API_auth {0},{1},{2}", param.log, param.pass, param.device_id).ToListAsync();

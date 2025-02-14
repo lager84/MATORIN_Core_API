@@ -62,4 +62,54 @@ namespace MATORIN_Core_API.Models.V2
         public string COUNT { get; set; }
     }
 
+
+    public class jsonRequestString_param
+    {
+        public  int slcObj { get; set; }
+        public int IndId_ { get; set; }
+        public string Lg { get; set; }
+        public string em { get; set; }
+        public string Pdate { get; set; }
+        public string Ptime { get; set; }
+        public string spId { get; set; }
+        public string Rt { get; set; }
+        public string Rc { get; set; }
+        public string RoomT { get; set; }
+        public string NUMBER { get; set; }
+        public string opl { get; set; }
+        public string phn { get; set; }
+        public string HReq { get; set; }
+        public string indName { get; set; }
+        public string TOTAL_COST { get; set; }
+        public string RESPONSIBLE_ID { get; set; }
+        public string RESPONSIBLE_EMAIL { get; set; }
+        public string AUTHOR_COMMENT { get; set; }
+        public string PERFORMER_EMAIL { get; set; }
+        public string STATUS_ID { get; set; }
+        public string request_type { get; set; }
+        public string RequestKind { get; set; }
+        public string path { get; set; }
+        public string urgency { get; set; }
+        public string Room { get; set; }
+        public string Entrance { get; set; }
+        public string Floor { get; set; }
+       
+    }
+    public class prs_json_param
+    {
+        public string COST { get; set; }
+        public string QUANTITY { get; set; }
+        public string SERVICE_GUID { get; set; }
+        public string SERVICE_NAME { get; set; }
+
+    }
+
+    public class otvet_json
+    {
+        public string result { get; set; }
+        public string RequestId { get; set; }
+        public string MobileN { get; set; }
+    }
+
+    
 }

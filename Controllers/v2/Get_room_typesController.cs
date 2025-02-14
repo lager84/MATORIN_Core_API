@@ -60,6 +60,7 @@ namespace MATORIN_Core_API.Controllers.Get_room_types.V2
                     {
                         ROOM_TYPE = i.ROOM_TYPE,
                         ROOM_TYPE_ID = i.ROOM_TYPE_ID.ToString(),
+                        ACCOUNT_INFO = i.ACCOUNT_INFO
                
                     });
 

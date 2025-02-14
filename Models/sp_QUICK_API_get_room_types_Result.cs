@@ -7,6 +7,7 @@ namespace MATORIN_Core_API.Models
         [Key]
         public int ROOM_TYPE_ID { get; set; }
         public string ROOM_TYPE { get; set; }
+        public bool ACCOUNT_INFO { get; set; }
     }
 
 
@@ -27,6 +28,7 @@ namespace MATORIN_Core_API.Models
     {
         public string ROOM_TYPE { get; set; }
         public string ROOM_TYPE_ID { get; set; }
+        public bool ACCOUNT_INFO { get; set; }
         public object VISIBLE { get; set; }
     }
 

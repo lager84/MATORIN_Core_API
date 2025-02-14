@@ -19,9 +19,13 @@ namespace MATORIN_Core_API.Models.v2
     {
         private readonly TestDBContext _context;
 
-        public Change_suppreq_status_profController(TestDBContext context)
+        private readonly KvorumContext _kvorum_context;
+
+        public Change_suppreq_status_profController(TestDBContext context , KvorumContext kvorum_context)
         {
             _context = context;
+
+            _kvorum_context = kvorum_context;
         }
 
         /// <summary>
@@ -55,7 +59,30 @@ namespace MATORIN_Core_API.Models.v2
 
             try
             {
-                var db = await _context.usp_QUICK_API_change_suppreq_status_prof.FromSqlRaw("usp_QUICK_API_change_suppreq_status_prof {0} , {1} , {2} , {3} , {4}", param.TokenID , param.REQ_GUID , param.STATUS_ID , param.DESCRIPTION , param.DONE_FILES).AsNoTracking().ToListAsync();
+                if (param.DONE_FILES.Length > 0 && param.DONE_FILES.Contains("prev") && param.DONE_FILES.Contains(";"))
+                {
+                    string[] farr1 = param.DONE_FILES.Split("|");
+
+                    foreach (var it in farr1)
+                    {
+                        string[] farr2 = it.Split(";");
+
+                        foreach(var it1 in farr2)
+                        {
+                            if(it1.IndexOf("prev") == -1 && it1 != "")
+                            { 
+                            var user_prof_id = await _context.MOBILE_MASTER_SUPPREQ.Where(x => x.GUID == param.REQ_GUID).Select(x => x.SPECIALIST_ID).FirstOrDefaultAsync();                          
+                            var Comment = await _kvorum_context.sntComment.FromSqlRaw("sntComment {0}, {1}, {2}, {3}, {4}, {5}, {6}", null , param.DESCRIPTION, null ,param.REQ_GUID, "1", it1, user_prof_id).AsNoTracking().ToListAsync();
+
+                            }
+                        }
+                        
+
+                    }
+
+                }
+
+                    var db = await _context.usp_QUICK_API_change_suppreq_status_prof.FromSqlRaw("usp_QUICK_API_change_suppreq_status_prof {0} , {1} , {2} , {3} , {4}", param.TokenID , param.REQ_GUID , param.STATUS_ID , param.DESCRIPTION , "").AsNoTracking().ToListAsync();
 
                 if (db.Count == 0)
                 {

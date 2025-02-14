@@ -13,7 +13,7 @@ namespace MATORIN_Core_API.Models
         public TestDBContext(DbContextOptions<TestDBContext> options)
            : base(options)
         {
-            
+           
         }
 
       
@@ -89,12 +89,20 @@ namespace MATORIN_Core_API.Models
         public DbSet<V2.sp_QUICK_API_set_request_status> sp_QUICK_API_set_request_status { get; set; }
         public DbSet<V2.sp_QUICK_API_request_change_status_autopilot> sp_QUICK_API_request_change_status_autopilot { get; set; }
         public DbSet<V2.sp_QUICK_API_get_accounts_by_device_Result1> sp_QUICK_API_get_accounts_by_device_Result1 { get; set; }
-        public DbSet<V2.sp_QUICK_API_get_responsible_id> sp_QUICK_API_get_responsible_id { get; set; }
+        public DbSet<V2.sp_QUICK_API_get_responsible_id_Cli> sp_QUICK_API_get_responsible_id_Cli { get; set; }
+        public DbSet<V2.sp_QUICK_API_get_responsible_id_TO> sp_QUICK_API_get_responsible_id_TO { get; set; }
         public DbSet<V2.sp_QUICK_API_get_search> sp_QUICK_API_get_search { get; set; }
 
         public DbSet<V2.sp_QUICK_API_get_pass_Result> sp_QUICK_API_get_pass_Result { get; set; }
 
         public DbSet<V2.MOBILE_FILES> MOBILE_FILES { get; set; }
+
+        public DbSet<V2.sp_QUICK_API_insert_comment_prof> sp_QUICK_API_insert_comment_prof { get; set; }
+
+        public DbSet<V2.MOBILE_MASTER_SUPPREQ> MOBILE_MASTER_SUPPREQ { get; set; }
+
+        
+
 
 
 

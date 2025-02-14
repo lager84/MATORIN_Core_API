@@ -140,6 +140,26 @@ namespace MATORIN_Core_API.Controllers.Prof_request_edit.V2
                 await _context.sp_QUICK_API_set_request_status.FromSqlRaw("sp_QUICK_API_set_request_status {0},{1}", param.profRequest.ID, param.profRequest.STATUS_ID).ToListAsync();
                 await _context.sp_QUICK_API_request_change_status_autopilot.FromSqlRaw("sp_QUICK_API_request_change_status_autopilot {0},{1},{2},{3}", param.profRequest.ID, param.profRequest.STATUS_ID, "", param.profRequest.TOKEN_ID).ToListAsync();
 
+                if (param.profRequest.STATUS_ID == "3")
+                {
+                    char[] delimiterChars = { ';', ',', '|' };
+                    var farr = param.profRequest.DESC_FILES_STATUS.Split(delimiterChars);
+                    foreach(var df in farr)
+                    { 
+                        if(df!="" && df.Contains("prev") == false) { 
+                    await _context.sp_QUICK_API_insert_comment_prof.FromSqlRaw("sp_QUICK_API_insert_comment_prof {0},{1},{2},{3},{4}", param.profRequest.DESC_TEXT_STATUS, param.profRequest.ID, df, param.profRequest.TOKEN_ID, true).ToListAsync();
+                        }
+                        else if((df == "" || df == null) && df.Contains("prev") == false)
+                        {
+                            await _context.sp_QUICK_API_insert_comment_prof.FromSqlRaw("sp_QUICK_API_insert_comment_prof {0},{1},{2},{3},{4}", param.profRequest.DESC_TEXT_STATUS, param.profRequest.ID, df, param.profRequest.TOKEN_ID , true).ToListAsync();
+                        }
+                    }
+                }
+                else if(param.profRequest.STATUS_ID == "1")
+                {
+                    await _context.sp_QUICK_API_insert_comment_prof.FromSqlRaw("sp_QUICK_API_insert_comment_prof {0},{1},{2},{3}", "статус заявки изменен с «Отправлена» на «В работе»", param.profRequest.ID, param.profRequest.DESC_FILES_STATUS, param.profRequest.TOKEN_ID).ToListAsync();
+                }
+              
                 return erp;
             }
             catch (Exception e)
